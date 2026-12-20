@@ -1,0 +1,123 @@
+{
+ "amendment": "AMENDMENT-2.md",
+ "split": "ecommerce_test",
+ "decisions": [
+  {
+   "name": "P1 (primary): excess AUROC of k over the within-magnitude chance-collision null, three agents pooled as targets",
+   "estimate": "/pooled_targets/query_bootstrap/all/excess_k/point",
+   "interval": "/pooled_targets/query_bootstrap/all/excess_k/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/pooled_targets/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S1: within-value concordance of k, three agents pooled",
+   "estimate": "/pooled_targets/query_bootstrap/all/within_value_k/point",
+   "interval": "/pooled_targets/query_bootstrap/all/within_value_k/ci95",
+   "null_value": 0.5,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/pooled_targets/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S2: excess AUROC of k inside small-integer predictions, three agents pooled",
+   "estimate": "/pooled_targets/query_bootstrap/small_integer_0_to_100/excess_k/point",
+   "interval": "/pooled_targets/query_bootstrap/small_integer_0_to_100/excess_k/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/pooled_targets/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S3: AUROC of k, three agents pooled (sealed H1 on a new split)",
+   "estimate": "/pooled_targets/query_bootstrap/all/auroc_k/point",
+   "interval": "/pooled_targets/query_bootstrap/all/auroc_k/ci95",
+   "null_value": 0.5,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/pooled_targets/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S4: AUROC(k) minus AUROC(c), three agents pooled (sealed H2 on a new split)",
+   "estimate": "/pooled_targets/query_bootstrap/all/diff_k_minus_c/point",
+   "interval": "/pooled_targets/query_bootstrap/all/diff_k_minus_c/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/pooled_targets/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S5: excess(k) minus excess(c), three agents pooled",
+   "estimate": "/pooled_targets/query_bootstrap/all/excess_k_minus_excess_c/point",
+   "interval": "/pooled_targets/query_bootstrap/all/excess_k_minus_excess_c/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/pooled_targets/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S6: accuracy(k) minus accuracy(c) at the coverage of the rule c >= 1, three agents pooled",
+   "estimate": "/pooled_targets/query_bootstrap/coverage/c_ge_1/k_minus_c/point",
+   "interval": "/pooled_targets/query_bootstrap/coverage/c_ge_1/k_minus_c/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/pooled_targets/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S7: excess AUROC of k, Search-o1 as target (the sealed target)",
+   "estimate": "/search_o1/query_bootstrap/all/excess_k/point",
+   "interval": "/search_o1/query_bootstrap/all/excess_k/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/search_o1/positives",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "S8: AUROC of k, Search-o1 as target (the sealed target)",
+   "estimate": "/search_o1/query_bootstrap/all/auroc_k/point",
+   "interval": "/search_o1/query_bootstrap/all/auroc_k/ci95",
+   "null_value": 0.5,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/search_o1/positives",
+     "min": 30
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# The study pages also carry a noindex meta tag until the site is published; the Sitemap line is added with the production URL at deployment.

@@ -1,0 +1,4 @@
+{"event": "start", "run": "rerun1", "t": "2026-12-09T01:55:38"}
+{"event": "loaded", "n_common": 1258}
+{"event": "replay_done"}
+{"event": "done", "seconds": 48.43}

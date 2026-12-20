@@ -1,0 +1,221 @@
+{
+ "n": 169,
+ "correct": 19,
+ "auroc_agreement": 0.7021052631578948,
+ "auroc_control": 0.5410526315789473,
+ "auroc_diff": 0.16105263157894745,
+ "ci95_by_seed": {
+  "1": {
+   "agreement": [
+    0.5774454711954712,
+    0.820667130488559
+   ],
+   "control": [
+    0.461038961038961,
+    0.6404143085326656
+   ],
+   "diff": [
+    0.002379923318229354,
+    0.29514716163310967
+   ]
+  },
+  "2": {
+   "agreement": [
+    0.5815504330208168,
+    0.8173858208784679
+   ],
+   "control": [
+    0.46276267881825434,
+    0.6393178893178894
+   ],
+   "diff": [
+    0.01837662337662341,
+    0.2943144779841762
+   ]
+  },
+  "3": {
+   "agreement": [
+    0.5785889358044072,
+    0.8195927831910875
+   ],
+   "control": [
+    0.4585809056127902,
+    0.6431094398710248
+   ],
+   "diff": [
+    0.012230787476280815,
+    0.30035938636914866
+   ]
+  },
+  "4": {
+   "agreement": [
+    0.5736650219298246,
+    0.8172161780289651
+   ],
+   "control": [
+    0.4577922077922078,
+    0.6405384074450895
+   ],
+   "diff": [
+    0.008282362798491894,
+    0.3064947085914895
+   ]
+  },
+  "5": {
+   "agreement": [
+    0.5860495304779284,
+    0.8175661818871619
+   ],
+   "control": [
+    0.4617988782051282,
+    0.6418454516188373
+   ],
+   "diff": [
+    0.0013375266755327173,
+    0.3102082606990325
+   ]
+  }
+ },
+ "auroc_agreement_ci95": [
+  0.5774454711954712,
+  0.820667130488559
+ ],
+ "auroc_control_ci95": [
+  0.461038961038961,
+  0.6404143085326656
+ ],
+ "auroc_diff_ci95": [
+  0.002379923318229354,
+  0.29514716163310967
+ ],
+ "seed_spread_max": 0.015996700058394056,
+ "agreement_by_label": {
+  "0": [
+   8,
+   122
+  ],
+  "1": [
+   9,
+   26
+  ],
+  "2": [
+   2,
+   2
+  ]
+ },
+ "control_by_label": {
+  "0": [
+   16,
+   138
+  ],
+  "1": [
+   2,
+   12
+  ],
+  "2": [
+   1,
+   0
+  ]
+ },
+ "gate_dev_threshold": {
+  "threshold": 1,
+  "answered": 39,
+  "n": 169,
+  "coverage": 0.23076923076923078,
+  "correct_among_answered": 11,
+  "accuracy_answered": 0.28205128205128205,
+  "accuracy_answered_cp95": [
+   0.15001413047052078,
+   0.4487363233949208
+  ],
+  "correct_total": 19,
+  "recall_of_correct": 0.5789473684210527,
+  "abstained": 130,
+  "correct_among_abstained": 8,
+  "accuracy_abstained_cp95": [
+   0.026939696125929002,
+   0.11765523341384954
+  ],
+  "overall_accuracy": 0.11242603550295859,
+  "overall_accuracy_cp95": [
+   0.0690607212578039,
+   0.16999061297860085
+  ]
+ },
+ "split_half_threshold": {
+  "chosen_on_half_0": 1,
+  "half_0": {
+   "threshold": 1,
+   "answered": 22,
+   "n": 74,
+   "coverage": 0.2972972972972973,
+   "correct_among_answered": 9,
+   "accuracy_answered": 0.4090909090909091,
+   "accuracy_answered_cp95": [
+    0.2070931229971492,
+    0.6364530382702687
+   ],
+   "correct_total": 12,
+   "recall_of_correct": 0.75
+  },
+  "tested_on_half_1": {
+   "threshold": 1,
+   "answered": 17,
+   "n": 95,
+   "coverage": 0.17894736842105263,
+   "correct_among_answered": 2,
+   "accuracy_answered": 0.11764705882352941,
+   "accuracy_answered_cp95": [
+    0.014579316840302498,
+    0.36440916210125024
+   ],
+   "correct_total": 7,
+   "recall_of_correct": 0.2857142857142857
+  }
+ },
+ "each_agent_as_target": [
+  {
+   "target": "deep_research_react",
+   "correct": 9,
+   "auroc_agreement": 0.7208333333333333
+  },
+  {
+   "target": "deep_research_search_o1",
+   "correct": 19,
+   "auroc_agreement": 0.7021052631578948
+  },
+  {
+   "target": "deep_research_search_r1",
+   "correct": 18,
+   "auroc_agreement": 0.6975717439293598
+  }
+ ],
+ "search_r1_gold_recall_reference": {
+  "n_with_recall": 169,
+  "auroc_entity_recall": 0.5493009565857248,
+  "auroc_agreement": 0.6975717439293598,
+  "diff_ci95": [
+   0.025468872570382693,
+   0.2688742965905329
+  ]
+ },
+ "by_prediction_type": {
+  "small_integer_0_to_100": {
+   "n": 90,
+   "correct": 12,
+   "auroc_agreement": 0.6704059829059829
+  },
+  "other": {
+   "n": 79,
+   "correct": 7,
+   "auroc_agreement": 0.7341269841269841
+  }
+ },
+ "majority_selection": {
+  "correct": 19,
+  "n": 169,
+  "target_alone_correct": 19
+ },
+ "note": "development-slice smoke test of the sealed analysis on TRQA-Wiki1 with 1,000 resamples per seed",
+ "seconds": 3.75
+}

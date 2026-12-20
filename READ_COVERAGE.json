@@ -1,0 +1,227 @@
+{
+ "paper": {
+  "title": "Uncertainty Quantification for Retrieval-Augmented Reasoning",
+  "version": "arXiv:2510.11483v3; DOI 10.1145/3805712.3809717",
+  "url": "https://arxiv.org/abs/2510.11483v3",
+  "pdf_sha256": "a30d13c9235196cfb5a8ae1c5fae848d58122082d8cfbd392cf3bb78c5d24e4f"
+ },
+ "pages_total": 17,
+ "pages_read": 17,
+ "figures_total": 13,
+ "figures_inspected": [
+  "Figure 1 (p2): R2C overview, most-likely vs multi generations, summary bars",
+  "Figure 2 (p7): unique retrieved documents per method, 5 RAR x 3 datasets box plots",
+  "Figure 3 (p7): search-query diversity box plots",
+  "Figure 4 (p8): AUROC vs number of generations (2, 3, 5, 10)",
+  "Figure 5 (p8): AUROC vs number of generated tokens",
+  "Figure 6 (p8): AUROC by action set, SelfAsk and Search-R1 on PopQA and HotpotQA",
+  "Figure 7 (p13): query paraphrasing prompt",
+  "Figure 8 (p13): critical rethinking prompt",
+  "Figure 9 (p13): answer validation prompt",
+  "Figure 10 (p13): reasoning path summarization prompt",
+  "Figure 11 (p14): semantic equivalence prompt",
+  "Figure 12 (p15): successful case study, HotpotQA, Search-R1",
+  "Figure 13 (p16): failed case study, HotpotQA, Search-R1",
+  "Algorithm 1 (p3), Tables 1 (p5), 2 (p6), 3 (p7), 4 (p9), 5 (p14)"
+ ],
+ "code": {
+  "repo": "https://github.com/HeydarSoudani/R2C",
+  "commit": "f8bca17fe53a40f9d0998486c99152bc6bc4a6bb",
+  "license": "no LICENSE file; README badge says CC BY 4.0; treated as unlicensed, kept in private/",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 170
+   },
+   {
+    "path": "run_uncertainty_estimation/run_framework.py",
+    "lines": 137
+   },
+   {
+    "path": "run_uncertainty_estimation/consistency_methods/__init__.py",
+    "lines": 13
+   },
+   {
+    "path": "run_uncertainty_estimation/consistency_methods/self_consistency.py",
+    "lines": 22
+   },
+   {
+    "path": "run_uncertainty_estimation/consistency_methods/reasoning_consistency.py",
+    "lines": 61
+   },
+   {
+    "path": "run_uncertainty_estimation/consistency_methods/rag_consistency.py",
+    "lines": 258
+   },
+   {
+    "path": "run_uncertainty_estimation/consistency_methods/models/trace_augmentor.py",
+    "lines": 616
+   },
+   {
+    "path": "run_uncertainty_estimation/ue_calculation.py (lines 1-386)",
+    "lines": 386
+   },
+   {
+    "path": "run_uncertainty_estimation/src/uncertainty_estimator.py",
+    "lines": 285
+   },
+   {
+    "path": "run_uncertainty_estimation/ue_methods/__init__.py",
+    "lines": 29
+   },
+   {
+    "path": "run_uncertainty_estimation/ue_methods/majority_voting.py",
+    "lines": 40
+   },
+   {
+    "path": "run_uncertainty_estimation/ue_methods/p_true.py",
+    "lines": 97
+   },
+   {
+    "path": "run_rag_methods/src/semantic_equivalence.py",
+    "lines": 126
+   },
+   {
+    "path": "run_rag_methods/prompts/semantic_equivalence_prompt_template.txt",
+    "lines": 34
+   },
+   {
+    "path": "run_rag_methods/src/correctness.py",
+    "lines": 83
+   },
+   {
+    "path": "run_rag_methods/src/rag_methods.py (lines 1-176, BasicRAG; lines 2801-2981, SearchR1_RAG)",
+    "lines": 357
+   },
+   {
+    "path": "run_rag_methods/src/retrievers_local.py",
+    "lines": 367
+   },
+   {
+    "path": "run_rag_methods/src/generators.py (lines 1-32 and 138-252)",
+    "lines": 147
+   },
+   {
+    "path": "run_rag_methods/rag_generation.py (lines 29-200 and 251-300)",
+    "lines": 222
+   },
+   {
+    "path": "run_rag_methods/src/download.py",
+    "lines": 33
+   },
+   {
+    "path": "utils/general_utils.py (set_seed, passages2string)",
+    "lines": 20
+   },
+   {
+    "path": "scripts/run_ue_framework.sh",
+    "lines": 106
+   },
+   {
+    "path": "scripts/run_rag_framework.sh",
+    "lines": 93
+   },
+   {
+    "path": "scripts/download.sh",
+    "lines": 12
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "run_rag_methods/src/rag_methods.py (other classes: IRCoT, FLARE, DRAGIN, SelfAsk, ReAct, Search-o1, ReSearch; lines 177-2800)",
+   "reason": "other RAR systems, not reproduced"
+  },
+  {
+   "path": "run_rag_methods/src/rag_methods.py (lines 2982-3502)",
+   "reason": "commented-out legacy code, skimmed only"
+  },
+  {
+   "path": "run_uncertainty_estimation/ue_calculation.py (lines 387-958)",
+   "reason": "DeLong and bootstrap helpers plus argparse; the study uses its own paired bootstrap; to be read if DeLong is reported"
+  },
+  {
+   "path": "run_uncertainty_estimation/ue_methods/ (pe, se, mars, sar, lars, num_semantic_set, sum_eigen, eccentricity, matrix_degree, confidence, entropy, self_detection)",
+   "reason": "estimation-based baselines outside the reproduced cell"
+  },
+  {
+   "path": "run_uncertainty_estimation/consistency_methods/rrr_consistency.py, fa_consistency.py",
+   "reason": "RrrC and FA baselines outside the reproduced comparison"
+  },
+  {
+   "path": "run_uncertainty_estimation/src/scoring_methods/, ue_templates.py",
+   "reason": "white-box scoring helpers; P(true) template file to read if P(true) is run"
+  },
+  {
+   "path": "run_rag_selector/",
+   "reason": "model selection task, not reproduced"
+  },
+  {
+   "path": "run_rag_methods/src/index_builder.py, retrievers_server.py",
+   "reason": "prebuilt BM25 index used; no HTTP retrieval server"
+  },
+  {
+   "path": "run_rag_methods/src/templetes.py, examplers.py, prompts/query_decomposition_prompt_template.txt",
+   "reason": "prompts for other RAR systems; SearchR1_RAG holds its own prompt"
+  },
+  {
+   "path": "run_rag_methods/run_framework.py",
+   "reason": "argument wrapper for rag_generation.py"
+  },
+  {
+   "path": "run_rag_methods/src/generators.py (API generator, batch and attention helpers)",
+   "reason": "OpenAI path and FLARE/DRAGIN helpers not used"
+  },
+  {
+   "path": "utils/mcts_utils.py, rest of utils/general_utils.py",
+   "reason": "not imported by the R2C path (mcts_utils) or entailment clustering for other estimators"
+  },
+  {
+   "path": "scripts/build_index.sh, retrieval_lunch.sh, run_rag_selector_framework.sh",
+   "reason": "index building, retrieval server and selector, not used"
+  }
+ ],
+ "open_questions": [
+  "The 500 sampled PopQA test ids were not released; can they be reconstructed from seed 10 (FlashRAG popqa test, shuffle(seed=10), first 2000, then random.sample of 500)?",
+  "Code applies QP, CR and AV with the secondary model Qwen2.5-7B-Instruct, while the paper writes pi_theta; which was used for Table 1?",
+  "R2C and ReaC continuations run at T = 0.7 (generator default) while SelfC samples at T = 1.0; does the 13.29 point gap over SelfC on Search-R1 PopQA depend on this temperature difference?",
+  "The CR prompt sees only the original search query, not the retrieved documents; is that intended?",
+  "Equivalence judgments are sampled (T = 0.7, one token) and the check_answers_equiv prompt lacks a newline between the two answers; how much does AUROC move across judge reruns?",
+  "How many Search-R1 PopQA traces have no search step, where R2C falls back to last-think truncation?",
+  "Were Table 1 numbers from a single run? The compiled paper does not say; a commented-out source line says single run.",
+  "Does the wiki-18 BM25 Lucene index store document text, or is the 5.12 GB corpus also required?"
+ ],
+ "lines_read_total": 3714,
+ "note": "Lines read (3,714) exceed the 3,000 guide by about 700: the README, the prompt template and three shell entry scripts (415 lines) were read to pin settings, and Python on the reproduced path is 3,299 lines.",
+ "backup_paper": {
+  "title": "Total Recall QA: A Verifiable Evaluation Suite for Deep Research Agents",
+  "version": "arXiv:2603.18516v2; DOI 10.1145/3805712.3808629",
+  "pdf_sha256": "1e6baa1e05f1c8e14381dd79a3eb1d877e006024dbb98e2a3a5188eccb445440",
+  "depth": "focused: sections for the reproduced result read in full, the rest skimmed",
+  "pages_total": 9,
+  "sections_read": [
+   "Section 4 Experimental Setup (LaTeX source, full)",
+   "Section 5 Results (LaTeX source, full) with Tables 5, 6, 7, 8",
+   "Table 2 dataset statistics and Table 3 aggregation operators (PDF text)",
+   "Introduction footnote on the canary string and the request not to reveal examples"
+  ],
+  "sections_skimmed": [
+   "Section 2 data collection",
+   "Section 3 statistics",
+   "Introduction requirements list"
+  ],
+  "code": {
+   "repo": "https://github.com/mahta-r/total-recall-qa",
+   "commit": "efd4e8ab219afa03fefde62abcdb0964ea286ef9",
+   "license": "MIT",
+   "files_read": [
+    "c5_task_evaluation/metrics/generation_eval_metrics.py (127 lines, full)",
+    "c5_task_evaluation/run_evalution.py lines 130 to 253 and 380 to 530 (result format and aggregation)"
+   ]
+  },
+  "open_questions": [
+   "The scorer docstring says gold is rounded to 2 decimals but the call passes decimals=3; the stored values follow the call.",
+   "Search-o1 per-query records carry no entity_recall field although its metrics.json reports one."
+  ]
+ }
+}

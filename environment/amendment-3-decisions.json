@@ -1,0 +1,146 @@
+{
+ "amendment": "AMENDMENT-3.md",
+ "rule": "supported if the seed-1 95% lower bound exceeds null_value; refuted if the upper bound is below it; tie if the interval lies within tie_margin of it; inconclusive otherwise; inconclusive (floor not met) under 30 positive units; a p_value rule is supported if p is below alpha",
+ "decisions": [
+  {
+   "name": "E1: AUROC(s) minus AUROC(b), s = 3b + k, three agents pooled, Ecommerce (does k add to parse status)",
+   "estimate": "/splits/ecommerce_test/query_bootstrap/pooled/diff_s_minus_b/point",
+   "interval": "/splits/ecommerce_test/query_bootstrap/pooled/diff_s_minus_b/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/ecommerce_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "E2: AUROC(k) minus AUROC(b), three agents pooled, Ecommerce",
+   "estimate": "/splits/ecommerce_test/query_bootstrap/pooled/diff_k_minus_b/point",
+   "interval": "/splits/ecommerce_test/query_bootstrap/pooled/diff_k_minus_b/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/ecommerce_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "E3: AUROC(k) among parsed target answers only, three agents pooled, Ecommerce",
+   "estimate": "/splits/ecommerce_test/query_bootstrap/pooled/auroc_k_parsed_only/point",
+   "interval": "/splits/ecommerce_test/query_bootstrap/pooled/auroc_k_parsed_only/ci95",
+   "null_value": 0.5,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/ecommerce_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "E4: agent-stratified AUROC(k), Ecommerce",
+   "estimate": "/splits/ecommerce_test/query_bootstrap/stratified/auroc_k/point",
+   "interval": "/splits/ecommerce_test/query_bootstrap/stratified/auroc_k/ci95",
+   "null_value": 0.5,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/ecommerce_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "E5: agent-stratified excess AUROC of k over the within-magnitude null, Ecommerce",
+   "estimate": "/splits/ecommerce_test/query_bootstrap/stratified/excess_k/point",
+   "interval": "/splits/ecommerce_test/query_bootstrap/stratified/excess_k/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/ecommerce_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "E6: agent-stratified AUROC(s) minus AUROC(b), Ecommerce",
+   "estimate": "/splits/ecommerce_test/query_bootstrap/stratified/diff_s_minus_b/point",
+   "interval": "/splits/ecommerce_test/query_bootstrap/stratified/diff_s_minus_b/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/ecommerce_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "E7: question-level within-bin permutation p for pooled AUROC(k), Ecommerce",
+   "kind": "p_value",
+   "p": "/splits/ecommerce_test/permutation_null/pooled/p_one_sided",
+   "alpha": 0.05
+  },
+  {
+   "name": "E8: question-level within-bin permutation p for agent-stratified AUROC(k), Ecommerce",
+   "kind": "p_value",
+   "p": "/splits/ecommerce_test/permutation_null/stratified/p_one_sided",
+   "alpha": 0.05
+  },
+  {
+   "name": "W1: EM among parsed outputs, ReAct minus Search-o1, Wiki2 (reversal of the printed ranking if above 0)",
+   "estimate": "/splits/wiki2_test/query_bootstrap/em_diff/react_minus_search_o1/parsed/point",
+   "interval": "/splits/wiki2_test/query_bootstrap/em_diff/react_minus_search_o1/parsed/ci95",
+   "null_value": 0.0,
+   "tie_margin": null,
+   "floors": []
+  },
+  {
+   "name": "W2: EM over all questions, ReAct minus Search-o1, Wiki2 (the printed comparison)",
+   "estimate": "/splits/wiki2_test/query_bootstrap/em_diff/react_minus_search_o1/overall/point",
+   "interval": "/splits/wiki2_test/query_bootstrap/em_diff/react_minus_search_o1/overall/ci95",
+   "null_value": 0.0,
+   "tie_margin": null,
+   "floors": []
+  },
+  {
+   "name": "W3: EM on questions where all three agents parsed, ReAct minus Search-o1, Wiki2",
+   "estimate": "/splits/wiki2_test/query_bootstrap/em_diff/react_minus_search_o1/common_parsed/point",
+   "interval": "/splits/wiki2_test/query_bootstrap/em_diff/react_minus_search_o1/common_parsed/ci95",
+   "null_value": 0.0,
+   "tie_margin": null,
+   "floors": []
+  },
+  {
+   "name": "W4: AUROC(s) minus AUROC(b), three agents pooled, Wiki2 (exploratory)",
+   "estimate": "/splits/wiki2_test/query_bootstrap/pooled/diff_s_minus_b/point",
+   "interval": "/splits/wiki2_test/query_bootstrap/pooled/diff_s_minus_b/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/wiki2_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "W5: AUROC(k) minus AUROC(b), three agents pooled, Wiki2 (exploratory)",
+   "estimate": "/splits/wiki2_test/query_bootstrap/pooled/diff_k_minus_b/point",
+   "interval": "/splits/wiki2_test/query_bootstrap/pooled/diff_k_minus_b/ci95",
+   "null_value": 0.0,
+   "tie_margin": 0.03,
+   "floors": [
+    {
+     "pointer": "/splits/wiki2_test/positives/positive_units",
+     "min": 30
+    }
+   ]
+  }
+ ]
+}

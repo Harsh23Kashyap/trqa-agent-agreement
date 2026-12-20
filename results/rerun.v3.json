@@ -1,0 +1,83 @@
+{
+ "label": "clean rerun",
+ "scope": "fix round 2: AMENDMENT-3 (a3-parse); the fix-round-1 rerun of AMENDMENT-1 and AMENDMENT-2 is kept unchanged in results/rerun.v2.json and the 2026-12-09 rerun of the sealed extension in results/rerun.v1.json",
+ "environment": "fresh venv private/a3-rerun-venv built with UV_NO_CACHE=1 and uv sync --frozen --no-cache from environment/uv.lock; bytecode off (-B, PYTHONDONTWRITEBYTECODE, empty PYTHONPYCACHEPREFIX), pytest cache plugin off, minimal environment with no credentials, new process per step, new run name",
+ "runs": {
+  "a3-parse": "a3-parse-rerun"
+ },
+ "finished": "2026-12-11T10:35:32+0530",
+ "commands": [
+  "private/a3-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+  "private/a3-rerun-venv/bin/python -B scripts/run_amendment3.py a3-parse-rerun",
+  "private/a3-rerun-venv/bin/python -B validate/validate_amendment3.py a3-parse-rerun results/amendment-3-rerun-validation.json"
+ ],
+ "receipts": {
+  "tests": "results/receipts/a3-rerun-tests.json.gz",
+  "a3": "results/receipts/a3-rerun-a3.json.gz",
+  "validation": "results/receipts/a3-rerun-validation.json.gz"
+ },
+ "step_results": {
+  "tests": {
+   "command": "private/a3-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+   "returncode": 0,
+   "seconds": 49.127,
+   "stdout_tail": "............................                                             [100%]\n28 passed in 48.52s\n",
+   "stderr_tail": ""
+  },
+  "a3": {
+   "command": "private/a3-rerun-venv/bin/python -B scripts/run_amendment3.py a3-parse-rerun",
+   "returncode": 0,
+   "seconds": 25.952,
+   "stdout_tail": "in-bin permutation p for agent-stratified AUROC(k), Ecommerce\", \"supported\"], [\"W1: EM among parsed outputs, ReAct minus Search-o1, Wiki2 (reversal of the printed ranking if above 0)\", \"inconclusive\"], [\"W2: EM over all questions, ReAct minus Search-o1, Wiki2 (the printed comparison)\", \"inconclusive\"], [\"W3: EM on questions where all three agents parsed, ReAct minus Search-o1, Wiki2\", \"inconclusive\"], [\"W4: AUROC(s) minus AUROC(b), three agents pooled, Wiki2 (exploratory)\", \"supported\"], [\"W5: AUROC(k) minus AUROC(b), three agents pooled, Wiki2 (exploratory)\", \"supported\"]], \"seconds\": 24.51}\n",
+   "stderr_tail": ""
+  },
+  "validation": {
+   "command": "private/a3-rerun-venv/bin/python -B validate/validate_amendment3.py a3-parse-rerun results/amendment-3-rerun-validation.json",
+   "returncode": 0,
+   "seconds": 30.473,
+   "stdout_tail": "{\"passed\": true, \"n_checks\": 627, \"n_failed\": 0, \"corruptions_rejected\": 27, \"corruptions\": 27, \"seconds\": 29.1}\n",
+   "stderr_tail": ""
+  }
+ },
+ "compared": [
+  "results/amendment/a3-parse-rerun/summary.json:amendment",
+  "results/amendment/a3-parse-rerun/summary.json:decisions",
+  "results/amendment/a3-parse-rerun/summary.json:permutations",
+  "results/amendment/a3-parse-rerun/summary.json:resamples",
+  "results/amendment/a3-parse-rerun/summary.json:seeds",
+  "results/amendment/a3-parse-rerun/summary.json:splits",
+  "results/amendment/a3-parse-rerun/summary.json:table5_all_splits",
+  "results/amendment/a3-parse-rerun/summary.json:tie_to_a2",
+  "results/amendment/a3-parse-rerun/summary.json:run equals a3-parse-rerun",
+  "exit code of tests",
+  "exit code of a3",
+  "exit code of validation",
+  "results/amendment-3-rerun-validation.json:passed"
+ ],
+ "excluded_fields": [
+  "run",
+  "seconds",
+  "progress.jsonl timestamps",
+  "receipt timings"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (AMENDMENT-3 Rerun tolerance)"
+ },
+ "earlier_records": {
+  "v2": {
+   "path": "results/rerun.v2.json",
+   "sha256": "4159894e874a065261a214d7b7d950cf06af03d7385c718b2277ef162f3433ff",
+   "matched": true,
+   "n_compared": 33
+  },
+  "v1": {
+   "path": "results/rerun.v1.json",
+   "sha256": "ae9ed4cce5d0bc1fd8d9d796edca510e4a330bce436f6084c5b4de0d99aab977",
+   "matched": true,
+   "n_compared": 27
+  }
+ },
+ "matched_fix_round_2": true,
+ "matched": true,
+ "differences": []
+}

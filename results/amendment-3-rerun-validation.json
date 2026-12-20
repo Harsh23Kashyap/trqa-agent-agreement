@@ -1,0 +1,4158 @@
+{
+ "validator": "validate/validate_amendment3.py",
+ "scope": "AMENDMENT-3 run a3-parse-rerun: every point statistic, count and flag in its summary recomputed from the released per-query files; intervals on an independent Philox stream; permutation null on its own cycles",
+ "inputs": {
+  "results/amendment/a3-parse-rerun/summary.json": "246034603d19ef59627ffceda9ec678d2b2865f941ae2c994a508049d8a8c50c",
+  "wiki1_test/deep_research_react": "2c9c7971a1cc072f941844ebcfbe8784bc3ec7676f97c697d6ce0ef4e4294c04",
+  "wiki1_test/deep_research_search_o1": "9246788107ddbafafa9ed40531b4ebc69e24474dfbc757d28a79640c4f0eae76",
+  "wiki1_test/deep_research_search_r1": "3aee58392ae9bf5f51a831b9dd3873c63238d1ce203adb32dc36b581a5b07b46",
+  "wiki1_test/qwen-2.5-7b-instruct_no_retrieval": "c625983c206c6b5d0b19dc04c1470e34cf567ccc7ec3c806363b3182b51fde78",
+  "wiki1_test/qwen-2.5-7b-instruct_single_retrieval_e5": "32e8e9551242336ca1bc6a94d71b6c7e7e6d5924076d1072115146a8996b6ce6",
+  "wiki2_test/deep_research_react": "9131063a5bcdace228659e2ac39f7508e3c8c104e6646feda334b48404ad9589",
+  "wiki2_test/deep_research_search_o1": "518dd604b0b68d88a543282f47afd7f420ddd17cf0f99713234082537d9234fa",
+  "wiki2_test/deep_research_search_r1": "1cbbbe838a6e7ab87e37058c95587b9fdd9b69d0b1b750cba2fa19b021808668",
+  "wiki2_test/qwen-2.5-7b-instruct_no_retrieval": "c3464fdb03f2350254e7b30a8e63e6e29d572bdd778e9e751030578124ac8cc2",
+  "wiki2_test/qwen-2.5-7b-instruct_single_retrieval_e5": "1b6322d0bdd2ac94a25f2014daff9272b119ac1de31d04f016f3aab71e61a6e7",
+  "ecommerce_test/deep_research_react": "5dd13160163ede491847c9b2ffe92fad09fad02b0a4fd418ba37cb4abfc0ed2a",
+  "ecommerce_test/deep_research_search_o1": "7ed0616d9eead40df050830dc771c86657fb36cb18a9ac74d8da2862bcbe8b80",
+  "ecommerce_test/deep_research_search_r1": "a7d51ffb301315a2eaae385099115499dfe78dd787e47791e5cee13f3bda0317",
+  "ecommerce_test/qwen-2.5-7b-instruct_no_retrieval": "2879151f68c04eb4b3b2d2684aba385dae28515606865a0c652ddfd545a19b7c",
+  "ecommerce_test/qwen-2.5-7b-instruct_single_retrieval_e5": "dc037355ebf5758d0c8c751cc5b6a0bbf568597c68701f533672e3de82f973c5",
+  "environment/amendment-3-decisions.json": "1269feea7c5589557badd170a3b7ce627ae1dab39c3311fd9cda6c090ee69367",
+  "environment/table5-printed.json": "10e77a1779a8be451f69627386c6f529d237126637e90b27602da81138c24fa0",
+  "results/amendment/a2-ecommerce/summary.json": "d59feca412cbcaeb294277210645f6d5dda9c6a4ecc09e0c08ebdaff1fabf603"
+ },
+ "imports": "numpy, scipy, validate/validate_amendment.py (parser, bins, exact null); nothing from src/ or scripts/",
+ "streams": {
+  "bootstrap": "Philox(20261211), 10000 multinomial question resamples",
+  "permutation": "Philox(20261212), 10000 question-level within-bin cycles"
+ },
+ "tolerances": {
+  "points": 1e-09,
+  "intervals": "0.01 (0.03 under 30 positive units), or 1.5 times the producer's spread over seeds 1 to 5 where larger",
+  "permutation_mean": 0.005,
+  "permutation_quantiles": 0.015,
+  "permutation_p": "same decision at 0.05; equal when no draw reaches the observed value"
+ },
+ "passed": true,
+ "n_checks": 627,
+ "n_failed": 0,
+ "checks": [
+  {
+   "name": "run name",
+   "ok": true,
+   "detail": "a3-parse-rerun"
+  },
+  {
+   "name": "seal results/freeze.json:PROTOCOL.md",
+   "ok": true,
+   "detail": "e0588142e36f"
+  },
+  {
+   "name": "seal results/freeze.json:environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3"
+  },
+  {
+   "name": "seal results/freeze.json:environment/pyproject.toml",
+   "ok": true,
+   "detail": "bbc88a72b3ff"
+  },
+  {
+   "name": "seal results/freeze.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze.json:scripts/run_extension.py",
+   "ok": true,
+   "detail": "b81da475d21b"
+  },
+  {
+   "name": "seal results/freeze.json:src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8b"
+  },
+  {
+   "name": "seal results/freeze.json:tests/test_trqa_score.py",
+   "ok": true,
+   "detail": "ca24dfe700c7"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:AMENDMENT-1.md",
+   "ok": true,
+   "detail": "e0cbee0979c9"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:scripts/run_amendment.py",
+   "ok": true,
+   "detail": "4e4f15154e08"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:src/chance_null.py",
+   "ok": true,
+   "detail": "07c7829ab34c"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:tests/test_chance_null.py",
+   "ok": true,
+   "detail": "ab6d636f8914"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:AMENDMENT-2.md",
+   "ok": true,
+   "detail": "fdde686294f0"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:environment/amendment-2-decisions.json",
+   "ok": true,
+   "detail": "beb5b5b7783c"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:environment/inputs-ecommerce.sha256",
+   "ok": true,
+   "detail": "c81fb5a9a6f4"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:scripts/run_amendment.py",
+   "ok": true,
+   "detail": "4e4f15154e08"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:scripts/run_amendment2.py",
+   "ok": true,
+   "detail": "c52799fab820"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:src/chance_null.py",
+   "ok": true,
+   "detail": "07c7829ab34c"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8b"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:tests/test_amendment2.py",
+   "ok": true,
+   "detail": "3d95ab06102c"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:AMENDMENT-3.md",
+   "ok": true,
+   "detail": "8831b1a2f0a5"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/amendment-3-decisions.json",
+   "ok": true,
+   "detail": "1269feea7c55"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/inputs-ecommerce.sha256",
+   "ok": true,
+   "detail": "c81fb5a9a6f4"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/table5-printed.json",
+   "ok": true,
+   "detail": "10e77a1779a8"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:scripts/run_amendment.py",
+   "ok": true,
+   "detail": "4e4f15154e08"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:scripts/run_amendment2.py",
+   "ok": true,
+   "detail": "c52799fab820"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:scripts/run_amendment3.py",
+   "ok": true,
+   "detail": "eaf1422908b0"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:src/chance_null.py",
+   "ok": true,
+   "detail": "07c7829ab34c"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8b"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:tests/test_amendment3.py",
+   "ok": true,
+   "detail": "3b00f2ac1748"
+  },
+  {
+   "name": "input hash wiki1_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "2c9c7971a1cc"
+  },
+  {
+   "name": "input hash wiki1_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "9246788107dd"
+  },
+  {
+   "name": "input hash wiki1_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "3aee58392ae9"
+  },
+  {
+   "name": "input hash wiki1_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "c625983c206c"
+  },
+  {
+   "name": "input hash wiki1_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "32e8e9551242"
+  },
+  {
+   "name": "wiki1_test: cohort size",
+   "ok": true,
+   "detail": "169 vs 169"
+  },
+  {
+   "name": "wiki1_test: positives block",
+   "ok": true,
+   "detail": "{\"positive_units\": 46, \"questions_with_a_correct_agent\": 32, \"questions_by_number_of_correct_agents\": {\"0\": 137, \"1\": 20, \"2\": 10, \"3\": 2}, \"positives_per_agent\": {\"react\": 9, \"search_o1\": 19, \"search_r1\": 18}}"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_react overall",
+   "ok": true,
+   "detail": "9 of 169"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_react among_parsed",
+   "ok": true,
+   "detail": "9 of 120"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_react among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "7 of 96"
+  },
+  {
+   "name": "wiki1_test: correct but unparsed deep_research_react",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: record mismatches deep_research_react",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_search_o1 overall",
+   "ok": true,
+   "detail": "19 of 169"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_search_o1 among_parsed",
+   "ok": true,
+   "detail": "19 of 160"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_search_o1 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "11 of 96"
+  },
+  {
+   "name": "wiki1_test: correct but unparsed deep_research_search_o1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: record mismatches deep_research_search_o1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_search_r1 overall",
+   "ok": true,
+   "detail": "18 of 169"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_search_r1 among_parsed",
+   "ok": true,
+   "detail": "18 of 145"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM deep_research_search_r1 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "10 of 96"
+  },
+  {
+   "name": "wiki1_test: correct but unparsed deep_research_search_r1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: record mismatches deep_research_search_r1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval overall",
+   "ok": true,
+   "detail": "4 of 169"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval among_parsed",
+   "ok": true,
+   "detail": "4 of 69"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "1 of 96"
+  },
+  {
+   "name": "wiki1_test: correct but unparsed qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: record mismatches qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 overall",
+   "ok": true,
+   "detail": "6 of 169"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 among_parsed",
+   "ok": true,
+   "detail": "6 of 76"
+  },
+  {
+   "name": "wiki1_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "4 of 96"
+  },
+  {
+   "name": "wiki1_test: correct but unparsed qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: record mismatches qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki1_test: agent rankings",
+   "ok": true,
+   "detail": "{\"overall\": [\"search_o1\", \"search_r1\", \"react\"], \"among_parsed\": [\"search_r1\", \"search_o1\", \"react\"], \"among_all_three_agents_parsed\": [\"search_o1\", \"search_r1\", \"react\"]}"
+  },
+  {
+   "name": "wiki1_test: Table 5 cells (count, exact, rounding, truncation, flags)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki1_test: Table 5 cell counts",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 23, \"truncation_matches\": 17, \"both_match\": 15, \"neither_matches\": 0}"
+  },
+  {
+   "name": "wiki1_test: point react/auroc_k",
+   "ok": true,
+   "detail": "summary 0.7208333333333333 vs 0.7208333333333333"
+  },
+  {
+   "name": "wiki1_test: point react/auroc_b",
+   "ok": true,
+   "detail": "summary 0.653125 vs 0.653125"
+  },
+  {
+   "name": "wiki1_test: point react/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7888888888888889 vs 0.7888888888888889"
+  },
+  {
+   "name": "wiki1_test: point react/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6956956956956957 vs 0.6956956956956957"
+  },
+  {
+   "name": "wiki1_test: point react/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.525094703680083 vs 0.525094703680083"
+  },
+  {
+   "name": "wiki1_test: point react/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.06770833333333337 vs 0.06770833333333337"
+  },
+  {
+   "name": "wiki1_test: point react/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.1357638888888889 vs 0.1357638888888889"
+  },
+  {
+   "name": "wiki1_test: point react/excess_k",
+   "ok": true,
+   "detail": "summary 0.19573862965325028 vs 0.19573862965325028"
+  },
+  {
+   "name": "wiki1_test: point search_o1/auroc_k",
+   "ok": true,
+   "detail": "summary 0.7021052631578948 vs 0.7021052631578948"
+  },
+  {
+   "name": "wiki1_test: point search_o1/auroc_b",
+   "ok": true,
+   "detail": "summary 0.53 vs 0.53"
+  },
+  {
+   "name": "wiki1_test: point search_o1/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7147368421052631 vs 0.7147368421052631"
+  },
+  {
+   "name": "wiki1_test: point search_o1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.696528555431131 vs 0.696528555431131"
+  },
+  {
+   "name": "wiki1_test: point search_o1/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.5115594811712098 vs 0.5115594811712095"
+  },
+  {
+   "name": "wiki1_test: point search_o1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.17210526315789476 vs 0.17210526315789476"
+  },
+  {
+   "name": "wiki1_test: point search_o1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.1847368421052631 vs 0.1847368421052631"
+  },
+  {
+   "name": "wiki1_test: point search_o1/excess_k",
+   "ok": true,
+   "detail": "summary 0.19054578198668504 vs 0.19054578198668526"
+  },
+  {
+   "name": "wiki1_test: point search_r1/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6975717439293598 vs 0.6975717439293598"
+  },
+  {
+   "name": "wiki1_test: point search_r1/auroc_b",
+   "ok": true,
+   "detail": "summary 0.5794701986754967 vs 0.5794701986754967"
+  },
+  {
+   "name": "wiki1_test: point search_r1/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7328918322295805 vs 0.7328918322295805"
+  },
+  {
+   "name": "wiki1_test: point search_r1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6824146981627297 vs 0.6824146981627297"
+  },
+  {
+   "name": "wiki1_test: point search_r1/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.5580279504160299 vs 0.5580279504160299"
+  },
+  {
+   "name": "wiki1_test: point search_r1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.11810154525386318 vs 0.11810154525386318"
+  },
+  {
+   "name": "wiki1_test: point search_r1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.1534216335540839 vs 0.1534216335540839"
+  },
+  {
+   "name": "wiki1_test: point search_r1/excess_k",
+   "ok": true,
+   "detail": "summary 0.1395437935133299 vs 0.1395437935133299"
+  },
+  {
+   "name": "wiki1_test: point pooled/auroc_k",
+   "ok": true,
+   "detail": "summary 0.707252664340281 vs 0.707252664340281"
+  },
+  {
+   "name": "wiki1_test: point pooled/auroc_b",
+   "ok": true,
+   "detail": "summary 0.588937093275488 vs 0.588937093275488"
+  },
+  {
+   "name": "wiki1_test: point pooled/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7459209657644063 vs 0.7459209657644063"
+  },
+  {
+   "name": "wiki1_test: point pooled/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6909487208902145 vs 0.6909487208902145"
+  },
+  {
+   "name": "wiki1_test: point pooled/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.5333668579272656 vs 0.5333668579272661"
+  },
+  {
+   "name": "wiki1_test: point pooled/excess_k",
+   "ok": true,
+   "detail": "summary 0.17388580641301543 vs 0.17388580641301488"
+  },
+  {
+   "name": "wiki1_test: point pooled/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.11831557106479296 vs 0.11831557106479296"
+  },
+  {
+   "name": "wiki1_test: point pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.1569838724889182 vs 0.1569838724889182"
+  },
+  {
+   "name": "wiki1_test: point pooled/within_value_k",
+   "ok": true,
+   "detail": "summary 0.6435257410296412 vs 0.6435257410296412"
+  },
+  {
+   "name": "wiki1_test: point stratified/auroc_k",
+   "ok": true,
+   "detail": "summary 0.704195205479452 vs 0.704195205479452"
+  },
+  {
+   "name": "wiki1_test: point stratified/auroc_b",
+   "ok": true,
+   "detail": "summary 0.574486301369863 vs 0.574486301369863"
+  },
+  {
+   "name": "wiki1_test: point stratified/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7370148401826484 vs 0.7370148401826484"
+  },
+  {
+   "name": "wiki1_test: point stratified/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6909792085848424 vs 0.6909792085848424"
+  },
+  {
+   "name": "wiki1_test: point stratified/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.532363136967471 vs 0.5323631369674708"
+  },
+  {
+   "name": "wiki1_test: point stratified/excess_k",
+   "ok": true,
+   "detail": "summary 0.17183206851198107 vs 0.17183206851198118"
+  },
+  {
+   "name": "wiki1_test: point stratified/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.12970890410958902 vs 0.12970890410958902"
+  },
+  {
+   "name": "wiki1_test: point stratified/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.1625285388127854 vs 0.1625285388127854"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney react/auroc_k",
+   "ok": true,
+   "detail": "0.7208333333333333"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney react/auroc_b",
+   "ok": true,
+   "detail": "0.653125"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney react/auroc_s",
+   "ok": true,
+   "detail": "0.7888888888888889"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney search_o1/auroc_k",
+   "ok": true,
+   "detail": "0.7021052631578948"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney search_o1/auroc_b",
+   "ok": true,
+   "detail": "0.53"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney search_o1/auroc_s",
+   "ok": true,
+   "detail": "0.7147368421052631"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney search_r1/auroc_k",
+   "ok": true,
+   "detail": "0.6975717439293598"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney search_r1/auroc_b",
+   "ok": true,
+   "detail": "0.5794701986754967"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney search_r1/auroc_s",
+   "ok": true,
+   "detail": "0.7328918322295805"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney pooled/auroc_k",
+   "ok": true,
+   "detail": "0.707252664340281"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney pooled/auroc_b",
+   "ok": true,
+   "detail": "0.588937093275488"
+  },
+  {
+   "name": "wiki1_test: Mann-Whitney pooled/auroc_s",
+   "ok": true,
+   "detail": "0.7459209657644063"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_react/overall",
+   "ok": true,
+   "detail": "0.05325443786982249"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_react/parsed",
+   "ok": true,
+   "detail": "0.075"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_react/common_parsed",
+   "ok": true,
+   "detail": "0.07291666666666667"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_search_o1/overall",
+   "ok": true,
+   "detail": "0.11242603550295859"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_search_o1/parsed",
+   "ok": true,
+   "detail": "0.11875"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_search_o1/common_parsed",
+   "ok": true,
+   "detail": "0.11458333333333333"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_search_r1/overall",
+   "ok": true,
+   "detail": "0.10650887573964497"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_search_r1/parsed",
+   "ok": true,
+   "detail": "0.12413793103448276"
+  },
+  {
+   "name": "wiki1_test: point em deep_research_search_r1/common_parsed",
+   "ok": true,
+   "detail": "0.10416666666666667"
+  },
+  {
+   "name": "wiki1_test: point em qwen-2.5-7b-instruct_no_retrieval/overall",
+   "ok": true,
+   "detail": "0.023668639053254437"
+  },
+  {
+   "name": "wiki1_test: point em qwen-2.5-7b-instruct_no_retrieval/parsed",
+   "ok": true,
+   "detail": "0.057971014492753624"
+  },
+  {
+   "name": "wiki1_test: point em qwen-2.5-7b-instruct_no_retrieval/common_parsed",
+   "ok": true,
+   "detail": "0.010416666666666666"
+  },
+  {
+   "name": "wiki1_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/overall",
+   "ok": true,
+   "detail": "0.03550295857988166"
+  },
+  {
+   "name": "wiki1_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/parsed",
+   "ok": true,
+   "detail": "0.07894736842105263"
+  },
+  {
+   "name": "wiki1_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/common_parsed",
+   "ok": true,
+   "detail": "0.041666666666666664"
+  },
+  {
+   "name": "wiki1_test: point em_diff react_minus_search_o1/overall",
+   "ok": true,
+   "detail": "-0.0591715976331361"
+  },
+  {
+   "name": "wiki1_test: point em_diff react_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "-0.04375"
+  },
+  {
+   "name": "wiki1_test: point em_diff react_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "-0.04166666666666666"
+  },
+  {
+   "name": "wiki1_test: point em_diff search_r1_minus_search_o1/overall",
+   "ok": true,
+   "detail": "-0.005917159763313612"
+  },
+  {
+   "name": "wiki1_test: point em_diff search_r1_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "0.0053879310344827624"
+  },
+  {
+   "name": "wiki1_test: point em_diff search_r1_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "-0.010416666666666657"
+  },
+  {
+   "name": "wiki1_test: point em_diff react_minus_search_r1/overall",
+   "ok": true,
+   "detail": "-0.05325443786982249"
+  },
+  {
+   "name": "wiki1_test: point em_diff react_minus_search_r1/parsed",
+   "ok": true,
+   "detail": "-0.04913793103448276"
+  },
+  {
+   "name": "wiki1_test: point em_diff react_minus_search_r1/common_parsed",
+   "ok": true,
+   "detail": "-0.03125"
+  },
+  {
+   "name": "wiki1_test: permutation observed pooled",
+   "ok": true,
+   "detail": "0.707252664340281"
+  },
+  {
+   "name": "wiki1_test: permutation observed stratified",
+   "ok": true,
+   "detail": "0.704195205479452"
+  },
+  {
+   "name": "wiki1_test: permutation observed react",
+   "ok": true,
+   "detail": "0.7208333333333333"
+  },
+  {
+   "name": "wiki1_test: permutation observed search_o1",
+   "ok": true,
+   "detail": "0.7021052631578948"
+  },
+  {
+   "name": "wiki1_test: permutation observed search_r1",
+   "ok": true,
+   "detail": "0.6975717439293598"
+  },
+  {
+   "name": "wiki1_test: interval react/auroc_k",
+   "ok": true,
+   "detail": "summary [0.533, 0.9041] vs independent [0.5335, 0.9004] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval react/auroc_b",
+   "ok": true,
+   "detail": "summary [0.618, 0.6903] vs independent [0.6178, 0.6887] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval react/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6523, 0.9209] vs independent [0.6526, 0.9194] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval react/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.5043, 0.8854] vs independent [0.5027, 0.8829] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval react/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4718, 0.5903] vs independent [0.4727, 0.5899] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval react/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.1198, 0.2558] vs independent [-0.1242, 0.2546] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval react/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0031, 0.2701] vs independent [0.0018, 0.2694] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval react/excess_k",
+   "ok": true,
+   "detail": "summary [-0.0174, 0.4082] vs independent [-0.0225, 0.4016] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5784, 0.8207] vs independent [0.5802, 0.8207] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/auroc_b",
+   "ok": true,
+   "detail": "summary [0.5132, 0.5507] vs independent [0.5131, 0.5507] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/auroc_s",
+   "ok": true,
+   "detail": "summary [0.5966, 0.8273] vs independent [0.5987, 0.8275] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.5717, 0.816] vs independent [0.5735, 0.8155] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4687, 0.5666] vs independent [0.4679, 0.5656] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [0.0468, 0.2919] vs independent [0.0498, 0.2926] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0668, 0.2976] vs independent [0.0691, 0.2978] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_o1/excess_k",
+   "ok": true,
+   "detail": "summary [0.0812, 0.2999] vs independent [0.0822, 0.3011] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5703, 0.8236] vs independent [0.5713, 0.8199] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/auroc_b",
+   "ok": true,
+   "detail": "summary [0.5516, 0.6097] vs independent [0.5507, 0.6107] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6223, 0.8406] vs independent [0.6235, 0.8383] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.5541, 0.8101] vs independent [0.5544, 0.8068] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.5182, 0.6072] vs independent [0.5177, 0.6069] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0097, 0.2456] vs independent [-0.0092, 0.2429] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0452, 0.2622] vs independent [0.0461, 0.2594] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval search_r1/excess_k",
+   "ok": true,
+   "detail": "summary [0.0066, 0.2789] vs independent [0.0072, 0.2757] tol 0.030"
+  },
+  {
+   "name": "wiki1_test: interval pooled/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5952, 0.7982] vs independent [0.5957, 0.7962] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/auroc_b",
+   "ok": true,
+   "detail": "summary [0.5727, 0.6058] vs independent [0.5725, 0.6057] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6503, 0.8233] vs independent [0.6513, 0.8219] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.5763, 0.7844] vs independent [0.5772, 0.7822] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4992, 0.5741] vs independent [0.4991, 0.5747] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/excess_k",
+   "ok": true,
+   "detail": "summary [0.0623, 0.269] vs independent [0.0619, 0.2685] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [0.0073, 0.2103] vs independent [0.0075, 0.2074] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0631, 0.2344] vs independent [0.0635, 0.2324] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval pooled/within_value_k",
+   "ok": true,
+   "detail": "summary [0.4714, 0.7909] vs independent [0.4745, 0.7916] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5923, 0.7959] vs independent [0.5929, 0.7936] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/auroc_b",
+   "ok": true,
+   "detail": "summary [0.5562, 0.5926] vs independent [0.556, 0.5929] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6379, 0.8174] vs independent [0.6384, 0.8157] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.577, 0.7845] vs independent [0.5783, 0.7825] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4986, 0.5725] vs independent [0.4985, 0.5734] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/excess_k",
+   "ok": true,
+   "detail": "summary [0.0591, 0.2685] vs independent [0.0579, 0.2675] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [0.0198, 0.2218] vs independent [0.0182, 0.2196] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval stratified/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0665, 0.2422] vs independent [0.0675, 0.2399] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_react/overall",
+   "ok": true,
+   "detail": "summary [0.0237, 0.0888] vs independent [0.0237, 0.0888] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_react/parsed",
+   "ok": true,
+   "detail": "summary [0.0323, 0.1261] vs independent [0.0323, 0.125] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_react/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0227, 0.129] vs independent [0.023, 0.1294] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_search_o1/overall",
+   "ok": true,
+   "detail": "summary [0.0651, 0.1598] vs independent [0.0651, 0.1598] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [0.0701, 0.1698] vs independent [0.0701, 0.1709] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0538, 0.1828] vs independent [0.0549, 0.1828] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_search_r1/overall",
+   "ok": true,
+   "detail": "summary [0.0651, 0.1538] vs independent [0.0651, 0.1538] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_search_r1/parsed",
+   "ok": true,
+   "detail": "summary [0.0733, 0.18] vs independent [0.0738, 0.1812] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/deep_research_search_r1/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0455, 0.1683] vs independent [0.0472, 0.1702] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/qwen-2.5-7b-instruct_no_retrieval/overall",
+   "ok": true,
+   "detail": "summary [0.0059, 0.0473] vs independent [0.0059, 0.0473] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/qwen-2.5-7b-instruct_no_retrieval/parsed",
+   "ok": true,
+   "detail": "summary [0.0133, 0.1194] vs independent [0.0133, 0.1176] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/qwen-2.5-7b-instruct_no_retrieval/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0, 0.0337] vs independent [0.0, 0.0337] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/overall",
+   "ok": true,
+   "detail": "summary [0.0118, 0.0651] vs independent [0.0118, 0.0651] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/parsed",
+   "ok": true,
+   "detail": "summary [0.0253, 0.1429] vs independent [0.025, 0.1463] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0095, 0.086] vs independent [0.0097, 0.0865] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/react_minus_search_o1/overall",
+   "ok": true,
+   "detail": "summary [-0.1124, -0.0118] vs independent [-0.1124, -0.0118] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/react_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [-0.1031, 0.0158] vs independent [-0.1035, 0.016] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/react_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.1146, 0.0309] vs independent [-0.1158, 0.0274] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/search_r1_minus_search_o1/overall",
+   "ok": true,
+   "detail": "summary [-0.0592, 0.0473] vs independent [-0.0533, 0.0473] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/search_r1_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [-0.0509, 0.0617] vs independent [-0.0499, 0.0636] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/search_r1_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.0792, 0.0562] vs independent [-0.0795, 0.0588] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/react_minus_search_r1/overall",
+   "ok": true,
+   "detail": "summary [-0.1065, 0.0] vs independent [-0.1065, 0.0] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/react_minus_search_r1/parsed",
+   "ok": true,
+   "detail": "summary [-0.1137, 0.0152] vs independent [-0.1145, 0.0135] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: interval em_diff/react_minus_search_r1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.1011, 0.0349] vs independent [-0.101, 0.0341] tol 0.010"
+  },
+  {
+   "name": "wiki1_test: permutation null pooled",
+   "ok": true,
+   "detail": "summary mean 0.5334 p 0.00010; independent mean 0.5336 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "wiki1_test: permutation null stratified",
+   "ok": true,
+   "detail": "summary mean 0.5324 p 0.00010; independent mean 0.5326 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "wiki1_test: permutation null react",
+   "ok": true,
+   "detail": "summary mean 0.5252 p 0.00030; independent mean 0.5246 p 0.00060 (5 of 10000 at or above)"
+  },
+  {
+   "name": "wiki1_test: permutation null search_o1",
+   "ok": true,
+   "detail": "summary mean 0.5118 p 0.00010; independent mean 0.5120 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "wiki1_test: permutation null search_r1",
+   "ok": true,
+   "detail": "summary mean 0.5579 p 0.00110; independent mean 0.5584 p 0.00100 (9 of 10000 at or above)"
+  },
+  {
+   "name": "input hash wiki2_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "9131063a5bcd"
+  },
+  {
+   "name": "input hash wiki2_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "518dd604b0b6"
+  },
+  {
+   "name": "input hash wiki2_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "1cbbbe838a6e"
+  },
+  {
+   "name": "input hash wiki2_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "c3464fdb03f2"
+  },
+  {
+   "name": "input hash wiki2_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "1b6322d0bdd2"
+  },
+  {
+   "name": "wiki2_test: cohort size",
+   "ok": true,
+   "detail": "1258 vs 1258"
+  },
+  {
+   "name": "wiki2_test: positives block",
+   "ok": true,
+   "detail": "{\"positive_units\": 205, \"questions_with_a_correct_agent\": 135, \"questions_by_number_of_correct_agents\": {\"0\": 1123, \"1\": 83, \"2\": 34, \"3\": 18}, \"positives_per_agent\": {\"react\": 67, \"search_o1\": 77, \"search_r1\": 61}}"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_react overall",
+   "ok": true,
+   "detail": "67 of 1258"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_react among_parsed",
+   "ok": true,
+   "detail": "67 of 740"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_react among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "41 of 529"
+  },
+  {
+   "name": "wiki2_test: correct but unparsed deep_research_react",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: record mismatches deep_research_react",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_search_o1 overall",
+   "ok": true,
+   "detail": "77 of 1258"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_search_o1 among_parsed",
+   "ok": true,
+   "detail": "77 of 1020"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_search_o1 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "42 of 529"
+  },
+  {
+   "name": "wiki2_test: correct but unparsed deep_research_search_o1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: record mismatches deep_research_search_o1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_search_r1 overall",
+   "ok": true,
+   "detail": "61 of 1258"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_search_r1 among_parsed",
+   "ok": true,
+   "detail": "61 of 1033"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM deep_research_search_r1 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "41 of 529"
+  },
+  {
+   "name": "wiki2_test: correct but unparsed deep_research_search_r1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: record mismatches deep_research_search_r1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval overall",
+   "ok": true,
+   "detail": "31 of 1258"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval among_parsed",
+   "ok": true,
+   "detail": "31 of 651"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "13 of 529"
+  },
+  {
+   "name": "wiki2_test: correct but unparsed qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: record mismatches qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 overall",
+   "ok": true,
+   "detail": "43 of 1258"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 among_parsed",
+   "ok": true,
+   "detail": "43 of 437"
+  },
+  {
+   "name": "wiki2_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "21 of 529"
+  },
+  {
+   "name": "wiki2_test: correct but unparsed qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: record mismatches qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "wiki2_test: agent rankings",
+   "ok": true,
+   "detail": "{\"overall\": [\"search_o1\", \"react\", \"search_r1\"], \"among_parsed\": [\"react\", \"search_o1\", \"search_r1\"], \"among_all_three_agents_parsed\": [\"search_o1\", \"react\", \"search_r1\"]}"
+  },
+  {
+   "name": "wiki2_test: Table 5 cells (count, exact, rounding, truncation, flags)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test: Table 5 cell counts",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 20, \"truncation_matches\": 17, \"both_match\": 12, \"neither_matches\": 0}"
+  },
+  {
+   "name": "wiki2_test: point react/auroc_k",
+   "ok": true,
+   "detail": "summary 0.7062107598030001 vs 0.7062107598030001"
+  },
+  {
+   "name": "wiki2_test: point react/auroc_b",
+   "ok": true,
+   "detail": "summary 0.7174643157010915 vs 0.7174643157010915"
+  },
+  {
+   "name": "wiki2_test: point react/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7938456332944848 vs 0.7938456332944848"
+  },
+  {
+   "name": "wiki2_test: point react/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.635171098445366 vs 0.635171098445366"
+  },
+  {
+   "name": "wiki2_test: point react/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.46828007369982355 vs 0.4682800736998218"
+  },
+  {
+   "name": "wiki2_test: point react/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary -0.011253555898091405 vs -0.011253555898091405"
+  },
+  {
+   "name": "wiki2_test: point react/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.07638131759339328 vs 0.07638131759339328"
+  },
+  {
+   "name": "wiki2_test: point react/excess_k",
+   "ok": true,
+   "detail": "summary 0.23793068610317653 vs 0.2379306861031783"
+  },
+  {
+   "name": "wiki2_test: point search_o1/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6934855999208243 vs 0.6934855999208243"
+  },
+  {
+   "name": "wiki2_test: point search_o1/auroc_b",
+   "ok": true,
+   "detail": "summary 0.6007620660457239 vs 0.6007620660457239"
+  },
+  {
+   "name": "wiki2_test: point search_o1/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7340521459911807 vs 0.7340521459911807"
+  },
+  {
+   "name": "wiki2_test: point search_o1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6669306303452645 vs 0.6669306303452645"
+  },
+  {
+   "name": "wiki2_test: point search_o1/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.45244411865945844 vs 0.45244411865945994"
+  },
+  {
+   "name": "wiki2_test: point search_o1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.09272353387510035 vs 0.09272353387510035"
+  },
+  {
+   "name": "wiki2_test: point search_o1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.13329007994545683 vs 0.13329007994545683"
+  },
+  {
+   "name": "wiki2_test: point search_o1/excess_k",
+   "ok": true,
+   "detail": "summary 0.24104148126136582 vs 0.24104148126136432"
+  },
+  {
+   "name": "wiki2_test: point search_r1/auroc_k",
+   "ok": true,
+   "detail": "summary 0.7032403412903845 vs 0.7032403412903845"
+  },
+  {
+   "name": "wiki2_test: point search_r1/auroc_b",
+   "ok": true,
+   "detail": "summary 0.5939849624060151 vs 0.5939849624060151"
+  },
+  {
+   "name": "wiki2_test: point search_r1/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7417587685059643 vs 0.7417587685059643"
+  },
+  {
+   "name": "wiki2_test: point search_r1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6819807056601228 vs 0.6819807056601228"
+  },
+  {
+   "name": "wiki2_test: point search_r1/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.4648811118383552 vs 0.4648811118383548"
+  },
+  {
+   "name": "wiki2_test: point search_r1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.10925537888436943 vs 0.10925537888436943"
+  },
+  {
+   "name": "wiki2_test: point search_r1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.14777380609994928 vs 0.14777380609994928"
+  },
+  {
+   "name": "wiki2_test: point search_r1/excess_k",
+   "ok": true,
+   "detail": "summary 0.2383592294520293 vs 0.2383592294520297"
+  },
+  {
+   "name": "wiki2_test: point pooled/auroc_k",
+   "ok": true,
+   "detail": "summary 0.7009444471020781 vs 0.7009444471020781"
+  },
+  {
+   "name": "wiki2_test: point pooled/auroc_b",
+   "ok": true,
+   "detail": "summary 0.6374334547492295 vs 0.6374334547492295"
+  },
+  {
+   "name": "wiki2_test: point pooled/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7565882360981077 vs 0.7565882360981077"
+  },
+  {
+   "name": "wiki2_test: point pooled/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6643212575866099 vs 0.6643212575866099"
+  },
+  {
+   "name": "wiki2_test: point pooled/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.46166642628080745 vs 0.46166642628081067"
+  },
+  {
+   "name": "wiki2_test: point pooled/excess_k",
+   "ok": true,
+   "detail": "summary 0.2392780208212707 vs 0.23927802082126748"
+  },
+  {
+   "name": "wiki2_test: point pooled/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.06351099235284863 vs 0.06351099235284863"
+  },
+  {
+   "name": "wiki2_test: point pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.11915478134887814 vs 0.11915478134887814"
+  },
+  {
+   "name": "wiki2_test: point pooled/within_value_k",
+   "ok": true,
+   "detail": "summary 0.6035703747418117 vs 0.6035703747418117"
+  },
+  {
+   "name": "wiki2_test: point stratified/auroc_k",
+   "ok": true,
+   "detail": "summary 0.7005735361085698 vs 0.7005735361085698"
+  },
+  {
+   "name": "wiki2_test: point stratified/auroc_b",
+   "ok": true,
+   "detail": "summary 0.6369368741051319 vs 0.6369368741051319"
+  },
+  {
+   "name": "wiki2_test: point stratified/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7559353602651887 vs 0.7559353602651887"
+  },
+  {
+   "name": "wiki2_test: point stratified/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6638812615116897 vs 0.6638812615116897"
+  },
+  {
+   "name": "wiki2_test: point stratified/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.4613539226614913 vs 0.4613539226614912"
+  },
+  {
+   "name": "wiki2_test: point stratified/excess_k",
+   "ok": true,
+   "detail": "summary 0.23921961344707848 vs 0.23921961344707854"
+  },
+  {
+   "name": "wiki2_test: point stratified/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.06363666200343787 vs 0.06363666200343787"
+  },
+  {
+   "name": "wiki2_test: point stratified/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.11899848616005682 vs 0.11899848616005682"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney react/auroc_k",
+   "ok": true,
+   "detail": "0.7062107598030001"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney react/auroc_b",
+   "ok": true,
+   "detail": "0.7174643157010915"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney react/auroc_s",
+   "ok": true,
+   "detail": "0.7938456332944848"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney search_o1/auroc_k",
+   "ok": true,
+   "detail": "0.6934855999208243"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney search_o1/auroc_b",
+   "ok": true,
+   "detail": "0.6007620660457239"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney search_o1/auroc_s",
+   "ok": true,
+   "detail": "0.7340521459911807"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney search_r1/auroc_k",
+   "ok": true,
+   "detail": "0.7032403412903845"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney search_r1/auroc_b",
+   "ok": true,
+   "detail": "0.5939849624060151"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney search_r1/auroc_s",
+   "ok": true,
+   "detail": "0.7417587685059643"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney pooled/auroc_k",
+   "ok": true,
+   "detail": "0.7009444471020781"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney pooled/auroc_b",
+   "ok": true,
+   "detail": "0.6374334547492295"
+  },
+  {
+   "name": "wiki2_test: Mann-Whitney pooled/auroc_s",
+   "ok": true,
+   "detail": "0.7565882360981077"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_react/overall",
+   "ok": true,
+   "detail": "0.05325914149443561"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_react/parsed",
+   "ok": true,
+   "detail": "0.09054054054054055"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_react/common_parsed",
+   "ok": true,
+   "detail": "0.07750472589792061"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_search_o1/overall",
+   "ok": true,
+   "detail": "0.06120826709062003"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_search_o1/parsed",
+   "ok": true,
+   "detail": "0.07549019607843137"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_search_o1/common_parsed",
+   "ok": true,
+   "detail": "0.07939508506616257"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_search_r1/overall",
+   "ok": true,
+   "detail": "0.04848966613672496"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_search_r1/parsed",
+   "ok": true,
+   "detail": "0.0590513068731849"
+  },
+  {
+   "name": "wiki2_test: point em deep_research_search_r1/common_parsed",
+   "ok": true,
+   "detail": "0.07750472589792061"
+  },
+  {
+   "name": "wiki2_test: point em qwen-2.5-7b-instruct_no_retrieval/overall",
+   "ok": true,
+   "detail": "0.0246422893481717"
+  },
+  {
+   "name": "wiki2_test: point em qwen-2.5-7b-instruct_no_retrieval/parsed",
+   "ok": true,
+   "detail": "0.047619047619047616"
+  },
+  {
+   "name": "wiki2_test: point em qwen-2.5-7b-instruct_no_retrieval/common_parsed",
+   "ok": true,
+   "detail": "0.024574669187145556"
+  },
+  {
+   "name": "wiki2_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/overall",
+   "ok": true,
+   "detail": "0.03418124006359301"
+  },
+  {
+   "name": "wiki2_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/parsed",
+   "ok": true,
+   "detail": "0.09839816933638444"
+  },
+  {
+   "name": "wiki2_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/common_parsed",
+   "ok": true,
+   "detail": "0.03969754253308128"
+  },
+  {
+   "name": "wiki2_test: point em_diff react_minus_search_o1/overall",
+   "ok": true,
+   "detail": "-0.007949125596184416"
+  },
+  {
+   "name": "wiki2_test: point em_diff react_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "0.015050344462109178"
+  },
+  {
+   "name": "wiki2_test: point em_diff react_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "-0.0018903591682419563"
+  },
+  {
+   "name": "wiki2_test: point em_diff search_r1_minus_search_o1/overall",
+   "ok": true,
+   "detail": "-0.01271860095389507"
+  },
+  {
+   "name": "wiki2_test: point em_diff search_r1_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "-0.01643888920524647"
+  },
+  {
+   "name": "wiki2_test: point em_diff search_r1_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "-0.0018903591682419563"
+  },
+  {
+   "name": "wiki2_test: point em_diff react_minus_search_r1/overall",
+   "ok": true,
+   "detail": "0.004769475357710655"
+  },
+  {
+   "name": "wiki2_test: point em_diff react_minus_search_r1/parsed",
+   "ok": true,
+   "detail": "0.03148923366735565"
+  },
+  {
+   "name": "wiki2_test: point em_diff react_minus_search_r1/common_parsed",
+   "ok": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "wiki2_test: permutation observed pooled",
+   "ok": true,
+   "detail": "0.7009444471020781"
+  },
+  {
+   "name": "wiki2_test: permutation observed stratified",
+   "ok": true,
+   "detail": "0.7005735361085698"
+  },
+  {
+   "name": "wiki2_test: permutation observed react",
+   "ok": true,
+   "detail": "0.7062107598030001"
+  },
+  {
+   "name": "wiki2_test: permutation observed search_o1",
+   "ok": true,
+   "detail": "0.6934855999208243"
+  },
+  {
+   "name": "wiki2_test: permutation observed search_r1",
+   "ok": true,
+   "detail": "0.7032403412903845"
+  },
+  {
+   "name": "wiki2_test: interval react/auroc_k",
+   "ok": true,
+   "detail": "summary [0.6423, 0.769] vs independent [0.6425, 0.769] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval react/auroc_b",
+   "ok": true,
+   "detail": "summary [0.7032, 0.7314] vs independent [0.7031, 0.7316] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval react/auroc_s",
+   "ok": true,
+   "detail": "summary [0.7533, 0.8331] vs independent [0.7535, 0.8329] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval react/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.5673, 0.7033] vs independent [0.5664, 0.7014] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval react/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4546, 0.4834] vs independent [0.4546, 0.4834] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval react/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0756, 0.0524] vs independent [-0.0751, 0.0509] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval react/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0377, 0.1153] vs independent [0.0375, 0.1141] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval react/excess_k",
+   "ok": true,
+   "detail": "summary [0.1699, 0.3041] vs independent [0.1705, 0.3042] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/auroc_k",
+   "ok": true,
+   "detail": "summary [0.6331, 0.7531] vs independent [0.6343, 0.7512] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/auroc_b",
+   "ok": true,
+   "detail": "summary [0.5891, 0.6125] vs independent [0.5895, 0.6124] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6835, 0.7832] vs independent [0.6854, 0.7817] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.6053, 0.7281] vs independent [0.6061, 0.7259] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4398, 0.4655] vs independent [0.4397, 0.4655] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [0.0328, 0.1532] vs independent [0.0334, 0.1503] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0841, 0.1823] vs independent [0.0848, 0.1802] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_o1/excess_k",
+   "ok": true,
+   "detail": "summary [0.1816, 0.3018] vs independent [0.1821, 0.2987] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/auroc_k",
+   "ok": true,
+   "detail": "summary [0.6353, 0.7713] vs independent [0.6359, 0.7706] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/auroc_b",
+   "ok": true,
+   "detail": "summary [0.5831, 0.6051] vs independent [0.583, 0.6054] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6847, 0.7986] vs independent [0.6852, 0.7979] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.6122, 0.7514] vs independent [0.6128, 0.7505] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4501, 0.4813] vs independent [0.45, 0.4812] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [0.0401, 0.1777] vs independent [0.042, 0.1772] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0911, 0.2044] vs independent [0.0918, 0.2042] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval search_r1/excess_k",
+   "ok": true,
+   "detail": "summary [0.1672, 0.3091] vs independent [0.1686, 0.3082] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/auroc_k",
+   "ok": true,
+   "detail": "summary [0.6499, 0.7462] vs independent [0.6513, 0.7451] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/auroc_b",
+   "ok": true,
+   "detail": "summary [0.6299, 0.6451] vs independent [0.63, 0.6452] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/auroc_s",
+   "ok": true,
+   "detail": "summary [0.7172, 0.7915] vs independent [0.7179, 0.7909] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.6109, 0.7119] vs independent [0.6125, 0.7106] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.451, 0.473] vs independent [0.451, 0.4726] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/excess_k",
+   "ok": true,
+   "detail": "summary [0.1866, 0.2865] vs independent [0.1879, 0.2851] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [0.0125, 0.1088] vs independent [0.0141, 0.1078] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0806, 0.1537] vs independent [0.0815, 0.1526] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval pooled/within_value_k",
+   "ok": true,
+   "detail": "summary [0.5207, 0.6734] vs independent [0.5211, 0.6725] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/auroc_k",
+   "ok": true,
+   "detail": "summary [0.6494, 0.7459] vs independent [0.6511, 0.745] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/auroc_b",
+   "ok": true,
+   "detail": "summary [0.6272, 0.6466] vs independent [0.6273, 0.6467] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/auroc_s",
+   "ok": true,
+   "detail": "summary [0.7157, 0.7911] vs independent [0.7166, 0.7908] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.6104, 0.7117] vs independent [0.6116, 0.7104] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4507, 0.4727] vs independent [0.4506, 0.4723] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/excess_k",
+   "ok": true,
+   "detail": "summary [0.1866, 0.2864] vs independent [0.1878, 0.285] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [0.0126, 0.1092] vs independent [0.0144, 0.1078] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval stratified/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0802, 0.1536] vs independent [0.0811, 0.1529] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_react/overall",
+   "ok": true,
+   "detail": "summary [0.0413, 0.066] vs independent [0.0413, 0.066] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_react/parsed",
+   "ok": true,
+   "detail": "summary [0.0704, 0.1114] vs independent [0.0702, 0.1122] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_react/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0552, 0.1005] vs independent [0.0556, 0.1017] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_search_o1/overall",
+   "ok": true,
+   "detail": "summary [0.0485, 0.0747] vs independent [0.0477, 0.0747] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [0.0599, 0.092] vs independent [0.0595, 0.0921] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [0.057, 0.1026] vs independent [0.0574, 0.1031] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_search_r1/overall",
+   "ok": true,
+   "detail": "summary [0.0374, 0.0604] vs independent [0.0374, 0.0604] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_search_r1/parsed",
+   "ok": true,
+   "detail": "summary [0.0451, 0.0738] vs independent [0.0455, 0.074] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/deep_research_search_r1/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0553, 0.1009] vs independent [0.0553, 0.1008] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/qwen-2.5-7b-instruct_no_retrieval/overall",
+   "ok": true,
+   "detail": "summary [0.0167, 0.0334] vs independent [0.0159, 0.0334] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/qwen-2.5-7b-instruct_no_retrieval/parsed",
+   "ok": true,
+   "detail": "summary [0.0317, 0.0647] vs independent [0.0317, 0.0647] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/qwen-2.5-7b-instruct_no_retrieval/common_parsed",
+   "ok": true,
+   "detail": "summary [0.012, 0.0382] vs independent [0.0126, 0.0388] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/overall",
+   "ok": true,
+   "detail": "summary [0.0246, 0.0445] vs independent [0.0246, 0.0445] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/parsed",
+   "ok": true,
+   "detail": "summary [0.0708, 0.1274] vs independent [0.0711, 0.1275] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0236, 0.057] vs independent [0.0239, 0.0569] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/react_minus_search_o1/overall",
+   "ok": true,
+   "detail": "summary [-0.0215, 0.0056] vs independent [-0.0215, 0.0056] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/react_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [-0.0048, 0.0352] vs independent [-0.0048, 0.0351] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/react_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.0233, 0.0191] vs independent [-0.0232, 0.0193] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/search_r1_minus_search_o1/overall",
+   "ok": true,
+   "detail": "summary [-0.027, 0.0008] vs independent [-0.0262, 0.0016] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/search_r1_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [-0.0335, 0.0001] vs independent [-0.0333, 0.0006] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/search_r1_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.0239, 0.0201] vs independent [-0.024, 0.0202] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/react_minus_search_r1/overall",
+   "ok": true,
+   "detail": "summary [-0.0095, 0.0191] vs independent [-0.0095, 0.0191] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/react_minus_search_r1/parsed",
+   "ok": true,
+   "detail": "summary [0.0106, 0.0525] vs independent [0.011, 0.0529] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: interval em_diff/react_minus_search_r1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.0236, 0.0234] vs independent [-0.0235, 0.0239] tol 0.010"
+  },
+  {
+   "name": "wiki2_test: permutation null pooled",
+   "ok": true,
+   "detail": "summary mean 0.4616 p 0.00010; independent mean 0.4616 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "wiki2_test: permutation null stratified",
+   "ok": true,
+   "detail": "summary mean 0.4613 p 0.00010; independent mean 0.4613 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "wiki2_test: permutation null react",
+   "ok": true,
+   "detail": "summary mean 0.4682 p 0.00010; independent mean 0.4681 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "wiki2_test: permutation null search_o1",
+   "ok": true,
+   "detail": "summary mean 0.4523 p 0.00010; independent mean 0.4523 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "wiki2_test: permutation null search_r1",
+   "ok": true,
+   "detail": "summary mean 0.4650 p 0.00010; independent mean 0.4650 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "5dd13160163e"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "7ed0616d9eea"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "a7d51ffb3013"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "2879151f68c0"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "dc037355ebf5"
+  },
+  {
+   "name": "ecommerce_test: cohort size",
+   "ok": true,
+   "detail": "900 vs 900"
+  },
+  {
+   "name": "ecommerce_test: positives block",
+   "ok": true,
+   "detail": "{\"positive_units\": 45, \"questions_with_a_correct_agent\": 34, \"questions_by_number_of_correct_agents\": {\"0\": 866, \"1\": 26, \"2\": 5, \"3\": 3}, \"positives_per_agent\": {\"react\": 8, \"search_o1\": 14, \"search_r1\": 23}}"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_react overall",
+   "ok": true,
+   "detail": "8 of 900"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_react among_parsed",
+   "ok": true,
+   "detail": "8 of 308"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_react among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "8 of 208"
+  },
+  {
+   "name": "ecommerce_test: correct but unparsed deep_research_react",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: record mismatches deep_research_react",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_search_o1 overall",
+   "ok": true,
+   "detail": "14 of 900"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_search_o1 among_parsed",
+   "ok": true,
+   "detail": "14 of 552"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_search_o1 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "8 of 208"
+  },
+  {
+   "name": "ecommerce_test: correct but unparsed deep_research_search_o1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: record mismatches deep_research_search_o1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_search_r1 overall",
+   "ok": true,
+   "detail": "23 of 900"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_search_r1 among_parsed",
+   "ok": true,
+   "detail": "23 of 749"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM deep_research_search_r1 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "14 of 208"
+  },
+  {
+   "name": "ecommerce_test: correct but unparsed deep_research_search_r1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: record mismatches deep_research_search_r1",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval overall",
+   "ok": true,
+   "detail": "9 of 900"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval among_parsed",
+   "ok": true,
+   "detail": "9 of 517"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM qwen-2.5-7b-instruct_no_retrieval among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "1 of 208"
+  },
+  {
+   "name": "ecommerce_test: correct but unparsed qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: record mismatches qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 overall",
+   "ok": true,
+   "detail": "14 of 900"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 among_parsed",
+   "ok": true,
+   "detail": "14 of 350"
+  },
+  {
+   "name": "ecommerce_test: parse-conditioned EM qwen-2.5-7b-instruct_single_retrieval_e5 among_all_three_agents_parsed",
+   "ok": true,
+   "detail": "8 of 208"
+  },
+  {
+   "name": "ecommerce_test: correct but unparsed qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: record mismatches qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "ecommerce_test: agent rankings",
+   "ok": true,
+   "detail": "{\"overall\": [\"search_r1\", \"search_o1\", \"react\"], \"among_parsed\": [\"search_r1\", \"react\", \"search_o1\"], \"among_all_three_agents_parsed\": [\"search_r1\", \"react\", \"search_o1\"]}"
+  },
+  {
+   "name": "ecommerce_test: Table 5 cells (count, exact, rounding, truncation, flags)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test: Table 5 cell counts",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 18, \"truncation_matches\": 20, \"both_match\": 13, \"neither_matches\": 0}"
+  },
+  {
+   "name": "ecommerce_test: point react/auroc_k",
+   "ok": true,
+   "detail": "summary 0.8386350896860987 vs 0.8386350896860987"
+  },
+  {
+   "name": "ecommerce_test: point react/auroc_b",
+   "ok": true,
+   "detail": "summary 0.8318385650224215 vs 0.8318385650224215"
+  },
+  {
+   "name": "ecommerce_test: point react/auroc_s",
+   "ok": true,
+   "detail": "summary 0.9215947309417041 vs 0.9215947309417041"
+  },
+  {
+   "name": "ecommerce_test: point react/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.766875 vs 0.766875"
+  },
+  {
+   "name": "ecommerce_test: point react/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.477957552889198 vs 0.47795755288919717"
+  },
+  {
+   "name": "ecommerce_test: point react/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary 0.006796524663677195 vs 0.006796524663677195"
+  },
+  {
+   "name": "ecommerce_test: point react/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.0897561659192826 vs 0.0897561659192826"
+  },
+  {
+   "name": "ecommerce_test: point react/excess_k",
+   "ok": true,
+   "detail": "summary 0.3606775367969007 vs 0.3606775367969015"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6595856175427282 vs 0.6595856175427282"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/auroc_b",
+   "ok": true,
+   "detail": "summary 0.6963882618510158 vs 0.6963882618510158"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/auroc_s",
+   "ok": true,
+   "detail": "summary 0.7718074814575944 vs 0.7718074814575944"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6242033988316517 vs 0.6242033988316517"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.48059802164524734 vs 0.48059802164524745"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary -0.03680264430828761 vs -0.03680264430828761"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.0754192196065786 vs 0.0754192196065786"
+  },
+  {
+   "name": "ecommerce_test: point search_o1/excess_k",
+   "ok": true,
+   "detail": "summary 0.1789875958974808 vs 0.1789875958974807"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/auroc_k",
+   "ok": true,
+   "detail": "summary 0.5849239006494472 vs 0.5849239006494472"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/auroc_b",
+   "ok": true,
+   "detail": "summary 0.5860889395667047 vs 0.5860889395667047"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/auroc_s",
+   "ok": true,
+   "detail": "summary 0.644811858608894 vs 0.644811858608894"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.5709366391184573 vs 0.5709366391184573"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.4592226076794746 vs 0.4592226076794724"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary -0.0011650389172574993 vs -0.0011650389172574993"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.05872291904218929 vs 0.05872291904218929"
+  },
+  {
+   "name": "ecommerce_test: point search_r1/excess_k",
+   "ok": true,
+   "detail": "summary 0.12570129296997262 vs 0.1257012929699748"
+  },
+  {
+   "name": "ecommerce_test: point pooled/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6579158819836786 vs 0.6579158819836786"
+  },
+  {
+   "name": "ecommerce_test: point pooled/auroc_b",
+   "ok": true,
+   "detail": "summary 0.7054613935969868 vs 0.7054613935969868"
+  },
+  {
+   "name": "ecommerce_test: point pooled/auroc_s",
+   "ok": true,
+   "detail": "summary 0.776626909395271 vs 0.776626909395271"
+  },
+  {
+   "name": "ecommerce_test: point pooled/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6208084683148621 vs 0.6208084683148621"
+  },
+  {
+   "name": "ecommerce_test: point pooled/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.47330937203760615 vs 0.4733093720376052"
+  },
+  {
+   "name": "ecommerce_test: point pooled/excess_k",
+   "ok": true,
+   "detail": "summary 0.18460650994607242 vs 0.18460650994607336"
+  },
+  {
+   "name": "ecommerce_test: point pooled/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary -0.04754551161330822 vs -0.04754551161330822"
+  },
+  {
+   "name": "ecommerce_test: point pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.07116551579828423 vs 0.07116551579828423"
+  },
+  {
+   "name": "ecommerce_test: point pooled/within_value_k",
+   "ok": true,
+   "detail": "summary 0.502749770852429 vs 0.502749770852429"
+  },
+  {
+   "name": "ecommerce_test: point stratified/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6538364684848027 vs 0.6538364684848027"
+  },
+  {
+   "name": "ecommerce_test: point stratified/auroc_b",
+   "ok": true,
+   "detail": "summary 0.6647024753846541 vs 0.6647024753846541"
+  },
+  {
+   "name": "ecommerce_test: point stratified/auroc_s",
+   "ok": true,
+   "detail": "summary 0.734217219410239 vs 0.734217219410239"
+  },
+  {
+   "name": "ecommerce_test: point stratified/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary 0.6036612842658655 vs 0.6036612842658655"
+  },
+  {
+   "name": "ecommerce_test: point stratified/null_auroc_k",
+   "ok": true,
+   "detail": "summary 0.4692660012945443 vs 0.46926600129454293"
+  },
+  {
+   "name": "ecommerce_test: point stratified/excess_k",
+   "ok": true,
+   "detail": "summary 0.18457046719025838 vs 0.18457046719025977"
+  },
+  {
+   "name": "ecommerce_test: point stratified/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary -0.0108660068998514 vs -0.0108660068998514"
+  },
+  {
+   "name": "ecommerce_test: point stratified/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.06951474402558488 vs 0.06951474402558488"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney react/auroc_k",
+   "ok": true,
+   "detail": "0.8386350896860987"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney react/auroc_b",
+   "ok": true,
+   "detail": "0.8318385650224215"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney react/auroc_s",
+   "ok": true,
+   "detail": "0.9215947309417041"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney search_o1/auroc_k",
+   "ok": true,
+   "detail": "0.6595856175427282"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney search_o1/auroc_b",
+   "ok": true,
+   "detail": "0.6963882618510158"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney search_o1/auroc_s",
+   "ok": true,
+   "detail": "0.7718074814575944"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney search_r1/auroc_k",
+   "ok": true,
+   "detail": "0.5849239006494472"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney search_r1/auroc_b",
+   "ok": true,
+   "detail": "0.5860889395667047"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney search_r1/auroc_s",
+   "ok": true,
+   "detail": "0.644811858608894"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney pooled/auroc_k",
+   "ok": true,
+   "detail": "0.6579158819836786"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney pooled/auroc_b",
+   "ok": true,
+   "detail": "0.7054613935969868"
+  },
+  {
+   "name": "ecommerce_test: Mann-Whitney pooled/auroc_s",
+   "ok": true,
+   "detail": "0.776626909395271"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_react/overall",
+   "ok": true,
+   "detail": "0.008888888888888889"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_react/parsed",
+   "ok": true,
+   "detail": "0.025974025974025976"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_react/common_parsed",
+   "ok": true,
+   "detail": "0.038461538461538464"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_search_o1/overall",
+   "ok": true,
+   "detail": "0.015555555555555555"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_search_o1/parsed",
+   "ok": true,
+   "detail": "0.025362318840579712"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_search_o1/common_parsed",
+   "ok": true,
+   "detail": "0.038461538461538464"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_search_r1/overall",
+   "ok": true,
+   "detail": "0.025555555555555557"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_search_r1/parsed",
+   "ok": true,
+   "detail": "0.030707610146862484"
+  },
+  {
+   "name": "ecommerce_test: point em deep_research_search_r1/common_parsed",
+   "ok": true,
+   "detail": "0.0673076923076923"
+  },
+  {
+   "name": "ecommerce_test: point em qwen-2.5-7b-instruct_no_retrieval/overall",
+   "ok": true,
+   "detail": "0.01"
+  },
+  {
+   "name": "ecommerce_test: point em qwen-2.5-7b-instruct_no_retrieval/parsed",
+   "ok": true,
+   "detail": "0.017408123791102514"
+  },
+  {
+   "name": "ecommerce_test: point em qwen-2.5-7b-instruct_no_retrieval/common_parsed",
+   "ok": true,
+   "detail": "0.004807692307692308"
+  },
+  {
+   "name": "ecommerce_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/overall",
+   "ok": true,
+   "detail": "0.015555555555555555"
+  },
+  {
+   "name": "ecommerce_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/parsed",
+   "ok": true,
+   "detail": "0.04"
+  },
+  {
+   "name": "ecommerce_test: point em qwen-2.5-7b-instruct_single_retrieval_e5/common_parsed",
+   "ok": true,
+   "detail": "0.038461538461538464"
+  },
+  {
+   "name": "ecommerce_test: point em_diff react_minus_search_o1/overall",
+   "ok": true,
+   "detail": "-0.006666666666666666"
+  },
+  {
+   "name": "ecommerce_test: point em_diff react_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "0.000611707133446264"
+  },
+  {
+   "name": "ecommerce_test: point em_diff react_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "ecommerce_test: point em_diff search_r1_minus_search_o1/overall",
+   "ok": true,
+   "detail": "0.010000000000000002"
+  },
+  {
+   "name": "ecommerce_test: point em_diff search_r1_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "0.005345291306282772"
+  },
+  {
+   "name": "ecommerce_test: point em_diff search_r1_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "0.02884615384615384"
+  },
+  {
+   "name": "ecommerce_test: point em_diff react_minus_search_r1/overall",
+   "ok": true,
+   "detail": "-0.01666666666666667"
+  },
+  {
+   "name": "ecommerce_test: point em_diff react_minus_search_r1/parsed",
+   "ok": true,
+   "detail": "-0.004733584172836508"
+  },
+  {
+   "name": "ecommerce_test: point em_diff react_minus_search_r1/common_parsed",
+   "ok": true,
+   "detail": "-0.02884615384615384"
+  },
+  {
+   "name": "ecommerce_test: permutation observed pooled",
+   "ok": true,
+   "detail": "0.6579158819836786"
+  },
+  {
+   "name": "ecommerce_test: permutation observed stratified",
+   "ok": true,
+   "detail": "0.6538364684848027"
+  },
+  {
+   "name": "ecommerce_test: permutation observed react",
+   "ok": true,
+   "detail": "0.8386350896860987"
+  },
+  {
+   "name": "ecommerce_test: permutation observed search_o1",
+   "ok": true,
+   "detail": "0.6595856175427282"
+  },
+  {
+   "name": "ecommerce_test: permutation observed search_r1",
+   "ok": true,
+   "detail": "0.5849239006494472"
+  },
+  {
+   "name": "ecommerce_test: interval react/auroc_k",
+   "ok": true,
+   "detail": "summary [0.656, 0.9767] vs independent [0.6559, 0.9769] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval react/auroc_b",
+   "ok": true,
+   "detail": "summary [0.8165, 0.8471] vs independent [0.8158, 0.8474] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval react/auroc_s",
+   "ok": true,
+   "detail": "summary [0.8555, 0.9767] vs independent [0.8557, 0.9769] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval react/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.5733, 0.9299] vs independent [0.574, 0.9306] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval react/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4658, 0.4979] vs independent [0.4657, 0.4972] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval react/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.1748, 0.1462] vs independent [-0.1752, 0.1463] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval react/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0246, 0.1464] vs independent [0.0246, 0.1464] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval react/excess_k",
+   "ok": true,
+   "detail": "summary [0.1735, 0.4996] vs independent [0.1729, 0.5003] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5185, 0.8024] vs independent [0.5176, 0.8075] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/auroc_b",
+   "ok": true,
+   "detail": "summary [0.6804, 0.7123] vs independent [0.6804, 0.7128] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6817, 0.8619] vs independent [0.6816, 0.8654] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.4782, 0.7714] vs independent [0.4781, 0.7778] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4617, 0.5029] vs independent [0.4613, 0.5035] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.1774, 0.1061] vs independent [-0.1785, 0.1112] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0133, 0.1653] vs independent [-0.0134, 0.169] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_o1/excess_k",
+   "ok": true,
+   "detail": "summary [0.0321, 0.3284] vs independent [0.032, 0.3329] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/auroc_k",
+   "ok": true,
+   "detail": "summary [0.4893, 0.6906] vs independent [0.4869, 0.6892] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/auroc_b",
+   "ok": true,
+   "detail": "summary [0.5739, 0.5989] vs independent [0.5735, 0.5991] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/auroc_s",
+   "ok": true,
+   "detail": "summary [0.5638, 0.7335] vs independent [0.5623, 0.732] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.4739, 0.6777] vs independent [0.4711, 0.6762] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4475, 0.473] vs independent [0.4476, 0.4731] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0976, 0.1049] vs independent [-0.1003, 0.1036] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0217, 0.147] vs independent [-0.0241, 0.1462] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval search_r1/excess_k",
+   "ok": true,
+   "detail": "summary [0.029, 0.2322] vs independent [0.0266, 0.2314] tol 0.030"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5413, 0.753] vs independent [0.5402, 0.7533] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/auroc_b",
+   "ok": true,
+   "detail": "summary [0.6959, 0.7149] vs independent [0.6959, 0.7151] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/auroc_s",
+   "ok": true,
+   "detail": "summary [0.7043, 0.8356] vs independent [0.7032, 0.8359] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.4989, 0.72] vs independent [0.4989, 0.7205] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4628, 0.4859] vs independent [0.4626, 0.4859] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/excess_k",
+   "ok": true,
+   "detail": "summary [0.0662, 0.2815] vs independent [0.0625, 0.2823] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.1635, 0.0468] vs independent [-0.1649, 0.0482] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0006, 0.1294] vs independent [-0.0007, 0.13] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval pooled/within_value_k",
+   "ok": true,
+   "detail": "summary [0.437, 0.6035] vs independent [0.4361, 0.6031] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5357, 0.7501] vs independent [0.534, 0.7502] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/auroc_b",
+   "ok": true,
+   "detail": "summary [0.6389, 0.688] vs independent [0.6379, 0.688] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/auroc_s",
+   "ok": true,
+   "detail": "summary [0.6445, 0.8068] vs independent [0.6422, 0.8077] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/auroc_k_parsed_only",
+   "ok": true,
+   "detail": "summary [0.4934, 0.7013] vs independent [0.4921, 0.7019] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/null_auroc_k",
+   "ok": true,
+   "detail": "summary [0.4584, 0.4816] vs independent [0.4584, 0.4817] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/excess_k",
+   "ok": true,
+   "detail": "summary [0.0654, 0.2815] vs independent [0.0627, 0.2826] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/diff_k_minus_b",
+   "ok": true,
+   "detail": "summary [-0.1172, 0.0755] vs independent [-0.1168, 0.0773] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval stratified/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0045, 0.1306] vs independent [-0.0055, 0.1308] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_react/overall",
+   "ok": true,
+   "detail": "summary [0.0033, 0.0156] vs independent [0.0033, 0.0156] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_react/parsed",
+   "ok": true,
+   "detail": "summary [0.0098, 0.045] vs independent [0.0097, 0.0458] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_react/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0145, 0.0661] vs independent [0.0144, 0.0673] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_search_o1/overall",
+   "ok": true,
+   "detail": "summary [0.0078, 0.0244] vs independent [0.0078, 0.0244] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [0.0128, 0.039] vs independent [0.0128, 0.0392] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0144, 0.066] vs independent [0.0144, 0.0667] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_search_r1/overall",
+   "ok": true,
+   "detail": "summary [0.0156, 0.0367] vs independent [0.0156, 0.0367] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_search_r1/parsed",
+   "ok": true,
+   "detail": "summary [0.0188, 0.0439] vs independent [0.0189, 0.0438] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/deep_research_search_r1/common_parsed",
+   "ok": true,
+   "detail": "summary [0.035, 0.1034] vs independent [0.0361, 0.1028] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/qwen-2.5-7b-instruct_no_retrieval/overall",
+   "ok": true,
+   "detail": "summary [0.0044, 0.0167] vs independent [0.0044, 0.0167] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/qwen-2.5-7b-instruct_no_retrieval/parsed",
+   "ok": true,
+   "detail": "summary [0.0075, 0.0294] vs independent [0.0075, 0.0297] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/qwen-2.5-7b-instruct_no_retrieval/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0, 0.0155] vs independent [0.0, 0.0157] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/overall",
+   "ok": true,
+   "detail": "summary [0.0078, 0.0244] vs independent [0.0078, 0.0244] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/parsed",
+   "ok": true,
+   "detail": "summary [0.0207, 0.0619] vs independent [0.0205, 0.0614] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em/qwen-2.5-7b-instruct_single_retrieval_e5/common_parsed",
+   "ok": true,
+   "detail": "summary [0.0144, 0.067] vs independent [0.0144, 0.0669] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/react_minus_search_o1/overall",
+   "ok": true,
+   "detail": "summary [-0.0144, 0.0011] vs independent [-0.0144, 0.0011] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/react_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [-0.0168, 0.0186] vs independent [-0.0169, 0.0193] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/react_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.0264, 0.0259] vs independent [-0.0269, 0.0268] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/search_r1_minus_search_o1/overall",
+   "ok": true,
+   "detail": "summary [-0.0011, 0.0211] vs independent [-0.0011, 0.0211] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/search_r1_minus_search_o1/parsed",
+   "ok": true,
+   "detail": "summary [-0.0099, 0.0209] vs independent [-0.01, 0.0208] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/search_r1_minus_search_o1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.0049, 0.0652] vs independent [-0.0049, 0.0645] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/react_minus_search_r1/overall",
+   "ok": true,
+   "detail": "summary [-0.0267, -0.0067] vs independent [-0.0267, -0.0078] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/react_minus_search_r1/parsed",
+   "ok": true,
+   "detail": "summary [-0.0223, 0.0133] vs independent [-0.0221, 0.0135] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: interval em_diff/react_minus_search_r1/common_parsed",
+   "ok": true,
+   "detail": "summary [-0.0625, 0.0] vs independent [-0.0622, 0.0] tol 0.010"
+  },
+  {
+   "name": "ecommerce_test: permutation null pooled",
+   "ok": true,
+   "detail": "summary mean 0.4732 p 0.00010; independent mean 0.4733 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "ecommerce_test: permutation null stratified",
+   "ok": true,
+   "detail": "summary mean 0.4692 p 0.00010; independent mean 0.4693 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "ecommerce_test: permutation null react",
+   "ok": true,
+   "detail": "summary mean 0.4775 p 0.00010; independent mean 0.4778 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "ecommerce_test: permutation null search_o1",
+   "ok": true,
+   "detail": "summary mean 0.4803 p 0.00010; independent mean 0.4810 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "ecommerce_test: permutation null search_r1",
+   "ok": true,
+   "detail": "summary mean 0.4595 p 0.00010; independent mean 0.4591 p 0.00010 (0 of 10000 at or above)"
+  },
+  {
+   "name": "decisions: count and order",
+   "ok": true,
+   "detail": "13 rules"
+  },
+  {
+   "name": "decision E1",
+   "ok": true,
+   "detail": "inconclusive; seeds ['inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'supported']"
+  },
+  {
+   "name": "decision E1 on the independent stream (informational)",
+   "ok": true,
+   "detail": "inconclusive with [-0.0007, 0.13]"
+  },
+  {
+   "name": "decision E2",
+   "ok": true,
+   "detail": "inconclusive; seeds ['inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive']"
+  },
+  {
+   "name": "decision E2 on the independent stream (informational)",
+   "ok": true,
+   "detail": "inconclusive with [-0.1649, 0.0482]"
+  },
+  {
+   "name": "decision E3",
+   "ok": true,
+   "detail": "inconclusive; seeds ['inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'supported']"
+  },
+  {
+   "name": "decision E3 on the independent stream (informational)",
+   "ok": true,
+   "detail": "inconclusive with [0.4989, 0.7205]"
+  },
+  {
+   "name": "decision E4",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision E4 on the independent stream (informational)",
+   "ok": true,
+   "detail": "supported with [0.534, 0.7502]"
+  },
+  {
+   "name": "decision E5",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision E5 on the independent stream (informational)",
+   "ok": true,
+   "detail": "supported with [0.0627, 0.2826]"
+  },
+  {
+   "name": "decision E6",
+   "ok": true,
+   "detail": "inconclusive; seeds ['inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive']"
+  },
+  {
+   "name": "decision E6 on the independent stream (informational)",
+   "ok": true,
+   "detail": "inconclusive with [-0.0055, 0.1308]"
+  },
+  {
+   "name": "decision E7",
+   "ok": true,
+   "detail": "supported, p 9.999000099990002e-05"
+  },
+  {
+   "name": "decision E8",
+   "ok": true,
+   "detail": "supported, p 9.999000099990002e-05"
+  },
+  {
+   "name": "decision W1",
+   "ok": true,
+   "detail": "inconclusive; seeds ['inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive']"
+  },
+  {
+   "name": "decision W1 on the independent stream (informational)",
+   "ok": true,
+   "detail": "inconclusive with [-0.0048, 0.0351]"
+  },
+  {
+   "name": "decision W2",
+   "ok": true,
+   "detail": "inconclusive; seeds ['inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive']"
+  },
+  {
+   "name": "decision W2 on the independent stream (informational)",
+   "ok": true,
+   "detail": "inconclusive with [-0.0215, 0.0056]"
+  },
+  {
+   "name": "decision W3",
+   "ok": true,
+   "detail": "inconclusive; seeds ['inconclusive', 'inconclusive', 'inconclusive', 'inconclusive', 'inconclusive']"
+  },
+  {
+   "name": "decision W3 on the independent stream (informational)",
+   "ok": true,
+   "detail": "inconclusive with [-0.0232, 0.0193]"
+  },
+  {
+   "name": "decision W4",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision W4 on the independent stream (informational)",
+   "ok": true,
+   "detail": "supported with [0.0815, 0.1526]"
+  },
+  {
+   "name": "decision W5",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision W5 on the independent stream (informational)",
+   "ok": true,
+   "detail": "supported with [0.0141, 0.1078]"
+  },
+  {
+   "name": "tie to AMENDMENT-2 pooled auroc_k (point and seed-1 interval equal)",
+   "ok": true,
+   "detail": "0.6579158819836786"
+  },
+  {
+   "name": "tie to AMENDMENT-2 pooled excess_k (point and seed-1 interval equal)",
+   "ok": true,
+   "detail": "0.18460650994607242"
+  },
+  {
+   "name": "tie to AMENDMENT-2 pooled null_auroc_k (point and seed-1 interval equal)",
+   "ok": true,
+   "detail": "0.47330937203760615"
+  },
+  {
+   "name": "tie to AMENDMENT-2 pooled within_value_k (point and seed-1 interval equal)",
+   "ok": true,
+   "detail": "0.502749770852429"
+  },
+  {
+   "name": "Table 5 totals over the three splits",
+   "ok": true,
+   "detail": "{\"cells\": 75, \"rounding_matches\": 61, \"truncation_matches\": 54, \"neither_matches\": 0}"
+  },
+  {
+   "name": "run settings (10,000 resamples, seeds 1 to 5, 10,000 permutations)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: predictions of Search-o1 rotated by one question (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: parse-conditioned EM deep_research_react among_all_three_agents_parsed",
+    "ecommerce_test: parse-conditioned EM deep_research_search_o1 among_parsed",
+    "ecommerce_test: parse-conditioned EM deep_research_search_o1 among_all_three_agents_parsed"
+   ]
+  },
+  {
+   "name": "label flip: one parsed wrong ReAct answer marked correct (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: positives block",
+    "ecommerce_test: parse-conditioned EM deep_research_react overall",
+    "ecommerce_test: parse-conditioned EM deep_research_react among_parsed"
+   ]
+  },
+  {
+   "name": "label flip: one correct Search-R1 answer marked wrong (Wiki2)",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: positives block",
+    "wiki2_test: parse-conditioned EM deep_research_search_r1 overall",
+    "wiki2_test: parse-conditioned EM deep_research_search_r1 among_parsed"
+   ]
+  },
+  {
+   "name": "membership change: one question dropped from the Search-R1 run (Wiki2)",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: cohort size",
+    "wiki2_test: positives block",
+    "wiki2_test: parse-conditioned EM deep_research_react overall"
+   ]
+  },
+  {
+   "name": "score change: a correct ReAct prediction made unparseable (Wiki1)",
+   "rejected": true,
+   "caught_by": [
+    "wiki1_test: parse-conditioned EM deep_research_react among_parsed",
+    "wiki1_test: parse-conditioned EM deep_research_react among_all_three_agents_parsed",
+    "wiki1_test: correct but unparsed deep_research_react"
+   ]
+  },
+  {
+   "name": "score change: a wrong Search-o1 prediction set to ReAct's answer to the same question (Wiki2)",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: point react/auroc_k",
+    "wiki2_test: point react/auroc_s",
+    "wiki2_test: point react/auroc_k_parsed_only"
+   ]
+  },
+  {
+   "name": "label flip: one SM50 flag of the closed-book run flipped (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: record mismatches qwen-2.5-7b-instruct_no_retrieval",
+    "ecommerce_test: Table 5 cells (count, exact, rounding, truncation, flags)",
+    "ecommerce_test: Table 5 cell counts"
+   ]
+  },
+  {
+   "name": "input hash: one query string edited, hash check on (Wiki1)",
+   "rejected": true,
+   "caught_by": [
+    "input hash wiki1_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl"
+   ]
+  },
+  {
+   "name": "score change: pooled Ecommerce AUROC(b) point +0.001",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: point pooled/auroc_b",
+    "ecommerce_test: Mann-Whitney pooled/auroc_b"
+   ]
+  },
+  {
+   "name": "score change: stratified Ecommerce excess lower bound +0.05",
+   "rejected": true,
+   "caught_by": [
+    "decision E5"
+   ]
+  },
+  {
+   "name": "reorder: ReAct and Search-R1 bootstrap blocks swapped (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: point react/auroc_k",
+    "ecommerce_test: point react/auroc_b",
+    "ecommerce_test: point react/auroc_s"
+   ]
+  },
+  {
+   "name": "reorder: Wiki2 among-parsed ranking reversed",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: agent rankings"
+   ]
+  },
+  {
+   "name": "reorder: two Table 5 cells swapped (Wiki2)",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: Table 5 cells (count, exact, rounding, truncation, flags)"
+   ]
+  },
+  {
+   "name": "label flip: one Table 5 truncation flag flipped (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: Table 5 cells (count, exact, rounding, truncation, flags)",
+    "Table 5 totals over the three splits"
+   ]
+  },
+  {
+   "name": "score change: one Table 5 count +1 (Wiki1)",
+   "rejected": true,
+   "caught_by": [
+    "wiki1_test: Table 5 cells (count, exact, rounding, truncation, flags)"
+   ]
+  },
+  {
+   "name": "membership change: distinct questions with a correct agent +1 (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: positives block"
+   ]
+  },
+  {
+   "name": "label flip: W1 outcome set to supported",
+   "rejected": true,
+   "caught_by": [
+    "decision W1"
+   ]
+  },
+  {
+   "name": "score change: pooled Ecommerce permutation p set to 0.06",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: permutation null pooled",
+    "decision E7"
+   ]
+  },
+  {
+   "name": "score change: ReAct Wiki2 parsed EM Clopper-Pearson upper bound +0.01",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: parse-conditioned EM deep_research_react among_parsed"
+   ]
+  },
+  {
+   "name": "score change: Wiki2 parsed EM difference ReAct minus Search-o1 point +0.002",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: point em_diff react_minus_search_o1/parsed",
+    "decision W1"
+   ]
+  },
+  {
+   "name": "score change: Table 5 rounding total over splits 61 to 60",
+   "rejected": true,
+   "caught_by": [
+    "Table 5 totals over the three splits"
+   ]
+  },
+  {
+   "name": "score change: tie to AMENDMENT-2 point gap set nonzero",
+   "rejected": true,
+   "caught_by": [
+    "tie to AMENDMENT-2 pooled auroc_k (point and seed-1 interval equal)"
+   ]
+  },
+  {
+   "name": "membership change: Search-o1 parsed count 1,020 to 1,021 (Wiki2)",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: parse-conditioned EM deep_research_search_o1 among_parsed"
+   ]
+  },
+  {
+   "name": "score change: pooled Ecommerce permutation null mean +0.02",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: permutation null pooled"
+   ]
+  },
+  {
+   "name": "run name changed",
+   "rejected": true,
+   "caught_by": [
+    "run name"
+   ]
+  },
+  {
+   "name": "seal: recorded hash of scripts/run_amendment3.py changed",
+   "rejected": true,
+   "caught_by": [
+    "seal results/freeze-amendment-3.json:scripts/run_amendment3.py"
+   ]
+  },
+  {
+   "name": "score change: printed Wiki2 ReAct EM cell 5.32 to 5.33",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: Table 5 cells (count, exact, rounding, truncation, flags)",
+    "wiki2_test: Table 5 cell counts"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "name": "pooled Ecommerce AUROC(s) minus AUROC(b) (E1) and AUROC(k) minus AUROC(b) (E2)",
+   "diff_s_minus_b": 0.07116551579828423,
+   "diff_k_minus_b": -0.04754551161330822,
+   "auroc_b": 0.7054613935969868,
+   "auroc_k": 0.6579158819836786,
+   "stratified_excess_k": 0.18457046719025977
+  },
+  "splits": {
+   "wiki1_test": {
+    "positives": {
+     "positive_units": 46,
+     "questions_with_a_correct_agent": 32,
+     "questions_by_number_of_correct_agents": {
+      "0": 137,
+      "1": 20,
+      "2": 10,
+      "3": 2
+     },
+     "positives_per_agent": {
+      "react": 9,
+      "search_o1": 19,
+      "search_r1": 18
+     }
+    },
+    "auroc": {
+     "auroc_k": 0.707252664340281,
+     "auroc_b": 0.588937093275488,
+     "auroc_s": 0.7459209657644063,
+     "auroc_k_parsed_only": 0.6909487208902145,
+     "null_auroc_k": 0.5333668579272661,
+     "excess_k": 0.17388580641301488,
+     "diff_k_minus_b": 0.11831557106479296,
+     "diff_s_minus_b": 0.1569838724889182,
+     "within_value_k": 0.6435257410296412
+    },
+    "stratified": {
+     "auroc_k": 0.704195205479452,
+     "auroc_b": 0.574486301369863,
+     "auroc_s": 0.7370148401826484,
+     "auroc_k_parsed_only": 0.6909792085848424,
+     "null_auroc_k": 0.5323631369674708,
+     "excess_k": 0.17183206851198118,
+     "diff_k_minus_b": 0.12970890410958902,
+     "diff_s_minus_b": 0.1625285388127854
+    },
+    "table5_cell_counts": {
+     "cells": 25,
+     "rounding_matches": 23,
+     "truncation_matches": 17,
+     "both_match": 15,
+     "neither_matches": 0
+    },
+    "parse_conditioned_em": {
+     "deep_research_react": {
+      "overall": 9,
+      "among_parsed": 9,
+      "among_all_three_agents_parsed": 7,
+      "n_parsed": 120
+     },
+     "deep_research_search_o1": {
+      "overall": 19,
+      "among_parsed": 19,
+      "among_all_three_agents_parsed": 11,
+      "n_parsed": 160
+     },
+     "deep_research_search_r1": {
+      "overall": 18,
+      "among_parsed": 18,
+      "among_all_three_agents_parsed": 10,
+      "n_parsed": 145
+     },
+     "qwen-2.5-7b-instruct_no_retrieval": {
+      "overall": 4,
+      "among_parsed": 4,
+      "among_all_three_agents_parsed": 1,
+      "n_parsed": 69
+     },
+     "qwen-2.5-7b-instruct_single_retrieval_e5": {
+      "overall": 6,
+      "among_parsed": 6,
+      "among_all_three_agents_parsed": 4,
+      "n_parsed": 76
+     }
+    },
+    "ranking": {
+     "overall": [
+      "search_o1",
+      "search_r1",
+      "react"
+     ],
+     "among_parsed": [
+      "search_r1",
+      "search_o1",
+      "react"
+     ],
+     "among_all_three_agents_parsed": [
+      "search_o1",
+      "search_r1",
+      "react"
+     ]
+    },
+    "bootstrap_ci95_independent": {
+     "pooled/auroc_k": [
+      0.5956758374887725,
+      0.7962464191069676
+     ],
+     "pooled/auroc_b": [
+      0.5724942775617711,
+      0.6056655819480717
+     ],
+     "pooled/auroc_s": [
+      0.6513260426133352,
+      0.8219193231612311
+     ],
+     "pooled/auroc_k_parsed_only": [
+      0.5772399605462883,
+      0.782197328009828
+     ],
+     "pooled/null_auroc_k": [
+      0.49912907764511144,
+      0.5746672095855266
+     ],
+     "pooled/excess_k": [
+      0.061924525687968156,
+      0.26853113920851723
+     ],
+     "pooled/diff_k_minus_b": [
+      0.0075336865691975,
+      0.2073781641957333
+     ],
+     "pooled/diff_s_minus_b": [
+      0.06354050599536874,
+      0.23237077207278453
+     ],
+     "pooled/within_value_k": [
+      0.4744762455012149,
+      0.7916034311155347
+     ],
+     "stratified/auroc_k": [
+      0.592861616212023,
+      0.7935558997193499
+     ],
+     "stratified/auroc_b": [
+      0.5559611213942441,
+      0.5929009435445577
+     ],
+     "stratified/auroc_s": [
+      0.6383893597622745,
+      0.8156734233192968
+     ],
+     "stratified/auroc_k_parsed_only": [
+      0.5783478754333382,
+      0.782472476180171
+     ],
+     "stratified/null_auroc_k": [
+      0.4984651558039924,
+      0.5734402644415075
+     ],
+     "stratified/excess_k": [
+      0.057948515127410206,
+      0.2674641720359177
+     ],
+     "stratified/diff_k_minus_b": [
+      0.01818987401146392,
+      0.2195647340654094
+     ],
+     "stratified/diff_s_minus_b": [
+      0.06750154858691447,
+      0.23994284160603033
+     ],
+     "em_diff/react_minus_search_o1/overall": [
+      -0.11242603550295859,
+      -0.01183431952662721
+     ],
+     "em_diff/react_minus_search_o1/parsed": [
+      -0.10351530129010945,
+      0.015965600118219615
+     ],
+     "em_diff/react_minus_search_o1/common_parsed": [
+      -0.11578947368421053,
+      0.027400402161618653
+     ],
+     "em_diff/search_r1_minus_search_o1/overall": [
+      -0.053254437869822494,
+      0.04733727810650888
+     ],
+     "em_diff/search_r1_minus_search_o1/parsed": [
+      -0.049853366711216984,
+      0.06358914562050233
+     ],
+     "em_diff/search_r1_minus_search_o1/common_parsed": [
+      -0.07954545454545454,
+      0.058823529411764705
+     ],
+     "em_diff/react_minus_search_r1/overall": [
+      -0.10650887573964497,
+      0.0
+     ],
+     "em_diff/react_minus_search_r1/parsed": [
+      -0.11448503622170061,
+      0.013525484370913117
+     ],
+     "em_diff/react_minus_search_r1/common_parsed": [
+      -0.10101010101010102,
+      0.03409090909090909
+     ]
+    },
+    "permutation_independent": {
+     "pooled": {
+      "observed": 0.707252664340281,
+      "null_mean": 0.5335914458172216,
+      "null_2_5_97_5": [
+       0.4901661086484957,
+       0.5810855418277846
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "stratified": {
+      "observed": 0.704195205479452,
+      "null_mean": 0.532558069349315,
+      "null_2_5_97_5": [
+       0.4885844748858447,
+       0.5801245005707762
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "react": {
+      "observed": 0.7208333333333333,
+      "null_mean": 0.5245889236111111,
+      "null_2_5_97_5": [
+       0.45625,
+       0.6350694444444445
+      ],
+      "exceed": 5,
+      "p_one_sided": 0.0005999400059994001
+     },
+     "search_o1": {
+      "observed": 0.7021052631578948,
+      "null_mean": 0.511980298245614,
+      "null_2_5_97_5": [
+       0.44666666666666666,
+       0.5815789473684211
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "search_r1": {
+      "observed": 0.6975717439293598,
+      "null_mean": 0.5583572663723325,
+      "null_2_5_97_5": [
+       0.48473142016188375,
+       0.6434878587196468
+      ],
+      "exceed": 9,
+      "p_one_sided": 0.000999900009999
+     }
+    }
+   },
+   "wiki2_test": {
+    "positives": {
+     "positive_units": 205,
+     "questions_with_a_correct_agent": 135,
+     "questions_by_number_of_correct_agents": {
+      "0": 1123,
+      "1": 83,
+      "2": 34,
+      "3": 18
+     },
+     "positives_per_agent": {
+      "react": 67,
+      "search_o1": 77,
+      "search_r1": 61
+     }
+    },
+    "auroc": {
+     "auroc_k": 0.7009444471020781,
+     "auroc_b": 0.6374334547492295,
+     "auroc_s": 0.7565882360981077,
+     "auroc_k_parsed_only": 0.6643212575866099,
+     "null_auroc_k": 0.46166642628081067,
+     "excess_k": 0.23927802082126748,
+     "diff_k_minus_b": 0.06351099235284863,
+     "diff_s_minus_b": 0.11915478134887814,
+     "within_value_k": 0.6035703747418117
+    },
+    "stratified": {
+     "auroc_k": 0.7005735361085698,
+     "auroc_b": 0.6369368741051319,
+     "auroc_s": 0.7559353602651887,
+     "auroc_k_parsed_only": 0.6638812615116897,
+     "null_auroc_k": 0.4613539226614912,
+     "excess_k": 0.23921961344707854,
+     "diff_k_minus_b": 0.06363666200343787,
+     "diff_s_minus_b": 0.11899848616005682
+    },
+    "table5_cell_counts": {
+     "cells": 25,
+     "rounding_matches": 20,
+     "truncation_matches": 17,
+     "both_match": 12,
+     "neither_matches": 0
+    },
+    "parse_conditioned_em": {
+     "deep_research_react": {
+      "overall": 67,
+      "among_parsed": 67,
+      "among_all_three_agents_parsed": 41,
+      "n_parsed": 740
+     },
+     "deep_research_search_o1": {
+      "overall": 77,
+      "among_parsed": 77,
+      "among_all_three_agents_parsed": 42,
+      "n_parsed": 1020
+     },
+     "deep_research_search_r1": {
+      "overall": 61,
+      "among_parsed": 61,
+      "among_all_three_agents_parsed": 41,
+      "n_parsed": 1033
+     },
+     "qwen-2.5-7b-instruct_no_retrieval": {
+      "overall": 31,
+      "among_parsed": 31,
+      "among_all_three_agents_parsed": 13,
+      "n_parsed": 651
+     },
+     "qwen-2.5-7b-instruct_single_retrieval_e5": {
+      "overall": 43,
+      "among_parsed": 43,
+      "among_all_three_agents_parsed": 21,
+      "n_parsed": 437
+     }
+    },
+    "ranking": {
+     "overall": [
+      "search_o1",
+      "react",
+      "search_r1"
+     ],
+     "among_parsed": [
+      "react",
+      "search_o1",
+      "search_r1"
+     ],
+     "among_all_three_agents_parsed": [
+      "search_o1",
+      "react",
+      "search_r1"
+     ]
+    },
+    "bootstrap_ci95_independent": {
+     "pooled/auroc_k": [
+      0.6513156805840777,
+      0.7450955556933904
+     ],
+     "pooled/auroc_b": [
+      0.6299742443656035,
+      0.6451612903225806
+     ],
+     "pooled/auroc_s": [
+      0.717910974529838,
+      0.7908958516264232
+     ],
+     "pooled/auroc_k_parsed_only": [
+      0.6124521350289053,
+      0.7106385344030238
+     ],
+     "pooled/null_auroc_k": [
+      0.4509961579002664,
+      0.47263989483780283
+     ],
+     "pooled/excess_k": [
+      0.1879456277493819,
+      0.2851100342052231
+     ],
+     "pooled/diff_k_minus_b": [
+      0.014147762007409458,
+      0.10775803998261624
+     ],
+     "pooled/diff_s_minus_b": [
+      0.08150343811683626,
+      0.1526129119639072
+     ],
+     "pooled/within_value_k": [
+      0.5211164812842705,
+      0.672451532918877
+     ],
+     "stratified/auroc_k": [
+      0.6510932312819413,
+      0.7449574637190124
+     ],
+     "stratified/auroc_b": [
+      0.6273190236918945,
+      0.6467173140272299
+     ],
+     "stratified/auroc_s": [
+      0.7165968343951669,
+      0.7908296477096824
+     ],
+     "stratified/auroc_k_parsed_only": [
+      0.611560675505229,
+      0.710356316013173
+     ],
+     "stratified/null_auroc_k": [
+      0.4505539907199361,
+      0.4722770462568651
+     ],
+     "stratified/excess_k": [
+      0.18783334167646387,
+      0.2850034064027385
+     ],
+     "stratified/diff_k_minus_b": [
+      0.01435631320831283,
+      0.10782383075579788
+     ],
+     "stratified/diff_s_minus_b": [
+      0.08105532652673758,
+      0.1529473924687985
+     ],
+     "em_diff/react_minus_search_o1/overall": [
+      -0.021462639109697937,
+      0.005564387917329092
+     ],
+     "em_diff/react_minus_search_o1/parsed": [
+      -0.004832337489353439,
+      0.03509335321154941
+     ],
+     "em_diff/react_minus_search_o1/common_parsed": [
+      -0.023167143379909345,
+      0.019305952816591105
+     ],
+     "em_diff/search_r1_minus_search_o1/overall": [
+      -0.026232114467408592,
+      0.0015898251192368804
+     ],
+     "em_diff/search_r1_minus_search_o1/parsed": [
+      -0.033339810543617156,
+      0.0005613625085560811
+     ],
+     "em_diff/search_r1_minus_search_o1/common_parsed": [
+      -0.023986348227622765,
+      0.020221146403905682
+     ],
+     "em_diff/react_minus_search_r1/overall": [
+      -0.009538950715421303,
+      0.019077901430842606
+     ],
+     "em_diff/react_minus_search_r1/parsed": [
+      0.011001740155682524,
+      0.05288320437821074
+     ],
+     "em_diff/react_minus_search_r1/common_parsed": [
+      -0.02353056743326014,
+      0.02385685884691848
+     ]
+    },
+    "permutation_independent": {
+     "pooled": {
+      "observed": 0.7009444471020781,
+      "null_mean": 0.46158898099488144,
+      "null_2_5_97_5": [
+       0.4469528596518803,
+       0.4773151425896439
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "stratified": {
+      "observed": 0.7005735361085698,
+      "null_mean": 0.46127666471111917,
+      "null_2_5_97_5": [
+       0.44663191125369744,
+       0.47703609421089554
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "react": {
+      "observed": 0.7062107598030001,
+      "null_mean": 0.468055425015978,
+      "null_2_5_97_5": [
+       0.4446970124190132,
+       0.4955328834417334
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "search_o1": {
+      "observed": 0.6934855999208243,
+      "null_mean": 0.4523492159407062,
+      "null_2_5_97_5": [
+       0.4295886162947975,
+       0.47845775097045207
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "search_r1": {
+      "observed": 0.7032403412903845,
+      "null_mean": 0.4649869057890628,
+      "null_2_5_97_5": [
+       0.4373842735253434,
+       0.4969055151540052
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     }
+    }
+   },
+   "ecommerce_test": {
+    "positives": {
+     "positive_units": 45,
+     "questions_with_a_correct_agent": 34,
+     "questions_by_number_of_correct_agents": {
+      "0": 866,
+      "1": 26,
+      "2": 5,
+      "3": 3
+     },
+     "positives_per_agent": {
+      "react": 8,
+      "search_o1": 14,
+      "search_r1": 23
+     }
+    },
+    "auroc": {
+     "auroc_k": 0.6579158819836786,
+     "auroc_b": 0.7054613935969868,
+     "auroc_s": 0.776626909395271,
+     "auroc_k_parsed_only": 0.6208084683148621,
+     "null_auroc_k": 0.4733093720376052,
+     "excess_k": 0.18460650994607336,
+     "diff_k_minus_b": -0.04754551161330822,
+     "diff_s_minus_b": 0.07116551579828423,
+     "within_value_k": 0.502749770852429
+    },
+    "stratified": {
+     "auroc_k": 0.6538364684848027,
+     "auroc_b": 0.6647024753846541,
+     "auroc_s": 0.734217219410239,
+     "auroc_k_parsed_only": 0.6036612842658655,
+     "null_auroc_k": 0.46926600129454293,
+     "excess_k": 0.18457046719025977,
+     "diff_k_minus_b": -0.0108660068998514,
+     "diff_s_minus_b": 0.06951474402558488
+    },
+    "table5_cell_counts": {
+     "cells": 25,
+     "rounding_matches": 18,
+     "truncation_matches": 20,
+     "both_match": 13,
+     "neither_matches": 0
+    },
+    "parse_conditioned_em": {
+     "deep_research_react": {
+      "overall": 8,
+      "among_parsed": 8,
+      "among_all_three_agents_parsed": 8,
+      "n_parsed": 308
+     },
+     "deep_research_search_o1": {
+      "overall": 14,
+      "among_parsed": 14,
+      "among_all_three_agents_parsed": 8,
+      "n_parsed": 552
+     },
+     "deep_research_search_r1": {
+      "overall": 23,
+      "among_parsed": 23,
+      "among_all_three_agents_parsed": 14,
+      "n_parsed": 749
+     },
+     "qwen-2.5-7b-instruct_no_retrieval": {
+      "overall": 9,
+      "among_parsed": 9,
+      "among_all_three_agents_parsed": 1,
+      "n_parsed": 517
+     },
+     "qwen-2.5-7b-instruct_single_retrieval_e5": {
+      "overall": 14,
+      "among_parsed": 14,
+      "among_all_three_agents_parsed": 8,
+      "n_parsed": 350
+     }
+    },
+    "ranking": {
+     "overall": [
+      "search_r1",
+      "search_o1",
+      "react"
+     ],
+     "among_parsed": [
+      "search_r1",
+      "react",
+      "search_o1"
+     ],
+     "among_all_three_agents_parsed": [
+      "search_r1",
+      "react",
+      "search_o1"
+     ]
+    },
+    "bootstrap_ci95_independent": {
+     "pooled/auroc_k": [
+      0.5402257146934559,
+      0.7532867624020926
+     ],
+     "pooled/auroc_b": [
+      0.695879762608769,
+      0.7151424287856072
+     ],
+     "pooled/auroc_s": [
+      0.7031709976243173,
+      0.8359457595539013
+     ],
+     "pooled/auroc_k_parsed_only": [
+      0.49888352269530417,
+      0.7204838021636416
+     ],
+     "pooled/null_auroc_k": [
+      0.46264714873029156,
+      0.4859314875309371
+     ],
+     "pooled/excess_k": [
+      0.062489932823522235,
+      0.28227781605355173
+     ],
+     "pooled/diff_k_minus_b": [
+      -0.16489524840087544,
+      0.04819516191135833
+     ],
+     "pooled/diff_s_minus_b": [
+      -0.0006658817182646988,
+      0.1299701937109035
+     ],
+     "pooled/within_value_k": [
+      0.43610779518178294,
+      0.603079205366357
+     ],
+     "stratified/auroc_k": [
+      0.5339851066544063,
+      0.7502330249863488
+     ],
+     "stratified/auroc_b": [
+      0.6379308958493147,
+      0.6880276119006666
+     ],
+     "stratified/auroc_s": [
+      0.6421672915378415,
+      0.8076849294576303
+     ],
+     "stratified/auroc_k_parsed_only": [
+      0.4921286386545845,
+      0.7019281886507102
+     ],
+     "stratified/null_auroc_k": [
+      0.45844514756186927,
+      0.4817342236770248
+     ],
+     "stratified/excess_k": [
+      0.06268014697053366,
+      0.28263384016225856
+     ],
+     "stratified/diff_k_minus_b": [
+      -0.11675037887145821,
+      0.07726806845925643
+     ],
+     "stratified/diff_s_minus_b": [
+      -0.005485970985466621,
+      0.13082961915940017
+     ],
+     "em_diff/react_minus_search_o1/overall": [
+      -0.014444444444444446,
+      0.0011111111111111113
+     ],
+     "em_diff/react_minus_search_o1/parsed": [
+      -0.01690955694845562,
+      0.019317319713423688
+     ],
+     "em_diff/react_minus_search_o1/common_parsed": [
+      -0.026908859532177917,
+      0.026785714285714284
+     ],
+     "em_diff/search_r1_minus_search_o1/overall": [
+      -0.0011111111111111113,
+      0.021111111111111112
+     ],
+     "em_diff/search_r1_minus_search_o1/parsed": [
+      -0.010031112746715455,
+      0.020800481142686893
+     ],
+     "em_diff/search_r1_minus_search_o1/common_parsed": [
+      -0.0049261083743842304,
+      0.06451612903225806
+     ],
+     "em_diff/react_minus_search_r1/overall": [
+      -0.026666666666666665,
+      -0.007777777777777777
+     ],
+     "em_diff/react_minus_search_r1/parsed": [
+      -0.022071555018130663,
+      0.013507529146007165
+     ],
+     "em_diff/react_minus_search_r1/common_parsed": [
+      -0.06220095693779904,
+      0.0
+     ]
+    },
+    "permutation_independent": {
+     "pooled": {
+      "observed": 0.6579158819836786,
+      "null_mean": 0.4733171525423729,
+      "null_2_5_97_5": [
+       0.45235404896421844,
+       0.5073870056497175
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "stratified": {
+      "observed": 0.6538364684848027,
+      "null_mean": 0.4692892322026642,
+      "null_2_5_97_5": [
+       0.4480619349802322,
+       0.5030489033265342
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "react": {
+      "observed": 0.8386350896860987,
+      "null_mean": 0.4777640134529148,
+      "null_2_5_97_5": [
+       0.4646860986547085,
+       0.5334220852017937
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "search_o1": {
+      "observed": 0.6595856175427282,
+      "null_mean": 0.4809872258948726,
+      "null_2_5_97_5": [
+       0.44469525959367945,
+       0.5565946468881006
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     },
+     "search_r1": {
+      "observed": 0.5849239006494472,
+      "null_mean": 0.45909747409647517,
+      "null_2_5_97_5": [
+       0.43842645381984036,
+       0.5064486143473302
+      ],
+      "exceed": 0,
+      "p_one_sided": 9.999000099990002e-05
+     }
+    }
+   }
+  }
+ },
+ "seconds": 29.1
+}

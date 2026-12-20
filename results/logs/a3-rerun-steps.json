@@ -1,0 +1,21 @@
+{
+ "tag": "rerun",
+ "venv": "private/a3-rerun-venv",
+ "finished": "2026-12-11T10:32:47+0530",
+ "steps": {
+  "tests": {
+   "command": "private/a3-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+   "returncode": 0,
+   "seconds": 49.127,
+   "stdout_tail": "............................                                             [100%]\n28 passed in 48.52s\n",
+   "stderr_tail": ""
+  },
+  "a3": {
+   "command": "private/a3-rerun-venv/bin/python -B scripts/run_amendment3.py a3-parse-rerun",
+   "returncode": 0,
+   "seconds": 25.952,
+   "stdout_tail": "in-bin permutation p for agent-stratified AUROC(k), Ecommerce\", \"supported\"], [\"W1: EM among parsed outputs, ReAct minus Search-o1, Wiki2 (reversal of the printed ranking if above 0)\", \"inconclusive\"], [\"W2: EM over all questions, ReAct minus Search-o1, Wiki2 (the printed comparison)\", \"inconclusive\"], [\"W3: EM on questions where all three agents parsed, ReAct minus Search-o1, Wiki2\", \"inconclusive\"], [\"W4: AUROC(s) minus AUROC(b), three agents pooled, Wiki2 (exploratory)\", \"supported\"], [\"W5: AUROC(k) minus AUROC(b), three agents pooled, Wiki2 (exploratory)\", \"supported\"]], \"seconds\": 24.51}\n",
+   "stderr_tail": ""
+  }
+ }
+}

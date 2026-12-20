@@ -1,0 +1,105 @@
+{
+ "label": "clean rerun",
+ "scope": "fix round: AMENDMENT-1 (a1-wiki2) and AMENDMENT-2 (a2-ecommerce); the 2026-12-09 rerun of the sealed extension is kept unchanged in results/rerun.v1.json",
+ "environment": "fresh venv private/amendment-rerun-venv built with UV_NO_CACHE=1 and uv sync --frozen --no-cache from environment/uv.lock (CPython 3.13.14, numpy 2.3.5, scipy 1.16.3, pytest 8.4.2); bytecode off (-B, PYTHONDONTWRITEBYTECODE, empty PYTHONPYCACHEPREFIX), pytest cache plugin off, minimal environment with no credentials, new process per step, new run names",
+ "runs": {
+  "a1-wiki2": "a1-wiki2-rerun",
+  "a2-ecommerce": "a2-ecommerce-rerun"
+ },
+ "finished": "2026-12-10T03:23:23+0530",
+ "commands": [
+  "private/amendment-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+  "private/amendment-rerun-venv/bin/python -B scripts/run_amendment.py wiki2_test a1-wiki2-rerun",
+  "private/amendment-rerun-venv/bin/python -B scripts/run_amendment2.py a2-ecommerce-rerun",
+  "private/amendment-rerun-venv/bin/python -B validate/validate_amendment.py a1-wiki2-rerun a2-ecommerce-rerun results/amendment-rerun-validation.json"
+ ],
+ "receipts": {
+  "tests": "results/receipts/rerun-tests.json.gz",
+  "a1": "results/receipts/rerun-a1.json.gz",
+  "a2": "results/receipts/rerun-a2.json.gz",
+  "validation": "results/receipts/rerun-validation.json.gz"
+ },
+ "step_results": {
+  "tests": {
+   "command": "private/amendment-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+   "returncode": 0,
+   "seconds": 74.856,
+   "stdout_tail": ".......................                                                  [100%]\n23 passed in 70.44s (0:01:10)\n",
+   "stderr_tail": ""
+  },
+  "a1": {
+   "command": "private/amendment-rerun-venv/bin/python -B scripts/run_amendment.py wiki2_test a1-wiki2-rerun",
+   "returncode": 0,
+   "seconds": 474.41,
+   "stdout_tail": "{\"n\": 1258, \"auroc_k\": 0.6934855999208243, \"excess_k\": 0.24104148126136582, \"excess_k_ci95\": [0.18159555925919005, 0.30180589394148516], \"seconds\": 458.38}\n",
+   "stderr_tail": ""
+  },
+  "a2": {
+   "command": "private/amendment-rerun-venv/bin/python -B scripts/run_amendment2.py a2-ecommerce-rerun",
+   "returncode": 0,
+   "seconds": 256.025,
+   "stdout_tail": "ts pooled\", \"supported\"], [\"S3: AUROC of k, three agents pooled (sealed H1 on a new split)\", \"supported\"], [\"S4: AUROC(k) minus AUROC(c), three agents pooled (sealed H2 on a new split)\", \"inconclusive\"], [\"S5: excess(k) minus excess(c), three agents pooled\", \"inconclusive\"], [\"S6: accuracy(k) minus accuracy(c) at the coverage of the rule c >= 1, three agents pooled\", \"inconclusive\"], [\"S7: excess AUROC of k, Search-o1 as target (the sealed target)\", \"inconclusive (floor not met)\"], [\"S8: AUROC of k, Search-o1 as target (the sealed target)\", \"inconclusive (floor not met)\"]], \"seconds\": 241.36}\n",
+   "stderr_tail": ""
+  },
+  "validation": {
+   "command": "private/amendment-rerun-venv/bin/python -B validate/validate_amendment.py a1-wiki2-rerun a2-ecommerce-rerun results/amendment-rerun-validation.json",
+   "returncode": 0,
+   "seconds": 151.586,
+   "stdout_tail": "{\"passed\": true, \"n_checks\": 109, \"n_failed\": 0, \"corruptions_rejected\": 56, \"corruptions\": 56, \"seconds\": 150.7}\n",
+   "stderr_tail": ""
+  }
+ },
+ "compared": [
+  "results/amendment/a1-wiki2-rerun/summary.json:clusters",
+  "results/amendment/a1-wiki2-rerun/summary.json:cohort_rule",
+  "results/amendment/a1-wiki2-rerun/summary.json:consistency",
+  "results/amendment/a1-wiki2-rerun/summary.json:n",
+  "results/amendment/a1-wiki2-rerun/summary.json:parse_rates",
+  "results/amendment/a1-wiki2-rerun/summary.json:permutations",
+  "results/amendment/a1-wiki2-rerun/summary.json:pooled_targets",
+  "results/amendment/a1-wiki2-rerun/summary.json:resamples",
+  "results/amendment/a1-wiki2-rerun/summary.json:search_o1",
+  "results/amendment/a1-wiki2-rerun/summary.json:seeds",
+  "results/amendment/a1-wiki2-rerun/summary.json:split",
+  "results/amendment/a1-wiki2-rerun/summary.json:run equals a1-wiki2-rerun",
+  "private/runs/a1-wiki2-rerun/per_query.jsonl (bytes, sha256)",
+  "results/amendment/a2-ecommerce-rerun/summary.json:clusters",
+  "results/amendment/a2-ecommerce-rerun/summary.json:cohort_rule",
+  "results/amendment/a2-ecommerce-rerun/summary.json:consistency",
+  "results/amendment/a2-ecommerce-rerun/summary.json:decisions",
+  "results/amendment/a2-ecommerce-rerun/summary.json:n",
+  "results/amendment/a2-ecommerce-rerun/summary.json:parse_rates",
+  "results/amendment/a2-ecommerce-rerun/summary.json:permutations",
+  "results/amendment/a2-ecommerce-rerun/summary.json:pooled_targets",
+  "results/amendment/a2-ecommerce-rerun/summary.json:resamples",
+  "results/amendment/a2-ecommerce-rerun/summary.json:rescore",
+  "results/amendment/a2-ecommerce-rerun/summary.json:search_o1",
+  "results/amendment/a2-ecommerce-rerun/summary.json:seeds",
+  "results/amendment/a2-ecommerce-rerun/summary.json:split",
+  "results/amendment/a2-ecommerce-rerun/summary.json:run equals a2-ecommerce-rerun",
+  "private/runs/a2-ecommerce-rerun/per_query.jsonl (bytes, sha256)",
+  "exit code of tests",
+  "exit code of a1",
+  "exit code of a2",
+  "exit code of validation",
+  "results/amendment-rerun-validation.json:passed"
+ ],
+ "excluded_fields": [
+  "run",
+  "seconds",
+  "progress.jsonl timestamps",
+  "receipt timings"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (AMENDMENT-2 Rerun tolerance)"
+ },
+ "v1_record": {
+  "path": "results/rerun.v1.json",
+  "sha256": "ae9ed4cce5d0bc1fd8d9d796edca510e4a330bce436f6084c5b4de0d99aab977",
+  "matched": true,
+  "n_compared": 27
+ },
+ "matched_fix_round": true,
+ "matched": true,
+ "differences": []
+}

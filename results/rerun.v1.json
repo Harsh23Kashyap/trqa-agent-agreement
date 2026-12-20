@@ -1,0 +1,81 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv private/rerun2-fresh-venv built with UV_NO_CACHE=1 and uv sync --frozen --no-cache from environment/uv.lock (CPython 3.13.14, numpy 2.3.5, scipy 1.16.3, pytest 8.4.2); bytecode off (-B, PYTHONDONTWRITEBYTECODE, empty PYTHONPYCACHEPREFIX), pytest cache plugin off, minimal environment with no credentials, new process per step, new run name",
+ "run": "rerun2",
+ "reference_run": "main",
+ "finished": "2026-12-09T06:38:26+0530",
+ "commands": [
+  "./private/rerun2-fresh-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+  "./private/rerun2-fresh-venv/bin/python -B scripts/run_extension.py rerun2",
+  "./private/rerun2-fresh-venv/bin/python -B scripts/baseline_rescore.py results/baseline/rerun2-wiki1-rescore.json",
+  "./private/rerun2-fresh-venv/bin/python -B validate/validate_extension.py rerun2 results/rerun2-validation.json"
+ ],
+ "receipts": {
+  "tests": "results/receipts/rerun2-tests.json.gz",
+  "extension": "results/receipts/rerun2-extension.json.gz",
+  "baseline": "results/receipts/rerun2-baseline.json.gz",
+  "validation": "results/receipts/rerun2-validation.json.gz"
+ },
+ "step_results": {
+  "tests": {
+   "returncode": 0,
+   "seconds": 81.723,
+   "stdout_tail": "............                                                             [100%]\n12 passed in 79.93s (0:01:19)\n"
+  },
+  "extension": {
+   "returncode": 0,
+   "seconds": 45.298,
+   "stdout_tail": "{\"n\": 1258, \"correct\": 77, \"auroc_agreement\": 0.6934855999208243, \"auroc_agreement_ci95\": [0.6330862036988153, 0.7531392113077898], \"auroc_control\": 0.6152006334055445, \"auroc_diff\": 0.07828496651527972, \"auroc_diff_ci95\": [0.012939028271900266, 0.1443641384369636]}\n"
+  },
+  "baseline": {
+   "returncode": 0,
+   "seconds": 4.604,
+   "stdout_tail": "{\"cells_compared\": 15, \"cells_off\": [], \"deep_research_react\": [9, 169, 0, 0], \"deep_research_search_o1\": [19, 169, 0, 0], \"deep_research_search_r1\": [18, 169, 0, 0]}\n"
+  },
+  "validation": {
+   "returncode": 0,
+   "seconds": 27.443,
+   "stdout_tail": "{\"passed\": true, \"n_checks\": 120, \"n_failed\": 0, \"corruptions_rejected\": 21, \"corruptions\": 21}\n"
+  }
+ },
+ "compared": [
+  "results/extension/rerun2/summary.json:agreement_by_label",
+  "results/extension/rerun2/summary.json:auroc_agreement",
+  "results/extension/rerun2/summary.json:auroc_agreement_ci95",
+  "results/extension/rerun2/summary.json:auroc_control",
+  "results/extension/rerun2/summary.json:auroc_control_ci95",
+  "results/extension/rerun2/summary.json:auroc_diff",
+  "results/extension/rerun2/summary.json:auroc_diff_ci95",
+  "results/extension/rerun2/summary.json:by_prediction_type",
+  "results/extension/rerun2/summary.json:ci95_by_seed",
+  "results/extension/rerun2/summary.json:control_by_label",
+  "results/extension/rerun2/summary.json:correct",
+  "results/extension/rerun2/summary.json:each_agent_as_target",
+  "results/extension/rerun2/summary.json:floors",
+  "results/extension/rerun2/summary.json:gate_dev_threshold",
+  "results/extension/rerun2/summary.json:majority_selection",
+  "results/extension/rerun2/summary.json:n",
+  "results/extension/rerun2/summary.json:replay_table5_wiki2",
+  "results/extension/rerun2/summary.json:search_r1_gold_recall_reference",
+  "results/extension/rerun2/summary.json:seed_spread_max",
+  "results/extension/rerun2/summary.json:split_half_threshold",
+  "private/runs/rerun2/per_query.jsonl (bytes, sha256)",
+  "results/baseline/rerun2-wiki1-rescore.json (parsed JSON)",
+  "exit code of tests",
+  "exit code of extension",
+  "exit code of baseline",
+  "exit code of validation",
+  "results/rerun2-validation.json:passed"
+ ],
+ "excluded_fields": [
+  "run",
+  "seconds",
+  "progress.jsonl timestamps",
+  "receipt timings"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (PROTOCOL.md Rerun tolerance)"
+ },
+ "matched": true,
+ "differences": []
+}

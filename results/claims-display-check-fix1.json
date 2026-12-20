@@ -1,0 +1,2171 @@
+{
+ "claims_file": "claims.json",
+ "claims_md": "CLAIMS.md",
+ "claims": [
+  {
+   "id": "C1",
+   "values": [
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "77"
+    },
+    {
+     "value": "0.693",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.693"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.633",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.633"
+    },
+    {
+     "value": "0.753",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.753"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "values": [
+    {
+     "value": "0.615",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.615"
+    },
+    {
+     "value": "0.564",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.564"
+    },
+    {
+     "value": "0.670",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.670"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "values": [
+    {
+     "value": "0.078",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.078"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.013",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.013"
+    },
+    {
+     "value": "0.144",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.144"
+    },
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "structural",
+     "reason": "null value of the decision rule"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "5"
+    },
+    {
+     "value": "0.011",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.011"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "values": [
+    {
+     "value": "0.002",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.002"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "5"
+    },
+    {
+     "value": "10,000",
+     "in_text": true,
+     "status": "structural",
+     "reason": "protocol setting, PROTOCOL.md Analysis plan (markdown record)"
+    }
+   ],
+   "non_json_evidence": [
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C5",
+   "values": [
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "77"
+    },
+    {
+     "value": "30",
+     "in_text": true,
+     "status": "structural",
+     "reason": "protocol floor, PROTOCOL.md (markdown record)"
+    },
+    {
+     "value": "40",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "40"
+    },
+    {
+     "value": "20",
+     "in_text": true,
+     "status": "structural",
+     "reason": "protocol floor, PROTOCOL.md (markdown record)"
+    }
+   ],
+   "non_json_evidence": [
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C6",
+   "values": [
+    {
+     "value": "18",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "80",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "22.5%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "28",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "242",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "11.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "31",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "936",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "3.3%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "values": [
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "50.0%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "19",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "115",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "16.5%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "53",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "1,133",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "4.7%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "values": [
+    {
+     "value": "322",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "25.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "14.3%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "10.7%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "18.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "6.1%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "4.9%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "7.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "values": [
+    {
+     "value": "936",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "936"
+    },
+    {
+     "value": "31",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "31"
+    },
+    {
+     "value": "3.3%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "3.3%"
+    },
+    {
+     "value": "2.3%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "2.3%"
+    },
+    {
+     "value": "4.7%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "4.7%"
+    },
+    {
+     "value": "46",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "46"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "77"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "values": [
+    {
+     "value": "276",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "276"
+    },
+    {
+     "value": "322",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "322"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "values": [
+    {
+     "value": "618",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "21",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "12.4%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "7.9%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "18.4%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "27.3%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "values": [
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "structural",
+     "reason": "lower bound of the stratum definition"
+    },
+    {
+     "value": "100",
+     "in_text": true,
+     "status": "structural",
+     "reason": "upper bound of the stratum definition"
+    },
+    {
+     "value": "767",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "767"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "61%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "61%"
+    },
+    {
+     "value": "40",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "40"
+    },
+    {
+     "value": "0.555",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.555"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.475",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.475"
+    },
+    {
+     "value": "0.637",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.637"
+    },
+    {
+     "value": "253",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "253"
+    },
+    {
+     "value": "37",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "37"
+    },
+    {
+     "value": "0.805",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.805"
+    },
+    {
+     "value": "0.726",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.726"
+    },
+    {
+     "value": "0.878",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.878"
+    },
+    {
+     "value": "491",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "491"
+    },
+    {
+     "value": "0.851",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.851"
+    },
+    {
+     "value": "238",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "238"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "values": [
+    {
+     "value": "0.078",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.078"
+    },
+    {
+     "value": "0.161",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.161"
+    },
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "169"
+    },
+    {
+     "value": "0.012",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.012"
+    },
+    {
+     "value": "0.306",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.306"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "values": [
+    {
+     "value": "0.706",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.706"
+    },
+    {
+     "value": "67",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "67"
+    },
+    {
+     "value": "0.693",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.693"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "77"
+    },
+    {
+     "value": "0.703",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.703"
+    },
+    {
+     "value": "61",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "61"
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "values": [
+    {
+     "value": "0.703",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.703"
+    },
+    {
+     "value": "0.666",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.666"
+    },
+    {
+     "value": "0.052",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.052"
+    },
+    {
+     "value": "0.127",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.127"
+    },
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "structural",
+     "reason": "null value"
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "values": [
+    {
+     "value": "79",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "79"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "77"
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "values": [
+    {
+     "value": "15",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "15"
+    },
+    {
+     "value": "15",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "15"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "structural",
+     "reason": "table number"
+    },
+    {
+     "value": "2",
+     "in_text": true,
+     "status": "structural",
+     "reason": "decimal places"
+    },
+    {
+     "value": "11.24",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "11.24"
+    },
+    {
+     "value": "19",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "19"
+    },
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "169"
+    }
+   ],
+   "non_json_evidence": [
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C18",
+   "values": [
+    {
+     "value": "67",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "67"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "77"
+    },
+    {
+     "value": "61",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "61"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "structural",
+     "reason": "15 compared cells minus the 5 listed under cells_off (3 ReAct, 2 Search-o1, 0 Search-R1)"
+    },
+    {
+     "value": "15",
+     "in_text": true,
+     "status": "structural",
+     "reason": "cells compared: 3 agents by 5 metrics"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "structural",
+     "reason": "table number"
+    },
+    {
+     "value": "2",
+     "in_text": true,
+     "status": "structural",
+     "reason": "decimal places"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "structural",
+     "reason": "count of cells_off entries across the 3 agents (3 + 2 + 0)"
+    },
+    {
+     "value": "0.01",
+     "in_text": true,
+     "status": "structural",
+     "reason": "difference between the run's values and the printed constants TABLE5_WIKI2 in scripts/run_extension.py"
+    }
+   ],
+   "non_json_evidence": [
+    "scripts/run_extension.py"
+   ]
+  },
+  {
+   "id": "C19",
+   "values": [
+    {
+     "value": "120",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "120",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "21",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "21",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.0025",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "values": [
+    {
+     "value": "27",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "27"
+    },
+    {
+     "value": "27",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "27"
+    }
+   ]
+  },
+  {
+   "id": "C21",
+   "values": [
+    {
+     "value": "one",
+     "in_text": true,
+     "status": "structural",
+     "reason": "word, not data: one released run per agent"
+    }
+   ],
+   "non_json_evidence": [
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C22",
+   "values": [
+    {
+     "value": "1",
+     "in_text": true,
+     "status": "structural",
+     "reason": "table number"
+    },
+    {
+     "value": "84.92",
+     "in_text": true,
+     "status": "structural",
+     "reason": "paper value, R2C Table 1, quoted in FEASIBILITY.md (markdown record)"
+    },
+    {
+     "value": "71.63",
+     "in_text": true,
+     "status": "structural",
+     "reason": "paper value, R2C Table 1, quoted in FEASIBILITY.md (markdown record)"
+    },
+    {
+     "value": "12.1",
+     "in_text": true,
+     "status": "structural",
+     "reason": "download size, FEASIBILITY.md (markdown record)"
+    },
+    {
+     "value": "7.0",
+     "in_text": true,
+     "status": "structural",
+     "reason": "free cache at the time, FEASIBILITY.md (markdown record)"
+    }
+   ],
+   "non_json_evidence": [
+    "FEASIBILITY.md",
+    "GAP.md"
+   ]
+  },
+  {
+   "id": "C23",
+   "values": [
+    {
+     "value": "80",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "80"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "6.4%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "6.4%"
+    },
+    {
+     "value": "22.5%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "22.5%"
+    },
+    {
+     "value": "18",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "18"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "77"
+    }
+   ]
+  },
+  {
+   "id": "C24",
+   "values": [
+    {
+     "value": "125",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "125"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "9.9%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "9.9%"
+    },
+    {
+     "value": "19.2%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "19.2%"
+    },
+    {
+     "value": "24",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "24"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "10"
+    },
+    {
+     "value": "0.8%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.8%"
+    },
+    {
+     "value": "50.0%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "50.0%"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "5"
+    }
+   ]
+  },
+  {
+   "id": "C25",
+   "values": [
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "169"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "20",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "50",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "90",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "structural",
+     "reason": "table number"
+    },
+    {
+     "value": "5.33",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "5.33"
+    },
+    {
+     "value": "9.47",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "9.47"
+    },
+    {
+     "value": "15.38",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "15.38"
+    },
+    {
+     "value": "26.63",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "26.63"
+    },
+    {
+     "value": "37.28",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "37.28"
+    },
+    {
+     "value": "11.24",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "11.24"
+    },
+    {
+     "value": "18.34",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "18.34"
+    },
+    {
+     "value": "24.85",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "24.85"
+    },
+    {
+     "value": "39.05",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "39.05"
+    },
+    {
+     "value": "56.80",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "56.80"
+    },
+    {
+     "value": "10.65",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "10.65"
+    },
+    {
+     "value": "20.12",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "20.12"
+    },
+    {
+     "value": "23.67",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "23.67"
+    },
+    {
+     "value": "43.20",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "43.20"
+    },
+    {
+     "value": "58.58",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "58.58"
+    }
+   ],
+   "non_json_evidence": [
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C26",
+   "values": [
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "structural",
+     "reason": "table number"
+    },
+    {
+     "value": "5.33",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "5.33"
+    },
+    {
+     "value": "5.32",
+     "in_text": true,
+     "status": "structural",
+     "reason": "printed Table 5 value, constant TABLE5_WIKI2 in scripts/run_extension.py (code record)"
+    },
+    {
+     "value": "20",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "16.38",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "16.38"
+    },
+    {
+     "value": "16.37",
+     "in_text": true,
+     "status": "structural",
+     "reason": "printed Table 5 value, constant TABLE5_WIKI2 in scripts/run_extension.py (code record)"
+    },
+    {
+     "value": "50",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "23.85",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "23.85"
+    },
+    {
+     "value": "23.84",
+     "in_text": true,
+     "status": "structural",
+     "reason": "printed Table 5 value, constant TABLE5_WIKI2 in scripts/run_extension.py (code record)"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "17.49",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "17.49"
+    },
+    {
+     "value": "17.48",
+     "in_text": true,
+     "status": "structural",
+     "reason": "printed Table 5 value, constant TABLE5_WIKI2 in scripts/run_extension.py (code record)"
+    },
+    {
+     "value": "90",
+     "in_text": true,
+     "status": "structural",
+     "reason": "soft-match tolerance level"
+    },
+    {
+     "value": "50.32",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "50.32"
+    },
+    {
+     "value": "50.31",
+     "in_text": true,
+     "status": "structural",
+     "reason": "printed Table 5 value, constant TABLE5_WIKI2 in scripts/run_extension.py (code record)"
+    }
+   ],
+   "non_json_evidence": [
+    "scripts/run_extension.py"
+   ]
+  },
+  {
+   "id": "C27",
+   "values": [
+    {
+     "value": "900",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "900"
+    },
+    {
+     "value": "2,700",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "2,700"
+    },
+    {
+     "value": "45",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "45"
+    },
+    {
+     "value": "0.185",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.185"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.066",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.066"
+    },
+    {
+     "value": "0.281",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.281"
+    }
+   ],
+   "non_json_evidence": [
+    "AMENDMENT-2.md"
+   ]
+  },
+  {
+   "id": "C28",
+   "values": [
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "5"
+    },
+    {
+     "value": "0.064",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.064"
+    },
+    {
+     "value": "0.068",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.068"
+    },
+    {
+     "value": "0.283",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.283"
+    }
+   ]
+  },
+  {
+   "id": "C29",
+   "values": [
+    {
+     "value": "14",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "14"
+    },
+    {
+     "value": "900",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "900"
+    },
+    {
+     "value": "8",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "8"
+    },
+    {
+     "value": "23",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "23"
+    },
+    {
+     "value": "30",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "30"
+    },
+    {
+     "value": "0.179",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.179"
+    },
+    {
+     "value": "0.032",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.032"
+    },
+    {
+     "value": "0.328",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.328"
+    }
+   ]
+  },
+  {
+   "id": "C30",
+   "values": [
+    {
+     "value": "0.169",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.169"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.019",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.019"
+    },
+    {
+     "value": "0.292",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.292"
+    }
+   ]
+  },
+  {
+   "id": "C31",
+   "values": [
+    {
+     "value": "0.658",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.658"
+    },
+    {
+     "value": "0.541",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.541"
+    },
+    {
+     "value": "0.753",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.753"
+    }
+   ]
+  },
+  {
+   "id": "C32",
+   "values": [
+    {
+     "value": "0.138",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.138"
+    },
+    {
+     "value": "0.015",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.015"
+    },
+    {
+     "value": "0.258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.258"
+    },
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0"
+    }
+   ]
+  },
+  {
+   "id": "C33",
+   "values": [
+    {
+     "value": "0.146",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.146"
+    },
+    {
+     "value": "0.005",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.005"
+    },
+    {
+     "value": "0.265",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.265"
+    },
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0"
+    },
+    {
+     "value": "0.002",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.002"
+    }
+   ]
+  },
+  {
+   "id": "C34",
+   "values": [
+    {
+     "value": "6.2%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "6.2%"
+    },
+    {
+     "value": "2.4%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "2.4%"
+    },
+    {
+     "value": "0.039",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.039"
+    },
+    {
+     "value": "0.006",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.006"
+    },
+    {
+     "value": "0.090",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.090"
+    }
+   ]
+  },
+  {
+   "id": "C35",
+   "values": [
+    {
+     "value": "0.452",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.452"
+    },
+    {
+     "value": "0.440",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.440"
+    },
+    {
+     "value": "0.466",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.466"
+    },
+    {
+     "value": "0.5",
+     "in_text": true,
+     "status": "structural",
+     "reason": "chance level of AUROC"
+    },
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0"
+    },
+    {
+     "value": "209",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "209"
+    },
+    {
+     "value": "1",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1"
+    },
+    {
+     "value": "0.693",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.693"
+    },
+    {
+     "value": "0.241",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.241"
+    },
+    {
+     "value": "0.182",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.182"
+    },
+    {
+     "value": "0.302",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.302"
+    },
+    {
+     "value": "0.0001",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.0001"
+    },
+    {
+     "value": "10,000",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "10,000"
+    }
+   ],
+   "non_json_evidence": [
+    "AMENDMENT-1.md"
+   ]
+  },
+  {
+   "id": "C36",
+   "values": [
+    {
+     "value": "0.128",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.128"
+    },
+    {
+     "value": "0.054",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.054"
+    },
+    {
+     "value": "0.205",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.205"
+    },
+    {
+     "value": "0.303",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.303"
+    },
+    {
+     "value": "0.224",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.224"
+    },
+    {
+     "value": "0.375",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.375"
+    }
+   ]
+  },
+  {
+   "id": "C37",
+   "values": [
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "1,020",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,020"
+    },
+    {
+     "value": "740",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "740"
+    },
+    {
+     "value": "1,033",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,033"
+    },
+    {
+     "value": "651",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "651"
+    },
+    {
+     "value": "437",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "437"
+    },
+    {
+     "value": "900",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "900"
+    },
+    {
+     "value": "552",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "552"
+    },
+    {
+     "value": "308",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "308"
+    },
+    {
+     "value": "749",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "749"
+    },
+    {
+     "value": "517",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "517"
+    },
+    {
+     "value": "350",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "350"
+    },
+    {
+     "value": "238",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "238"
+    }
+   ]
+  },
+  {
+   "id": "C38",
+   "values": [
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "structural",
+     "reason": "null value"
+    },
+    {
+     "value": "125",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "125"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,258"
+    },
+    {
+     "value": "18.6%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "18.6%"
+    },
+    {
+     "value": "19.2%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "19.2%"
+    },
+    {
+     "value": "0.006",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.006"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.067",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.067"
+    },
+    {
+     "value": "0.063",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.063"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "10"
+    },
+    {
+     "value": "22.5%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "22.5%"
+    },
+    {
+     "value": "50.0%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "50.0%"
+    },
+    {
+     "value": "0.275",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.275"
+    },
+    {
+     "value": "0.538",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.538"
+    },
+    {
+     "value": "0.063",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.063"
+    },
+    {
+     "value": "25.6%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "25.6%"
+    },
+    {
+     "value": "14.3%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "14.3%"
+    },
+    {
+     "value": "10.3%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "10.3%"
+    },
+    {
+     "value": "0.040",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.040"
+    },
+    {
+     "value": "0.012",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.012"
+    },
+    {
+     "value": "0.066",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.066"
+    }
+   ]
+  },
+  {
+   "id": "C39",
+   "values": [
+    {
+     "value": "0.110",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.110"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.071",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.071"
+    },
+    {
+     "value": "0.151",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.151"
+    }
+   ]
+  },
+  {
+   "id": "C40",
+   "values": [
+    {
+     "value": "5.8%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "5.8%"
+    },
+    {
+     "value": "7.0%",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "7.0%"
+    },
+    {
+     "value": "10%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "protocol coverage floor, PROTOCOL.md secondary measure 2 (markdown record)"
+    }
+   ],
+   "non_json_evidence": [
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C41",
+   "values": [
+    {
+     "value": "0.470",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.470"
+    },
+    {
+     "value": "0.429",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.429"
+    },
+    {
+     "value": "0.511",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.511"
+    },
+    {
+     "value": "0.668",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.668"
+    },
+    {
+     "value": "0.584",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.584"
+    },
+    {
+     "value": "0.737",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.737"
+    },
+    {
+     "value": "0.503",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.503"
+    },
+    {
+     "value": "0.437",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.437"
+    },
+    {
+     "value": "0.604",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.604"
+    }
+   ]
+  },
+  {
+   "id": "C42",
+   "values": [
+    {
+     "value": "1,020",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "1,020"
+    },
+    {
+     "value": "0.667",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.667"
+    },
+    {
+     "value": "0.605",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.605"
+    },
+    {
+     "value": "0.062",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.062"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "structural",
+     "reason": "interval level"
+    },
+    {
+     "value": "0.005",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.005"
+    },
+    {
+     "value": "0.130",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.130"
+    },
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "structural",
+     "reason": "null value"
+    }
+   ]
+  },
+  {
+   "id": "C43",
+   "values": [
+    {
+     "value": "845",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "845"
+    },
+    {
+     "value": "0.630",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.630"
+    },
+    {
+     "value": "0.753",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.753"
+    },
+    {
+     "value": "0.008",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.008"
+    },
+    {
+     "value": "0.149",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.149"
+    },
+    {
+     "value": "3,774",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "3,774"
+    },
+    {
+     "value": "205",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "205"
+    },
+    {
+     "value": "0.701",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.701"
+    },
+    {
+     "value": "0.650",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.650"
+    },
+    {
+     "value": "0.746",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.746"
+    },
+    {
+     "value": "0.239",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.239"
+    },
+    {
+     "value": "0.187",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.187"
+    },
+    {
+     "value": "0.286",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.286"
+    }
+   ]
+  },
+  {
+   "id": "C44",
+   "values": [
+    {
+     "value": "109",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "109"
+    },
+    {
+     "value": "109",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "109"
+    },
+    {
+     "value": "56",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "56"
+    },
+    {
+     "value": "56",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "56"
+    },
+    {
+     "value": "0.01",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "0.01"
+    },
+    {
+     "value": "30",
+     "in_text": true,
+     "status": "structural",
+     "reason": "positives threshold named in the tolerance key"
+    }
+   ]
+  },
+  {
+   "id": "C45",
+   "values": [
+    {
+     "value": "33",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "33"
+    },
+    {
+     "value": "33",
+     "in_text": true,
+     "status": "traced (exact)",
+     "reread": "33"
+    }
+   ]
+  }
+ ],
+ "problems": [],
+ "counts": {
+  "structural": 49,
+  "traced (exact)": 235,
+  "traced (search)": 39
+ },
+ "passed": true
+}

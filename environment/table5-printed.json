@@ -1,0 +1,116 @@
+{
+ "source": "TRQA arXiv:2603.18516v2 source bundle, sections/data_analysis.tex, table tab:performance (Table 5); columns per split: EM, SM10, SM20, SM50, SM90; split order in the table: Wiki1, Wiki2, Ecommerce. Rows: Qwen2.5-7b-inst (closed book), the three Qwen2.5 7B E5 agents, E5 & Qwen2.5-7b (single step, K=50).",
+ "cells": {
+  "wiki1_test": {
+   "qwen-2.5-7b-instruct_no_retrieval": {
+    "em": 2.36,
+    "10.0": 4.73,
+    "20.0": 7.1,
+    "50.0": 14.2,
+    "90.0": 21.89
+   },
+   "deep_research_react": {
+    "em": 5.33,
+    "10.0": 9.47,
+    "20.0": 15.38,
+    "50.0": 26.63,
+    "90.0": 37.28
+   },
+   "deep_research_search_o1": {
+    "em": 11.24,
+    "10.0": 18.34,
+    "20.0": 24.85,
+    "50.0": 39.05,
+    "90.0": 56.8
+   },
+   "deep_research_search_r1": {
+    "em": 10.65,
+    "10.0": 20.12,
+    "20.0": 23.67,
+    "50.0": 43.2,
+    "90.0": 58.58
+   },
+   "qwen-2.5-7b-instruct_single_retrieval_e5": {
+    "em": 3.55,
+    "10.0": 9.46,
+    "20.0": 11.83,
+    "50.0": 17.75,
+    "90.0": 28.4
+   }
+  },
+  "wiki2_test": {
+   "qwen-2.5-7b-instruct_no_retrieval": {
+    "em": 2.46,
+    "10.0": 10.65,
+    "20.0": 11.69,
+    "50.0": 19.48,
+    "90.0": 29.57
+   },
+   "deep_research_react": {
+    "em": 5.32,
+    "10.0": 15.42,
+    "20.0": 16.37,
+    "50.0": 23.84,
+    "90.0": 38.55
+   },
+   "deep_research_search_o1": {
+    "em": 6.12,
+    "10.0": 17.48,
+    "20.0": 19.95,
+    "50.0": 29.09,
+    "90.0": 50.31
+   },
+   "deep_research_search_r1": {
+    "em": 4.85,
+    "10.0": 14.47,
+    "20.0": 16.53,
+    "50.0": 26.23,
+    "90.0": 55.25
+   },
+   "qwen-2.5-7b-instruct_single_retrieval_e5": {
+    "em": 3.42,
+    "10.0": 7.0,
+    "20.0": 8.82,
+    "50.0": 14.47,
+    "90.0": 24.32
+   }
+  },
+  "ecommerce_test": {
+   "qwen-2.5-7b-instruct_no_retrieval": {
+    "em": 1.0,
+    "10.0": 2.67,
+    "20.0": 4.56,
+    "50.0": 11.33,
+    "90.0": 26.89
+   },
+   "deep_research_react": {
+    "em": 0.88,
+    "10.0": 2.44,
+    "20.0": 3.88,
+    "50.0": 8.0,
+    "90.0": 17.22
+   },
+   "deep_research_search_o1": {
+    "em": 1.55,
+    "10.0": 3.77,
+    "20.0": 6.22,
+    "50.0": 13.22,
+    "90.0": 29.22
+   },
+   "deep_research_search_r1": {
+    "em": 2.55,
+    "10.0": 4.77,
+    "20.0": 7.22,
+    "50.0": 14.55,
+    "90.0": 33.44
+   },
+   "qwen-2.5-7b-instruct_single_retrieval_e5": {
+    "em": 1.56,
+    "10.0": 2.33,
+    "20.0": 4.78,
+    "50.0": 9.22,
+    "90.0": 21.33
+   }
+  }
+ }
+}

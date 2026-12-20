@@ -1,0 +1,85 @@
+{
+ "amendment": "AMENDMENT-4.md",
+ "rule": "sensitivity, post hoc: supported if the seed-1 95% lower bound exceeds null_value; refuted if the upper bound is below it; tie if the interval lies within tie_margin of it (where given); inconclusive otherwise; inconclusive (floor not met) under 30 positive units; a p_value rule is supported if p is below alpha",
+ "decisions": [
+  {
+   "name": "F1 (lead): pooled Ecommerce excess AUROC of k over the sealed within-magnitude null, category-cluster bootstrap",
+   "estimate": "/ecommerce_category/category_cluster_bootstrap/pooled/excess_bin/point",
+   "interval": "/ecommerce_category/category_cluster_bootstrap/pooled/excess_bin/ci95",
+   "null_value": 0.0,
+   "floors": [
+    {
+     "pointer": "/ecommerce_category/spread/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "F2: agent-stratified Ecommerce excess over the within-magnitude null, category-cluster bootstrap",
+   "estimate": "/ecommerce_category/category_cluster_bootstrap/stratified/excess_bin/point",
+   "interval": "/ecommerce_category/category_cluster_bootstrap/stratified/excess_bin/ci95",
+   "null_value": 0.0,
+   "floors": [
+    {
+     "pointer": "/ecommerce_category/spread/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "F3: pooled Ecommerce excess over the category-within-bin null, category-cluster bootstrap",
+   "estimate": "/ecommerce_category/category_cluster_bootstrap/pooled/excess_catbin/point",
+   "interval": "/ecommerce_category/category_cluster_bootstrap/pooled/excess_catbin/ci95",
+   "null_value": 0.0,
+   "floors": [
+    {
+     "pointer": "/ecommerce_category/spread/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "F4: pooled Ecommerce excess over the category-within-bin null, question bootstrap",
+   "estimate": "/ecommerce_category/query_bootstrap/pooled/excess_catbin/point",
+   "interval": "/ecommerce_category/query_bootstrap/pooled/excess_catbin/ci95",
+   "null_value": 0.0,
+   "floors": [
+    {
+     "pointer": "/ecommerce_category/spread/positive_units",
+     "min": 30
+    }
+   ]
+  },
+  {
+   "name": "F5: pooled Ecommerce AUROC(s) minus AUROC(b), category-cluster bootstrap",
+   "estimate": "/ecommerce_category/category_cluster_bootstrap/pooled/diff_s_minus_b/point",
+   "interval": "/ecommerce_category/category_cluster_bootstrap/pooled/diff_s_minus_b/ci95",
+   "null_value": 0.0,
+   "floors": [
+    {
+     "pointer": "/ecommerce_category/spread/positive_units",
+     "min": 30
+    }
+   ],
+   "tie_margin": 0.03
+  },
+  {
+   "name": "F6: category-within-bin permutation p (strict cells, a unit alone in its cell gets k = 0), pooled AUROC(k), Ecommerce",
+   "kind": "p_value",
+   "p": "/ecommerce_category/permutation_null/category_within_bin_strict/p_one_sided",
+   "alpha": 0.05
+  },
+  {
+   "name": "F7: category-within-bin permutation p (cells of one merged into a cross-category cell of their bin), pooled AUROC(k), Ecommerce",
+   "kind": "p_value",
+   "p": "/ecommerce_category/permutation_null/category_within_bin_fallback/p_one_sided",
+   "alpha": 0.05
+  },
+  {
+   "name": "F8: coupled within-category permutation p (one donor question per question, shared by the three target agents), pooled AUROC(k), Ecommerce",
+   "kind": "p_value",
+   "p": "/ecommerce_category/permutation_null/coupled_within_category/p_one_sided",
+   "alpha": 0.05
+  }
+ ]
+}

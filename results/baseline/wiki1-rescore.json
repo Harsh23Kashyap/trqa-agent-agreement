@@ -1,0 +1,65 @@
+{
+ "split": "wiki1_test",
+ "source": "mahtaa/trqa_experiments@a95f566",
+ "agents": {
+  "deep_research_react": {
+   "n": 169,
+   "em_count": 9,
+   "sm_counts": {
+    "10.0": 16,
+    "20.0": 26,
+    "50.0": 45,
+    "90.0": 63
+   },
+   "em_pct": 5.33,
+   "sm_pct": {
+    "10.0": 9.47,
+    "20.0": 15.38,
+    "50.0": 26.63,
+    "90.0": 37.28
+   },
+   "em_record_mismatches": 0,
+   "sm_record_mismatches": 0
+  },
+  "deep_research_search_o1": {
+   "n": 169,
+   "em_count": 19,
+   "sm_counts": {
+    "10.0": 31,
+    "20.0": 42,
+    "50.0": 66,
+    "90.0": 96
+   },
+   "em_pct": 11.24,
+   "sm_pct": {
+    "10.0": 18.34,
+    "20.0": 24.85,
+    "50.0": 39.05,
+    "90.0": 56.8
+   },
+   "em_record_mismatches": 0,
+   "sm_record_mismatches": 0
+  },
+  "deep_research_search_r1": {
+   "n": 169,
+   "em_count": 18,
+   "sm_counts": {
+    "10.0": 34,
+    "20.0": 40,
+    "50.0": 73,
+    "90.0": 99
+   },
+   "em_pct": 10.65,
+   "sm_pct": {
+    "10.0": 20.12,
+    "20.0": 23.67,
+    "50.0": 43.2,
+    "90.0": 58.58
+   },
+   "em_record_mismatches": 0,
+   "sm_record_mismatches": 0
+  }
+ },
+ "cells_compared": 15,
+ "cells_off": []
+}

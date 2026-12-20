@@ -1,0 +1,3939 @@
+{
+ "validator": "validate/validate_amendment4.py",
+ "scope": "AMENDMENT-4 run a4-category: category spread, k-by-correctness table, point values of both bootstraps, leave-one-category-out, four permutation schemes, re-scored Table 5 cells under four extractors, rankings, paired EM differences, unparsed classes and decisions, recomputed from the released files",
+ "inputs": {
+  "results/amendment/a4-category/summary.json": "f86c67895873feb2aa1cf43d5e11a96226a8c3980714a8da081f8fb6c8edcc6e",
+  "wiki1_test/deep_research_react": "2c9c7971a1cc072f941844ebcfbe8784bc3ec7676f97c697d6ce0ef4e4294c04",
+  "wiki1_test/deep_research_search_o1": "9246788107ddbafafa9ed40531b4ebc69e24474dfbc757d28a79640c4f0eae76",
+  "wiki1_test/deep_research_search_r1": "3aee58392ae9bf5f51a831b9dd3873c63238d1ce203adb32dc36b581a5b07b46",
+  "wiki1_test/qwen-2.5-7b-instruct_no_retrieval": "c625983c206c6b5d0b19dc04c1470e34cf567ccc7ec3c806363b3182b51fde78",
+  "wiki1_test/qwen-2.5-7b-instruct_single_retrieval_e5": "32e8e9551242336ca1bc6a94d71b6c7e7e6d5924076d1072115146a8996b6ce6",
+  "wiki2_test/deep_research_react": "9131063a5bcdace228659e2ac39f7508e3c8c104e6646feda334b48404ad9589",
+  "wiki2_test/deep_research_search_o1": "518dd604b0b68d88a543282f47afd7f420ddd17cf0f99713234082537d9234fa",
+  "wiki2_test/deep_research_search_r1": "1cbbbe838a6e7ab87e37058c95587b9fdd9b69d0b1b750cba2fa19b021808668",
+  "wiki2_test/qwen-2.5-7b-instruct_no_retrieval": "c3464fdb03f2350254e7b30a8e63e6e29d572bdd778e9e751030578124ac8cc2",
+  "wiki2_test/qwen-2.5-7b-instruct_single_retrieval_e5": "1b6322d0bdd2ac94a25f2014daff9272b119ac1de31d04f016f3aab71e61a6e7",
+  "ecommerce_test/deep_research_react": "5dd13160163ede491847c9b2ffe92fad09fad02b0a4fd418ba37cb4abfc0ed2a",
+  "ecommerce_test/deep_research_search_o1": "7ed0616d9eead40df050830dc771c86657fb36cb18a9ac74d8da2862bcbe8b80",
+  "ecommerce_test/deep_research_search_r1": "a7d51ffb301315a2eaae385099115499dfe78dd787e47791e5cee13f3bda0317",
+  "ecommerce_test/qwen-2.5-7b-instruct_no_retrieval": "2879151f68c04eb4b3b2d2684aba385dae28515606865a0c652ddfd545a19b7c",
+  "ecommerce_test/qwen-2.5-7b-instruct_single_retrieval_e5": "dc037355ebf5758d0c8c751cc5b6a0bbf568597c68701f533672e3de82f973c5",
+  "environment/amendment-4-decisions.json": "cfd4f0bd932ad066782fc47104db354c0375bbd79119fb0b03f5d9885b8f0f15",
+  "environment/table5-printed.json": "10e77a1779a8be451f69627386c6f529d237126637e90b27602da81138c24fa0",
+  "results/amendment/a3-parse/summary.json": "c1db47028c33e9cc82e91c972642c697e5ed2c8cb75d289c2facfa11b7db7d62"
+ },
+ "imports": "numpy, scipy, validate/validate_amendment.py and validate/validate_amendment3.py; nothing from src/ or scripts/",
+ "streams": {
+  "question_bootstrap": "Philox(20261221), 10000 multinomial question resamples",
+  "category_cluster_bootstrap": "Philox(20261222), 10000 multinomial draws of the 63 categories",
+  "permutation": "Philox(20261223), 10000 draws of each of four cycle schemes",
+  "em_differences": "Philox(20261224), 10000 question resamples"
+ },
+ "tolerances": {
+  "points_counts_flags_ranks": 1e-09,
+  "intervals": "0.01, or 1.5 times the producer's spread over seeds 1 to 5 where larger",
+  "permutation_mean": 0.005,
+  "permutation_quantiles": 0.015,
+  "permutation_p": "same decision at 0.05; equal when no draw reaches the observed value",
+  "unparsed_class_split": "at least 95% agreement per split with this file's classifier"
+ },
+ "development_runs": [
+  {
+   "path": "private/notes/a4-validate/first-full-run-validation.json",
+   "sha256": "6df8e02f60fe9018193bc3b83c29fb957b3f4fd958280dd5e99d20b935572cab",
+   "result": "439 of 439 checks passed, 27 of 28 corruptions rejected",
+   "why_replaced": "the corruption that turned one ReAct refusal into 'yes' only moves an output between the two classes the amendment leaves open (refusal and non-numeric), which the 95% class-agreement check cannot see by design; it was replaced by a corruption that empties a refusal, and exact checks on the empty, placeholder and number-in-words counts and on refusal plus non-numeric were added. The record is kept byte for byte, not edited."
+  }
+ ],
+ "passed": true,
+ "n_checks": 499,
+ "n_failed": 0,
+ "checks": [
+  {
+   "name": "run name",
+   "ok": true,
+   "detail": "a4-category"
+  },
+  {
+   "name": "run settings (10,000 resamples, seeds 1 to 5, 10,000 permutations, extractor and class lists)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "seal results/freeze.json:PROTOCOL.md",
+   "ok": true,
+   "detail": "e0588142e36f"
+  },
+  {
+   "name": "seal results/freeze.json:environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3"
+  },
+  {
+   "name": "seal results/freeze.json:environment/pyproject.toml",
+   "ok": true,
+   "detail": "bbc88a72b3ff"
+  },
+  {
+   "name": "seal results/freeze.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze.json:scripts/run_extension.py",
+   "ok": true,
+   "detail": "b81da475d21b"
+  },
+  {
+   "name": "seal results/freeze.json:src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8b"
+  },
+  {
+   "name": "seal results/freeze.json:tests/test_trqa_score.py",
+   "ok": true,
+   "detail": "ca24dfe700c7"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:AMENDMENT-1.md",
+   "ok": true,
+   "detail": "e0cbee0979c9"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:scripts/run_amendment.py",
+   "ok": true,
+   "detail": "4e4f15154e08"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:src/chance_null.py",
+   "ok": true,
+   "detail": "07c7829ab34c"
+  },
+  {
+   "name": "seal results/freeze-amendment-1.json:tests/test_chance_null.py",
+   "ok": true,
+   "detail": "ab6d636f8914"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:AMENDMENT-2.md",
+   "ok": true,
+   "detail": "fdde686294f0"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:environment/amendment-2-decisions.json",
+   "ok": true,
+   "detail": "beb5b5b7783c"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:environment/inputs-ecommerce.sha256",
+   "ok": true,
+   "detail": "c81fb5a9a6f4"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:scripts/run_amendment.py",
+   "ok": true,
+   "detail": "4e4f15154e08"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:scripts/run_amendment2.py",
+   "ok": true,
+   "detail": "c52799fab820"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:src/chance_null.py",
+   "ok": true,
+   "detail": "07c7829ab34c"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8b"
+  },
+  {
+   "name": "seal results/freeze-amendment-2.json:tests/test_amendment2.py",
+   "ok": true,
+   "detail": "3d95ab06102c"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:AMENDMENT-3.md",
+   "ok": true,
+   "detail": "8831b1a2f0a5"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/amendment-3-decisions.json",
+   "ok": true,
+   "detail": "1269feea7c55"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/inputs-ecommerce.sha256",
+   "ok": true,
+   "detail": "c81fb5a9a6f4"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/table5-printed.json",
+   "ok": true,
+   "detail": "10e77a1779a8"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:scripts/run_amendment.py",
+   "ok": true,
+   "detail": "4e4f15154e08"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:scripts/run_amendment2.py",
+   "ok": true,
+   "detail": "c52799fab820"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:scripts/run_amendment3.py",
+   "ok": true,
+   "detail": "eaf1422908b0"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:src/chance_null.py",
+   "ok": true,
+   "detail": "07c7829ab34c"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8b"
+  },
+  {
+   "name": "seal results/freeze-amendment-3.json:tests/test_amendment3.py",
+   "ok": true,
+   "detail": "3b00f2ac1748"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:AMENDMENT-4.md",
+   "ok": true,
+   "detail": "adab3e903921"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:environment/amendment-4-decisions.json",
+   "ok": true,
+   "detail": "cfd4f0bd932a"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:environment/inputs-ecommerce.sha256",
+   "ok": true,
+   "detail": "c81fb5a9a6f4"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:environment/table5-printed.json",
+   "ok": true,
+   "detail": "10e77a1779a8"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:scripts/run_amendment.py",
+   "ok": true,
+   "detail": "4e4f15154e08"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:scripts/run_amendment2.py",
+   "ok": true,
+   "detail": "c52799fab820"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:scripts/run_amendment3.py",
+   "ok": true,
+   "detail": "eaf1422908b0"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:scripts/run_amendment4.py",
+   "ok": true,
+   "detail": "15be67f08ea3"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:src/chance_null.py",
+   "ok": true,
+   "detail": "07c7829ab34c"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8b"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:tests/test_amendment3.py",
+   "ok": true,
+   "detail": "3b00f2ac1748"
+  },
+  {
+   "name": "seal results/freeze-amendment-4.json:tests/test_amendment4.py",
+   "ok": true,
+   "detail": "78a0ecc2cea8"
+  },
+  {
+   "name": "input hash wiki1_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "2c9c7971a1cc"
+  },
+  {
+   "name": "input hash wiki1_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "9246788107dd"
+  },
+  {
+   "name": "input hash wiki1_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "3aee58392ae9"
+  },
+  {
+   "name": "input hash wiki1_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "c625983c206c"
+  },
+  {
+   "name": "input hash wiki1_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "32e8e9551242"
+  },
+  {
+   "name": "wiki1_test: extractor audit n",
+   "ok": true,
+   "detail": "169"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_react sealed_first_number",
+   "ok": true,
+   "detail": "EM 9, parsed 120, changed 0"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_react last_number",
+   "ok": true,
+   "detail": "EM 9, parsed 120, changed 22"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_react scale_aware_first",
+   "ok": true,
+   "detail": "EM 9, parsed 120, changed 5"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_react scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 9, parsed 121, changed 6"
+  },
+  {
+   "name": "wiki1_test: unparsed total deep_research_react",
+   "ok": true,
+   "detail": "49"
+  },
+  {
+   "name": "wiki1_test: parsed-format counts deep_research_react",
+   "ok": true,
+   "detail": "{\"parsed\": 120, \"multiple_numbers\": 22, \"scale_word_after_first\": 3, \"scientific_after_first\": 2, \"percent_sign\": 2}"
+  },
+  {
+   "name": "wiki1_test: unparsed classes sum to the total deep_research_react",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_o1 sealed_first_number",
+   "ok": true,
+   "detail": "EM 19, parsed 160, changed 0"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_o1 last_number",
+   "ok": true,
+   "detail": "EM 19, parsed 160, changed 2"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_o1 scale_aware_first",
+   "ok": true,
+   "detail": "EM 19, parsed 160, changed 2"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_o1 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 19, parsed 160, changed 2"
+  },
+  {
+   "name": "wiki1_test: unparsed total deep_research_search_o1",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "name": "wiki1_test: parsed-format counts deep_research_search_o1",
+   "ok": true,
+   "detail": "{\"parsed\": 160, \"multiple_numbers\": 2, \"scale_word_after_first\": 2, \"scientific_after_first\": 0, \"percent_sign\": 0}"
+  },
+  {
+   "name": "wiki1_test: unparsed classes sum to the total deep_research_search_o1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_r1 sealed_first_number",
+   "ok": true,
+   "detail": "EM 18, parsed 145, changed 0"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_r1 last_number",
+   "ok": true,
+   "detail": "EM 18, parsed 145, changed 0"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_r1 scale_aware_first",
+   "ok": true,
+   "detail": "EM 18, parsed 145, changed 1"
+  },
+  {
+   "name": "wiki1_test: cells deep_research_search_r1 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 18, parsed 145, changed 1"
+  },
+  {
+   "name": "wiki1_test: unparsed total deep_research_search_r1",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "wiki1_test: parsed-format counts deep_research_search_r1",
+   "ok": true,
+   "detail": "{\"parsed\": 145, \"multiple_numbers\": 0, \"scale_word_after_first\": 1, \"scientific_after_first\": 0, \"percent_sign\": 2}"
+  },
+  {
+   "name": "wiki1_test: unparsed classes sum to the total deep_research_search_r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_no_retrieval sealed_first_number",
+   "ok": true,
+   "detail": "EM 4, parsed 69, changed 0"
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_no_retrieval last_number",
+   "ok": true,
+   "detail": "EM 4, parsed 69, changed 1"
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_no_retrieval scale_aware_first",
+   "ok": true,
+   "detail": "EM 4, parsed 69, changed 1"
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_no_retrieval scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 4, parsed 69, changed 1"
+  },
+  {
+   "name": "wiki1_test: unparsed total qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "100"
+  },
+  {
+   "name": "wiki1_test: parsed-format counts qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "{\"parsed\": 69, \"multiple_numbers\": 1, \"scale_word_after_first\": 1, \"scientific_after_first\": 0, \"percent_sign\": 0}"
+  },
+  {
+   "name": "wiki1_test: unparsed classes sum to the total qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 sealed_first_number",
+   "ok": true,
+   "detail": "EM 6, parsed 76, changed 0"
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 last_number",
+   "ok": true,
+   "detail": "EM 6, parsed 76, changed 4"
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 scale_aware_first",
+   "ok": true,
+   "detail": "EM 6, parsed 76, changed 0"
+  },
+  {
+   "name": "wiki1_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 6, parsed 76, changed 0"
+  },
+  {
+   "name": "wiki1_test: unparsed total qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "93"
+  },
+  {
+   "name": "wiki1_test: parsed-format counts qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "{\"parsed\": 76, \"multiple_numbers\": 4, \"scale_word_after_first\": 0, \"scientific_after_first\": 0, \"percent_sign\": 1}"
+  },
+  {
+   "name": "wiki1_test: unparsed classes sum to the total qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki1_test: printed cell matches sealed_first_number",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 23, \"truncation_matches\": 17}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18, \"qwen-2.5-7b-instruct_no_retrieval\": 4, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 6}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 16, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 16, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34, \"qwen-2.5-7b-instruct_no_retrieval\": 8, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 16}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 26, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 26, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40, \"qwen-2.5-7b-instruct_no_retrieval\": 12, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 20}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73, \"qwen-2.5-7b-instruct_no_retrieval\": 24, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 30}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 63, \"deep_research_search_o1\": 96, \"deep_research_search_r1\": 99}"
+  },
+  {
+   "name": "wiki1_test: ranking sealed_first_number all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 63, \"deep_research_search_o1\": 96, \"deep_research_search_r1\": 99, \"qwen-2.5-7b-instruct_no_retrieval\": 37, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 48}"
+  },
+  {
+   "name": "wiki1_test: printed cell matches last_number",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 21, \"truncation_matches\": 15}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18, \"qwen-2.5-7b-instruct_no_retrieval\": 4, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 6}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 16, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 16, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34, \"qwen-2.5-7b-instruct_no_retrieval\": 8, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 16}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 26, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 26, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40, \"qwen-2.5-7b-instruct_no_retrieval\": 12, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 20}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73, \"qwen-2.5-7b-instruct_no_retrieval\": 24, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 30}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 63, \"deep_research_search_o1\": 95, \"deep_research_search_r1\": 99}"
+  },
+  {
+   "name": "wiki1_test: ranking last_number all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 63, \"deep_research_search_o1\": 95, \"deep_research_search_r1\": 99, \"qwen-2.5-7b-instruct_no_retrieval\": 38, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 48}"
+  },
+  {
+   "name": "wiki1_test: printed cell matches scale_aware_first",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 20, \"truncation_matches\": 15}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18, \"qwen-2.5-7b-instruct_no_retrieval\": 4, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 6}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 17, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 17, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34, \"qwen-2.5-7b-instruct_no_retrieval\": 8, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 16}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 27, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 27, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40, \"qwen-2.5-7b-instruct_no_retrieval\": 12, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 20}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73, \"qwen-2.5-7b-instruct_no_retrieval\": 24, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 30}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 63, \"deep_research_search_o1\": 96, \"deep_research_search_r1\": 99}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_first all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 63, \"deep_research_search_o1\": 96, \"deep_research_search_r1\": 99, \"qwen-2.5-7b-instruct_no_retrieval\": 38, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 48}"
+  },
+  {
+   "name": "wiki1_test: printed cell matches scale_aware_with_words",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 19, \"truncation_matches\": 15}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 9, \"deep_research_search_o1\": 19, \"deep_research_search_r1\": 18, \"qwen-2.5-7b-instruct_no_retrieval\": 4, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 6}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 17, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 17, \"deep_research_search_o1\": 31, \"deep_research_search_r1\": 34, \"qwen-2.5-7b-instruct_no_retrieval\": 8, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 16}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 27, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 27, \"deep_research_search_o1\": 42, \"deep_research_search_r1\": 40, \"qwen-2.5-7b-instruct_no_retrieval\": 12, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 20}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 45, \"deep_research_search_o1\": 66, \"deep_research_search_r1\": 73, \"qwen-2.5-7b-instruct_no_retrieval\": 24, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 30}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 64, \"deep_research_search_o1\": 96, \"deep_research_search_r1\": 99}"
+  },
+  {
+   "name": "wiki1_test: ranking scale_aware_with_words all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 64, \"deep_research_search_o1\": 96, \"deep_research_search_r1\": 99, \"qwen-2.5-7b-instruct_no_retrieval\": 38, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 48}"
+  },
+  {
+   "name": "wiki1_test: rankings that move are the same under both readings",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki1_test: rankings that move",
+   "ok": true,
+   "detail": "[[\"scale_aware_first\", \"all_five/10.0\"], [\"scale_aware_with_words\", \"all_five/10.0\"]]"
+  },
+  {
+   "name": "wiki1_test: EM difference sealed_first_number/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.1124, -0.0118] vs independent [-0.1124, -0.0118], resolved True (independent True)"
+  },
+  {
+   "name": "wiki1_test: EM difference sealed_first_number/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0592, 0.0473] vs independent [-0.0592, 0.0414], resolved False (independent False)"
+  },
+  {
+   "name": "wiki1_test: EM difference sealed_first_number/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.1065, 0.0] vs independent [-0.1065, -0.0059], resolved False (independent True)"
+  },
+  {
+   "name": "wiki1_test: EM difference last_number/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.1124, -0.0118] vs independent [-0.1124, -0.0118], resolved True (independent True)"
+  },
+  {
+   "name": "wiki1_test: EM difference last_number/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0592, 0.0473] vs independent [-0.0592, 0.0414], resolved False (independent False)"
+  },
+  {
+   "name": "wiki1_test: EM difference last_number/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.1065, 0.0] vs independent [-0.1065, -0.0059], resolved False (independent True)"
+  },
+  {
+   "name": "wiki1_test: EM difference scale_aware_first/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.1124, -0.0118] vs independent [-0.1124, -0.0118], resolved True (independent True)"
+  },
+  {
+   "name": "wiki1_test: EM difference scale_aware_first/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0592, 0.0473] vs independent [-0.0592, 0.0414], resolved False (independent False)"
+  },
+  {
+   "name": "wiki1_test: EM difference scale_aware_first/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.1065, 0.0] vs independent [-0.1065, -0.0059], resolved False (independent True)"
+  },
+  {
+   "name": "wiki1_test: EM difference scale_aware_with_words/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.1124, -0.0118] vs independent [-0.1124, -0.0118], resolved True (independent True)"
+  },
+  {
+   "name": "wiki1_test: EM difference scale_aware_with_words/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0592, 0.0473] vs independent [-0.0592, 0.0414], resolved False (independent False)"
+  },
+  {
+   "name": "wiki1_test: EM difference scale_aware_with_words/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.1065, 0.0] vs independent [-0.1065, -0.0059], resolved False (independent True)"
+  },
+  {
+   "name": "wiki1_test: unparsed class count empty deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count placeholder deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count number in words deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 1, first reading 1, second reading 1"
+  },
+  {
+   "name": "wiki1_test: unparsed class count refusal plus non-numeric deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 48, first reading 48, second reading 48"
+  },
+  {
+   "name": "wiki1_test: unparsed class count empty deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count placeholder deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 1, first reading 1, second reading 1"
+  },
+  {
+   "name": "wiki1_test: unparsed class count number in words deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count refusal plus non-numeric deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 8, first reading 8, second reading 8"
+  },
+  {
+   "name": "wiki1_test: unparsed class count empty deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 20, first reading 20, second reading 20"
+  },
+  {
+   "name": "wiki1_test: unparsed class count placeholder deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count number in words deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count refusal plus non-numeric deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 4, first reading 4, second reading 4"
+  },
+  {
+   "name": "wiki1_test: unparsed class count empty qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 99, first reading 99, second reading 99"
+  },
+  {
+   "name": "wiki1_test: unparsed class count placeholder qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count number in words qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count refusal plus non-numeric qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 1, first reading 1, second reading 1"
+  },
+  {
+   "name": "wiki1_test: unparsed class count empty qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 88, first reading 88, second reading 88"
+  },
+  {
+   "name": "wiki1_test: unparsed class count placeholder qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count number in words qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki1_test: unparsed class count refusal plus non-numeric qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 5, first reading 5, second reading 5"
+  },
+  {
+   "name": "wiki1_test: unparsed class split agrees on at least 95% of unparsed outputs",
+   "ok": true,
+   "detail": "274 of 275 (0.996)"
+  },
+  {
+   "name": "input hash wiki2_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "9131063a5bcd"
+  },
+  {
+   "name": "input hash wiki2_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "518dd604b0b6"
+  },
+  {
+   "name": "input hash wiki2_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "1cbbbe838a6e"
+  },
+  {
+   "name": "input hash wiki2_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "c3464fdb03f2"
+  },
+  {
+   "name": "input hash wiki2_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "1b6322d0bdd2"
+  },
+  {
+   "name": "wiki2_test: extractor audit n",
+   "ok": true,
+   "detail": "1258"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_react sealed_first_number",
+   "ok": true,
+   "detail": "EM 67, parsed 740, changed 0"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_react last_number",
+   "ok": true,
+   "detail": "EM 66, parsed 740, changed 38"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_react scale_aware_first",
+   "ok": true,
+   "detail": "EM 67, parsed 740, changed 4"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_react scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 68, parsed 758, changed 22"
+  },
+  {
+   "name": "wiki2_test: unparsed total deep_research_react",
+   "ok": true,
+   "detail": "518"
+  },
+  {
+   "name": "wiki2_test: parsed-format counts deep_research_react",
+   "ok": true,
+   "detail": "{\"parsed\": 740, \"multiple_numbers\": 39, \"scale_word_after_first\": 4, \"scientific_after_first\": 0, \"percent_sign\": 2}"
+  },
+  {
+   "name": "wiki2_test: unparsed classes sum to the total deep_research_react",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_o1 sealed_first_number",
+   "ok": true,
+   "detail": "EM 77, parsed 1020, changed 0"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_o1 last_number",
+   "ok": true,
+   "detail": "EM 75, parsed 1020, changed 16"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_o1 scale_aware_first",
+   "ok": true,
+   "detail": "EM 77, parsed 1020, changed 2"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_o1 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 77, parsed 1026, changed 8; second reading parsed 1025, changed 7"
+  },
+  {
+   "name": "wiki2_test: unparsed total deep_research_search_o1",
+   "ok": true,
+   "detail": "238"
+  },
+  {
+   "name": "wiki2_test: parsed-format counts deep_research_search_o1",
+   "ok": true,
+   "detail": "{\"parsed\": 1020, \"multiple_numbers\": 16, \"scale_word_after_first\": 2, \"scientific_after_first\": 0, \"percent_sign\": 0}"
+  },
+  {
+   "name": "wiki2_test: unparsed classes sum to the total deep_research_search_o1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_r1 sealed_first_number",
+   "ok": true,
+   "detail": "EM 61, parsed 1033, changed 0"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_r1 last_number",
+   "ok": true,
+   "detail": "EM 61, parsed 1033, changed 6"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_r1 scale_aware_first",
+   "ok": true,
+   "detail": "EM 61, parsed 1033, changed 3"
+  },
+  {
+   "name": "wiki2_test: cells deep_research_search_r1 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 70, parsed 1109, changed 79"
+  },
+  {
+   "name": "wiki2_test: unparsed total deep_research_search_r1",
+   "ok": true,
+   "detail": "225"
+  },
+  {
+   "name": "wiki2_test: parsed-format counts deep_research_search_r1",
+   "ok": true,
+   "detail": "{\"parsed\": 1033, \"multiple_numbers\": 6, \"scale_word_after_first\": 3, \"scientific_after_first\": 0, \"percent_sign\": 0}"
+  },
+  {
+   "name": "wiki2_test: unparsed classes sum to the total deep_research_search_r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_no_retrieval sealed_first_number",
+   "ok": true,
+   "detail": "EM 31, parsed 651, changed 0"
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_no_retrieval last_number",
+   "ok": true,
+   "detail": "EM 30, parsed 651, changed 35"
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_no_retrieval scale_aware_first",
+   "ok": true,
+   "detail": "EM 31, parsed 651, changed 1"
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_no_retrieval scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 31, parsed 651, changed 1"
+  },
+  {
+   "name": "wiki2_test: unparsed total qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "607"
+  },
+  {
+   "name": "wiki2_test: parsed-format counts qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "{\"parsed\": 651, \"multiple_numbers\": 35, \"scale_word_after_first\": 1, \"scientific_after_first\": 0, \"percent_sign\": 0}"
+  },
+  {
+   "name": "wiki2_test: unparsed classes sum to the total qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 sealed_first_number",
+   "ok": true,
+   "detail": "EM 43, parsed 437, changed 0"
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 last_number",
+   "ok": true,
+   "detail": "EM 43, parsed 437, changed 1"
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 scale_aware_first",
+   "ok": true,
+   "detail": "EM 43, parsed 437, changed 2"
+  },
+  {
+   "name": "wiki2_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 43, parsed 438, changed 3"
+  },
+  {
+   "name": "wiki2_test: unparsed total qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "821"
+  },
+  {
+   "name": "wiki2_test: parsed-format counts qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "{\"parsed\": 437, \"multiple_numbers\": 1, \"scale_word_after_first\": 2, \"scientific_after_first\": 0, \"percent_sign\": 0}"
+  },
+  {
+   "name": "wiki2_test: unparsed classes sum to the total qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test: printed cell matches sealed_first_number",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 20, \"truncation_matches\": 17}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 67, \"deep_research_search_o1\": 77, \"deep_research_search_r1\": 61}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 67, \"deep_research_search_o1\": 77, \"deep_research_search_r1\": 61, \"qwen-2.5-7b-instruct_no_retrieval\": 31, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 43}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 194, \"deep_research_search_o1\": 220, \"deep_research_search_r1\": 182}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 194, \"deep_research_search_o1\": 220, \"deep_research_search_r1\": 182, \"qwen-2.5-7b-instruct_no_retrieval\": 134, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 88}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 206, \"deep_research_search_o1\": 251, \"deep_research_search_r1\": 208}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 206, \"deep_research_search_o1\": 251, \"deep_research_search_r1\": 208, \"qwen-2.5-7b-instruct_no_retrieval\": 147, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 111}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 300, \"deep_research_search_o1\": 366, \"deep_research_search_r1\": 330}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 300, \"deep_research_search_o1\": 366, \"deep_research_search_r1\": 330, \"qwen-2.5-7b-instruct_no_retrieval\": 245, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 182}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 485, \"deep_research_search_o1\": 633, \"deep_research_search_r1\": 695}"
+  },
+  {
+   "name": "wiki2_test: ranking sealed_first_number all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 485, \"deep_research_search_o1\": 633, \"deep_research_search_r1\": 695, \"qwen-2.5-7b-instruct_no_retrieval\": 372, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 306}"
+  },
+  {
+   "name": "wiki2_test: printed cell matches last_number",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 3, \"truncation_matches\": 1}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 66, \"deep_research_search_o1\": 75, \"deep_research_search_r1\": 61}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 66, \"deep_research_search_o1\": 75, \"deep_research_search_r1\": 61, \"qwen-2.5-7b-instruct_no_retrieval\": 30, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 43}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 191, \"deep_research_search_o1\": 217, \"deep_research_search_r1\": 181}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 191, \"deep_research_search_o1\": 217, \"deep_research_search_r1\": 181, \"qwen-2.5-7b-instruct_no_retrieval\": 129, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 87}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 203, \"deep_research_search_o1\": 248, \"deep_research_search_r1\": 207}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 203, \"deep_research_search_o1\": 248, \"deep_research_search_r1\": 207, \"qwen-2.5-7b-instruct_no_retrieval\": 140, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 110}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 294, \"deep_research_search_o1\": 361, \"deep_research_search_r1\": 330}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 294, \"deep_research_search_o1\": 361, \"deep_research_search_r1\": 330, \"qwen-2.5-7b-instruct_no_retrieval\": 235, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 181}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 476, \"deep_research_search_o1\": 625, \"deep_research_search_r1\": 693}"
+  },
+  {
+   "name": "wiki2_test: ranking last_number all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 476, \"deep_research_search_o1\": 625, \"deep_research_search_r1\": 693, \"qwen-2.5-7b-instruct_no_retrieval\": 362, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 305}"
+  },
+  {
+   "name": "wiki2_test: printed cell matches scale_aware_first",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 16, \"truncation_matches\": 13}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 67, \"deep_research_search_o1\": 77, \"deep_research_search_r1\": 61}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 67, \"deep_research_search_o1\": 77, \"deep_research_search_r1\": 61, \"qwen-2.5-7b-instruct_no_retrieval\": 31, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 43}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 194, \"deep_research_search_o1\": 220, \"deep_research_search_r1\": 182}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 194, \"deep_research_search_o1\": 220, \"deep_research_search_r1\": 182, \"qwen-2.5-7b-instruct_no_retrieval\": 134, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 88}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 206, \"deep_research_search_o1\": 251, \"deep_research_search_r1\": 208}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 206, \"deep_research_search_o1\": 251, \"deep_research_search_r1\": 208, \"qwen-2.5-7b-instruct_no_retrieval\": 147, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 111}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 302, \"deep_research_search_o1\": 366, \"deep_research_search_r1\": 330}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 302, \"deep_research_search_o1\": 366, \"deep_research_search_r1\": 330, \"qwen-2.5-7b-instruct_no_retrieval\": 246, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 182}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 487, \"deep_research_search_o1\": 633, \"deep_research_search_r1\": 695}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_first all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 487, \"deep_research_search_o1\": 633, \"deep_research_search_r1\": 695, \"qwen-2.5-7b-instruct_no_retrieval\": 373, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 307}"
+  },
+  {
+   "name": "wiki2_test: printed cell matches scale_aware_with_words",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 10, \"truncation_matches\": 7}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 68, \"deep_research_search_o1\": 77, \"deep_research_search_r1\": 70}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 68, \"deep_research_search_o1\": 77, \"deep_research_search_r1\": 70, \"qwen-2.5-7b-instruct_no_retrieval\": 31, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 43}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 195, \"deep_research_search_o1\": 220, \"deep_research_search_r1\": 191}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 195, \"deep_research_search_o1\": 220, \"deep_research_search_r1\": 191, \"qwen-2.5-7b-instruct_no_retrieval\": 134, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 88}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 207, \"deep_research_search_o1\": 251, \"deep_research_search_r1\": 223}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 207, \"deep_research_search_o1\": 251, \"deep_research_search_r1\": 223, \"qwen-2.5-7b-instruct_no_retrieval\": 147, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 111}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 303, \"deep_research_search_o1\": 366, \"deep_research_search_r1\": 371}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 303, \"deep_research_search_o1\": 366, \"deep_research_search_r1\": 371, \"qwen-2.5-7b-instruct_no_retrieval\": 246, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 182}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 501, \"deep_research_search_o1\": 635, \"deep_research_search_r1\": 760}"
+  },
+  {
+   "name": "wiki2_test: ranking scale_aware_with_words all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 501, \"deep_research_search_o1\": 635, \"deep_research_search_r1\": 760, \"qwen-2.5-7b-instruct_no_retrieval\": 373, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 307}"
+  },
+  {
+   "name": "wiki2_test: rankings that move are the same under both readings",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test: rankings that move",
+   "ok": true,
+   "detail": "[[\"scale_aware_with_words\", \"agents/50.0\"], [\"scale_aware_with_words\", \"agents/em\"], [\"scale_aware_with_words\", \"all_five/50.0\"], [\"scale_aware_with_words\", \"all_five/em\"]]"
+  },
+  {
+   "name": "wiki2_test: EM difference sealed_first_number/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0215, 0.0056] vs independent [-0.0215, 0.0056], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference sealed_first_number/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.027, 0.0008] vs independent [-0.027, 0.0008], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference sealed_first_number/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0095, 0.0191] vs independent [-0.0087, 0.0191], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference last_number/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0207, 0.0064] vs independent [-0.0207, 0.0056], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference last_number/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0254, 0.0024] vs independent [-0.0246, 0.0024], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference last_number/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0103, 0.0183] vs independent [-0.0095, 0.0183], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference scale_aware_first/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0215, 0.0056] vs independent [-0.0215, 0.0056], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference scale_aware_first/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.027, 0.0008] vs independent [-0.027, 0.0008], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference scale_aware_first/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0095, 0.0191] vs independent [-0.0087, 0.0191], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference scale_aware_with_words/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0207, 0.0064] vs independent [-0.0207, 0.0056], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference scale_aware_with_words/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0199, 0.0087] vs independent [-0.0199, 0.0087], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: EM difference scale_aware_with_words/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0159, 0.0127] vs independent [-0.0159, 0.0127], resolved False (independent False)"
+  },
+  {
+   "name": "wiki2_test: unparsed class count empty deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki2_test: unparsed class count placeholder deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki2_test: unparsed class count number in words deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 8, first reading 8, second reading 8"
+  },
+  {
+   "name": "wiki2_test: unparsed class count refusal plus non-numeric deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 510, first reading 510, second reading 510"
+  },
+  {
+   "name": "wiki2_test: unparsed class count empty deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 14, first reading 14, second reading 14"
+  },
+  {
+   "name": "wiki2_test: unparsed class count placeholder deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki2_test: unparsed class count number in words deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 5, first reading 6, second reading 5"
+  },
+  {
+   "name": "wiki2_test: unparsed class count refusal plus non-numeric deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 219, first reading 218, second reading 219"
+  },
+  {
+   "name": "wiki2_test: unparsed class count empty deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 115, first reading 115, second reading 115"
+  },
+  {
+   "name": "wiki2_test: unparsed class count placeholder deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki2_test: unparsed class count number in words deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 76, first reading 76, second reading 76"
+  },
+  {
+   "name": "wiki2_test: unparsed class count refusal plus non-numeric deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 34, first reading 34, second reading 34"
+  },
+  {
+   "name": "wiki2_test: unparsed class count empty qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 459, first reading 459, second reading 459"
+  },
+  {
+   "name": "wiki2_test: unparsed class count placeholder qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki2_test: unparsed class count number in words qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki2_test: unparsed class count refusal plus non-numeric qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 148, first reading 148, second reading 148"
+  },
+  {
+   "name": "wiki2_test: unparsed class count empty qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 785, first reading 785, second reading 785"
+  },
+  {
+   "name": "wiki2_test: unparsed class count placeholder qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "wiki2_test: unparsed class count number in words qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 1, first reading 1, second reading 1"
+  },
+  {
+   "name": "wiki2_test: unparsed class count refusal plus non-numeric qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 35, first reading 35, second reading 35"
+  },
+  {
+   "name": "wiki2_test: unparsed class split agrees on at least 95% of unparsed outputs",
+   "ok": true,
+   "detail": "2383 of 2409 (0.989)"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "5dd13160163e"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "7ed0616d9eea"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "a7d51ffb3013"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "2879151f68c0"
+  },
+  {
+   "name": "input hash ecommerce_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl",
+   "ok": true,
+   "detail": "dc037355ebf5"
+  },
+  {
+   "name": "Ecommerce cohort size",
+   "ok": true,
+   "detail": "900"
+  },
+  {
+   "name": "spread categories",
+   "ok": true,
+   "detail": "63"
+  },
+  {
+   "name": "spread questions_per_category_min_max",
+   "ok": true,
+   "detail": "[4, 19]"
+  },
+  {
+   "name": "spread positive_questions",
+   "ok": true,
+   "detail": "34"
+  },
+  {
+   "name": "spread positive_units",
+   "ok": true,
+   "detail": "45"
+  },
+  {
+   "name": "spread categories_with_a_positive_question",
+   "ok": true,
+   "detail": "25"
+  },
+  {
+   "name": "spread positive_questions_per_category_max",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "name": "spread positive_units_in_top_1_3_5_categories",
+   "ok": true,
+   "detail": "[5, 12, 18]"
+  },
+  {
+   "name": "spread histogram_positive_questions_per_category",
+   "ok": true,
+   "detail": "{\"0\": 38, \"1\": 18, \"2\": 5, \"3\": 2}"
+  },
+  {
+   "name": "spread by_category",
+   "ok": true,
+   "detail": "{\"BDSH\": {\"questions\": 14, \"positive_questions\": 1, \"positive_units\": 1}, \"BL\": {\"questions\": 10, \"positive_questions\": "
+  },
+  {
+   "name": "k-by-correctness pooled",
+   "ok": true,
+   "detail": "{\"k=0\": {\"correct\": 26, \"wrong\": 2332}, \"k=1\": {\"correct\": 10, \"wrong\": 266}, \"k=2\": {\"correct\": 9, \"wrong\": 57}}"
+  },
+  {
+   "name": "k-by-correctness per_agent",
+   "ok": true,
+   "detail": "{\"react\": {\"k=0\": {\"correct\": 2, \"wrong\": 811}, \"k=1\": {\"correct\": 3, \"wrong\": 62}, \"k=2\": {\"correct\": 3, \"wrong\": 19}}, \"search_o1\": {\"k=0\": {\"correct\": 8, \"wr"
+  },
+  {
+   "name": "k-by-correctness correct_units_with_k_ge_1",
+   "ok": true,
+   "detail": "19"
+  },
+  {
+   "name": "k-by-correctness distinct_questions_behind_them",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "name": "k-by-correctness categories_behind_them",
+   "ok": true,
+   "detail": "[\"CO\", \"DIS\", \"HD\", \"LP\", \"M3\", \"MOT\", \"PL\", \"RiC\"]"
+  },
+  {
+   "name": "point query_bootstrap/pooled/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6579158819836786 vs 0.6579158819836786"
+  },
+  {
+   "name": "point query_bootstrap/pooled/null_bin",
+   "ok": true,
+   "detail": "summary 0.47330937203760615 vs 0.4733093720376052"
+  },
+  {
+   "name": "point query_bootstrap/pooled/null_catbin",
+   "ok": true,
+   "detail": "summary 0.5001915234308829 vs 0.5001915234308831"
+  },
+  {
+   "name": "point query_bootstrap/pooled/excess_bin",
+   "ok": true,
+   "detail": "summary 0.18460650994607242 vs 0.18460650994607336"
+  },
+  {
+   "name": "point query_bootstrap/pooled/excess_catbin",
+   "ok": true,
+   "detail": "summary 0.15772435855279565 vs 0.15772435855279543"
+  },
+  {
+   "name": "point query_bootstrap/pooled/auroc_b",
+   "ok": true,
+   "detail": "summary 0.7054613935969868 vs 0.7054613935969868"
+  },
+  {
+   "name": "point query_bootstrap/pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.07116551579828423 vs 0.07116551579828423"
+  },
+  {
+   "name": "point query_bootstrap/stratified/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6538364684848027 vs 0.6538364684848027"
+  },
+  {
+   "name": "point query_bootstrap/stratified/null_bin",
+   "ok": true,
+   "detail": "summary 0.4692660012945443 vs 0.46926600129454293"
+  },
+  {
+   "name": "point query_bootstrap/stratified/null_catbin",
+   "ok": true,
+   "detail": "summary 0.494728204999556 vs 0.49472820499955605"
+  },
+  {
+   "name": "point query_bootstrap/stratified/excess_bin",
+   "ok": true,
+   "detail": "summary 0.18457046719025838 vs 0.18457046719025977"
+  },
+  {
+   "name": "point query_bootstrap/stratified/excess_catbin",
+   "ok": true,
+   "detail": "summary 0.1591082634852467 vs 0.15910826348524665"
+  },
+  {
+   "name": "point category_cluster_bootstrap/pooled/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6579158819836786 vs 0.6579158819836786"
+  },
+  {
+   "name": "point category_cluster_bootstrap/pooled/null_bin",
+   "ok": true,
+   "detail": "summary 0.47330937203760615 vs 0.4733093720376052"
+  },
+  {
+   "name": "point category_cluster_bootstrap/pooled/null_catbin",
+   "ok": true,
+   "detail": "summary 0.5001915234308829 vs 0.5001915234308831"
+  },
+  {
+   "name": "point category_cluster_bootstrap/pooled/excess_bin",
+   "ok": true,
+   "detail": "summary 0.18460650994607242 vs 0.18460650994607336"
+  },
+  {
+   "name": "point category_cluster_bootstrap/pooled/excess_catbin",
+   "ok": true,
+   "detail": "summary 0.15772435855279565 vs 0.15772435855279543"
+  },
+  {
+   "name": "point category_cluster_bootstrap/pooled/auroc_b",
+   "ok": true,
+   "detail": "summary 0.7054613935969868 vs 0.7054613935969868"
+  },
+  {
+   "name": "point category_cluster_bootstrap/pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary 0.07116551579828423 vs 0.07116551579828423"
+  },
+  {
+   "name": "point category_cluster_bootstrap/stratified/auroc_k",
+   "ok": true,
+   "detail": "summary 0.6538364684848027 vs 0.6538364684848027"
+  },
+  {
+   "name": "point category_cluster_bootstrap/stratified/null_bin",
+   "ok": true,
+   "detail": "summary 0.4692660012945443 vs 0.46926600129454293"
+  },
+  {
+   "name": "point category_cluster_bootstrap/stratified/null_catbin",
+   "ok": true,
+   "detail": "summary 0.494728204999556 vs 0.49472820499955605"
+  },
+  {
+   "name": "point category_cluster_bootstrap/stratified/excess_bin",
+   "ok": true,
+   "detail": "summary 0.18457046719025838 vs 0.18457046719025977"
+  },
+  {
+   "name": "point category_cluster_bootstrap/stratified/excess_catbin",
+   "ok": true,
+   "detail": "summary 0.1591082634852467 vs 0.15910826348524665"
+  },
+  {
+   "name": "pooled AUROC(k) by mid-rank Mann-Whitney",
+   "ok": true,
+   "detail": "0.6579158819836786"
+  },
+  {
+   "name": "interval query_bootstrap/pooled/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5413, 0.753] vs independent [0.5433, 0.7549] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/pooled/null_bin",
+   "ok": true,
+   "detail": "summary [0.4628, 0.4859] vs independent [0.4627, 0.4858] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/pooled/null_catbin",
+   "ok": true,
+   "detail": "summary [0.4639, 0.5597] vs independent [0.4645, 0.5578] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/pooled/excess_bin",
+   "ok": true,
+   "detail": "summary [0.0662, 0.2815] vs independent [0.0673, 0.2835] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/pooled/excess_catbin",
+   "ok": true,
+   "detail": "summary [0.0311, 0.261] vs independent [0.0343, 0.261] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/pooled/auroc_b",
+   "ok": true,
+   "detail": "summary [0.6959, 0.7149] vs independent [0.696, 0.715] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [-0.0006, 0.1294] vs independent [0.0006, 0.1312] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/stratified/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5357, 0.7501] vs independent [0.5372, 0.752] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/stratified/null_bin",
+   "ok": true,
+   "detail": "summary [0.4584, 0.4816] vs independent [0.4585, 0.4816] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/stratified/null_catbin",
+   "ok": true,
+   "detail": "summary [0.4583, 0.5553] vs independent [0.459, 0.5533] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/stratified/excess_bin",
+   "ok": true,
+   "detail": "summary [0.0654, 0.2815] vs independent [0.0666, 0.2838] tol 0.010"
+  },
+  {
+   "name": "interval query_bootstrap/stratified/excess_catbin",
+   "ok": true,
+   "detail": "summary [0.0325, 0.2617] vs independent [0.035, 0.2619] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/pooled/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5571, 0.7419] vs independent [0.558, 0.7417] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/pooled/null_bin",
+   "ok": true,
+   "detail": "summary [0.4623, 0.4866] vs independent [0.4622, 0.4867] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/pooled/null_catbin",
+   "ok": true,
+   "detail": "summary [0.4694, 0.5329] vs independent [0.4677, 0.5345] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/pooled/excess_bin",
+   "ok": true,
+   "detail": "summary [0.0816, 0.2691] vs independent [0.0809, 0.2697] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/pooled/excess_catbin",
+   "ok": true,
+   "detail": "summary [0.0589, 0.2457] vs independent [0.0607, 0.2465] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/pooled/auroc_b",
+   "ok": true,
+   "detail": "summary [0.6889, 0.7222] vs independent [0.6886, 0.7222] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/pooled/diff_s_minus_b",
+   "ok": true,
+   "detail": "summary [0.0098, 0.1225] vs independent [0.0099, 0.1224] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/stratified/auroc_k",
+   "ok": true,
+   "detail": "summary [0.5528, 0.7382] vs independent [0.5528, 0.7383] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/stratified/null_bin",
+   "ok": true,
+   "detail": "summary [0.458, 0.4827] vs independent [0.4577, 0.4827] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/stratified/null_catbin",
+   "ok": true,
+   "detail": "summary [0.4634, 0.5279] vs independent [0.4618, 0.529] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/stratified/excess_bin",
+   "ok": true,
+   "detail": "summary [0.0818, 0.269] vs independent [0.0812, 0.2692] tol 0.010"
+  },
+  {
+   "name": "interval category_cluster_bootstrap/stratified/excess_catbin",
+   "ok": true,
+   "detail": "summary [0.0606, 0.2469] vs independent [0.0632, 0.2476] tol 0.010"
+  },
+  {
+   "name": "leave-one-category-out excess_bin_min",
+   "ok": true,
+   "detail": "0.1603703588363093"
+  },
+  {
+   "name": "leave-one-category-out excess_bin_max",
+   "ok": true,
+   "detail": "0.19533983558028117"
+  },
+  {
+   "name": "leave-one-category-out excess_catbin_min",
+   "ok": true,
+   "detail": "0.1311229989836955"
+  },
+  {
+   "name": "leave-one-category-out categories_where_excess_le_0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "leave-one-category-out min_category",
+   "ok": true,
+   "detail": "PL"
+  },
+  {
+   "name": "leave-one-category-out drop top category",
+   "ok": true,
+   "detail": "{\"category\": \"DIS\", \"positive_units_dropped\": 5, \"excess_bin\": 0.1700085586200452, \"excess_catbin\": 0.15820616627625528}"
+  },
+  {
+   "name": "leave-one-category-out per-category excess (63 values)",
+   "ok": true,
+   "detail": "63"
+  },
+  {
+   "name": "permutation within_bin_uncoupled_a3",
+   "ok": true,
+   "detail": "summary mean 0.4732 [0.4524, 0.506] p 0.00010; independent mean 0.4732 [0.4525, 0.5049] p 0.00010 (0 at or above)"
+  },
+  {
+   "name": "permutation category_within_bin_strict",
+   "ok": true,
+   "detail": "summary mean 0.5004 [0.466, 0.5334] p 0.00010; independent mean 0.5002 [0.4656, 0.5335] p 0.00010 (0 at or above); parsed units alone 222, unparsed units alone in a (category, unparsed) cell 20"
+  },
+  {
+   "name": "permutation category_within_bin_fallback",
+   "ok": true,
+   "detail": "summary mean 0.4937 [0.4593, 0.527] p 0.00010; independent mean 0.4939 [0.4593, 0.5268] p 0.00010 (0 at or above); parsed units alone 3, unparsed units alone in a (category, unparsed) cell 0"
+  },
+  {
+   "name": "permutation coupled_within_category",
+   "ok": true,
+   "detail": "summary mean 0.4970 [0.4702, 0.5398] p 0.00010; independent mean 0.4971 [0.4704, 0.5398] p 0.00010 (0 at or above)"
+  },
+  {
+   "name": "ecommerce_test: extractor audit n",
+   "ok": true,
+   "detail": "900"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_react sealed_first_number",
+   "ok": true,
+   "detail": "EM 8, parsed 308, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_react last_number",
+   "ok": true,
+   "detail": "EM 6, parsed 308, changed 46"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_react scale_aware_first",
+   "ok": true,
+   "detail": "EM 8, parsed 308, changed 0; second reading parsed 308, changed 1"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_react scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 8, parsed 317, changed 9; second reading parsed 317, changed 10"
+  },
+  {
+   "name": "ecommerce_test: unparsed total deep_research_react",
+   "ok": true,
+   "detail": "592"
+  },
+  {
+   "name": "ecommerce_test: parsed-format counts deep_research_react",
+   "ok": true,
+   "detail": "{\"parsed\": 308, \"multiple_numbers\": 46, \"scale_word_after_first\": 0, \"scientific_after_first\": 0, \"percent_sign\": 15}"
+  },
+  {
+   "name": "ecommerce_test: unparsed classes sum to the total deep_research_react",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_o1 sealed_first_number",
+   "ok": true,
+   "detail": "EM 14, parsed 552, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_o1 last_number",
+   "ok": true,
+   "detail": "EM 13, parsed 552, changed 16"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_o1 scale_aware_first",
+   "ok": true,
+   "detail": "EM 14, parsed 552, changed 1"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_o1 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 14, parsed 558, changed 7"
+  },
+  {
+   "name": "ecommerce_test: unparsed total deep_research_search_o1",
+   "ok": true,
+   "detail": "348"
+  },
+  {
+   "name": "ecommerce_test: parsed-format counts deep_research_search_o1",
+   "ok": true,
+   "detail": "{\"parsed\": 552, \"multiple_numbers\": 16, \"scale_word_after_first\": 1, \"scientific_after_first\": 0, \"percent_sign\": 99}"
+  },
+  {
+   "name": "ecommerce_test: unparsed classes sum to the total deep_research_search_o1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_r1 sealed_first_number",
+   "ok": true,
+   "detail": "EM 23, parsed 749, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_r1 last_number",
+   "ok": true,
+   "detail": "EM 23, parsed 749, changed 2"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_r1 scale_aware_first",
+   "ok": true,
+   "detail": "EM 23, parsed 749, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells deep_research_search_r1 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 24, parsed 819, changed 70"
+  },
+  {
+   "name": "ecommerce_test: unparsed total deep_research_search_r1",
+   "ok": true,
+   "detail": "151"
+  },
+  {
+   "name": "ecommerce_test: parsed-format counts deep_research_search_r1",
+   "ok": true,
+   "detail": "{\"parsed\": 749, \"multiple_numbers\": 2, \"scale_word_after_first\": 0, \"scientific_after_first\": 1, \"percent_sign\": 234}"
+  },
+  {
+   "name": "ecommerce_test: unparsed classes sum to the total deep_research_search_r1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_no_retrieval sealed_first_number",
+   "ok": true,
+   "detail": "EM 9, parsed 517, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_no_retrieval last_number",
+   "ok": true,
+   "detail": "EM 9, parsed 517, changed 18"
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_no_retrieval scale_aware_first",
+   "ok": true,
+   "detail": "EM 9, parsed 517, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_no_retrieval scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 9, parsed 517, changed 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed total qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "383"
+  },
+  {
+   "name": "ecommerce_test: parsed-format counts qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "{\"parsed\": 517, \"multiple_numbers\": 18, \"scale_word_after_first\": 0, \"scientific_after_first\": 0, \"percent_sign\": 159}"
+  },
+  {
+   "name": "ecommerce_test: unparsed classes sum to the total qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 sealed_first_number",
+   "ok": true,
+   "detail": "EM 14, parsed 350, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 last_number",
+   "ok": true,
+   "detail": "EM 14, parsed 350, changed 2"
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 scale_aware_first",
+   "ok": true,
+   "detail": "EM 14, parsed 350, changed 0"
+  },
+  {
+   "name": "ecommerce_test: cells qwen-2.5-7b-instruct_single_retrieval_e5 scale_aware_with_words",
+   "ok": true,
+   "detail": "EM 14, parsed 350, changed 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed total qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "550"
+  },
+  {
+   "name": "ecommerce_test: parsed-format counts qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "{\"parsed\": 350, \"multiple_numbers\": 2, \"scale_word_after_first\": 0, \"scientific_after_first\": 0, \"percent_sign\": 87}"
+  },
+  {
+   "name": "ecommerce_test: unparsed classes sum to the total qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test: printed cell matches sealed_first_number",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 18, \"truncation_matches\": 20}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 8, \"deep_research_search_o1\": 14, \"deep_research_search_r1\": 23}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 8, \"deep_research_search_o1\": 14, \"deep_research_search_r1\": 23, \"qwen-2.5-7b-instruct_no_retrieval\": 9, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 14}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 22, \"deep_research_search_o1\": 34, \"deep_research_search_r1\": 43}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 22, \"deep_research_search_o1\": 34, \"deep_research_search_r1\": 43, \"qwen-2.5-7b-instruct_no_retrieval\": 24, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 21}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 35, \"deep_research_search_o1\": 56, \"deep_research_search_r1\": 65}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 35, \"deep_research_search_o1\": 56, \"deep_research_search_r1\": 65, \"qwen-2.5-7b-instruct_no_retrieval\": 41, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 43}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 72, \"deep_research_search_o1\": 119, \"deep_research_search_r1\": 131}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 72, \"deep_research_search_o1\": 119, \"deep_research_search_r1\": 131, \"qwen-2.5-7b-instruct_no_retrieval\": 102, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 83}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 155, \"deep_research_search_o1\": 263, \"deep_research_search_r1\": 301}"
+  },
+  {
+   "name": "ecommerce_test: ranking sealed_first_number all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 155, \"deep_research_search_o1\": 263, \"deep_research_search_r1\": 301, \"qwen-2.5-7b-instruct_no_retrieval\": 242, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 192}"
+  },
+  {
+   "name": "ecommerce_test: printed cell matches last_number",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 4, \"truncation_matches\": 6}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 6, \"deep_research_search_o1\": 13, \"deep_research_search_r1\": 23}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 6, \"deep_research_search_o1\": 13, \"deep_research_search_r1\": 23, \"qwen-2.5-7b-instruct_no_retrieval\": 9, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 14}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 21, \"deep_research_search_o1\": 32, \"deep_research_search_r1\": 43}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 21, \"deep_research_search_o1\": 32, \"deep_research_search_r1\": 43, \"qwen-2.5-7b-instruct_no_retrieval\": 22, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 21}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 33, \"deep_research_search_o1\": 53, \"deep_research_search_r1\": 65}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 33, \"deep_research_search_o1\": 53, \"deep_research_search_r1\": 65, \"qwen-2.5-7b-instruct_no_retrieval\": 37, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 42}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 70, \"deep_research_search_o1\": 116, \"deep_research_search_r1\": 131}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 70, \"deep_research_search_o1\": 116, \"deep_research_search_r1\": 131, \"qwen-2.5-7b-instruct_no_retrieval\": 95, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 82}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 150, \"deep_research_search_o1\": 257, \"deep_research_search_r1\": 302}"
+  },
+  {
+   "name": "ecommerce_test: ranking last_number all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 150, \"deep_research_search_o1\": 257, \"deep_research_search_r1\": 302, \"qwen-2.5-7b-instruct_no_retrieval\": 229, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 193}"
+  },
+  {
+   "name": "ecommerce_test: printed cell matches scale_aware_first",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 16, \"truncation_matches\": 18}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 8, \"deep_research_search_o1\": 14, \"deep_research_search_r1\": 23}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 8, \"deep_research_search_o1\": 14, \"deep_research_search_r1\": 23, \"qwen-2.5-7b-instruct_no_retrieval\": 9, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 14}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 22, \"deep_research_search_o1\": 34, \"deep_research_search_r1\": 43}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 22, \"deep_research_search_o1\": 34, \"deep_research_search_r1\": 43, \"qwen-2.5-7b-instruct_no_retrieval\": 24, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 21}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 35, \"deep_research_search_o1\": 56, \"deep_research_search_r1\": 65}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 35, \"deep_research_search_o1\": 56, \"deep_research_search_r1\": 65, \"qwen-2.5-7b-instruct_no_retrieval\": 41, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 43}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 72, \"deep_research_search_o1\": 118, \"deep_research_search_r1\": 131}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 72, \"deep_research_search_o1\": 118, \"deep_research_search_r1\": 131, \"qwen-2.5-7b-instruct_no_retrieval\": 102, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 83}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 155, \"deep_research_search_o1\": 262, \"deep_research_search_r1\": 301}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_first all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 155, \"deep_research_search_o1\": 262, \"deep_research_search_r1\": 301, \"qwen-2.5-7b-instruct_no_retrieval\": 242, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 192}"
+  },
+  {
+   "name": "ecommerce_test: printed cell matches scale_aware_with_words",
+   "ok": true,
+   "detail": "{\"cells\": 25, \"rounding_matches\": 13, \"truncation_matches\": 12}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words agents/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 8, \"deep_research_search_o1\": 14, \"deep_research_search_r1\": 24}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words all_five/em",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 8, \"deep_research_search_o1\": 14, \"deep_research_search_r1\": 24, \"qwen-2.5-7b-instruct_no_retrieval\": 9, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 14}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words agents/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 22, \"deep_research_search_o1\": 34, \"deep_research_search_r1\": 44}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words all_five/10.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 22, \"deep_research_search_o1\": 34, \"deep_research_search_r1\": 44, \"qwen-2.5-7b-instruct_no_retrieval\": 24, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 21}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words agents/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 35, \"deep_research_search_o1\": 56, \"deep_research_search_r1\": 66}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words all_five/20.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 35, \"deep_research_search_o1\": 56, \"deep_research_search_r1\": 66, \"qwen-2.5-7b-instruct_no_retrieval\": 41, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 43}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words agents/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 72, \"deep_research_search_o1\": 118, \"deep_research_search_r1\": 137}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words all_five/50.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 72, \"deep_research_search_o1\": 118, \"deep_research_search_r1\": 137, \"qwen-2.5-7b-instruct_no_retrieval\": 102, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 83}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words agents/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 162, \"deep_research_search_o1\": 265, \"deep_research_search_r1\": 343}"
+  },
+  {
+   "name": "ecommerce_test: ranking scale_aware_with_words all_five/90.0",
+   "ok": true,
+   "detail": "{\"deep_research_react\": 162, \"deep_research_search_o1\": 265, \"deep_research_search_r1\": 343, \"qwen-2.5-7b-instruct_no_retrieval\": 242, \"qwen-2.5-7b-instruct_single_retrieval_e5\": 192}"
+  },
+  {
+   "name": "ecommerce_test: rankings that move are the same under both readings",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test: rankings that move",
+   "ok": true,
+   "detail": "[[\"last_number\", \"all_five/10.0\"], [\"last_number\", \"all_five/em\"]]"
+  },
+  {
+   "name": "ecommerce_test: EM difference sealed_first_number/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0144, 0.0011] vs independent [-0.0144, 0.0011], resolved False (independent False)"
+  },
+  {
+   "name": "ecommerce_test: EM difference sealed_first_number/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0011, 0.0211] vs independent [-0.0011, 0.0211], resolved False (independent False)"
+  },
+  {
+   "name": "ecommerce_test: EM difference sealed_first_number/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0267, -0.0067] vs independent [-0.0267, -0.0078], resolved True (independent True)"
+  },
+  {
+   "name": "ecommerce_test: EM difference last_number/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0156, -0.0011] vs independent [-0.0156, -0.0011], resolved True (independent True)"
+  },
+  {
+   "name": "ecommerce_test: EM difference last_number/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [0.0, 0.0222] vs independent [0.0, 0.0222], resolved False (independent False)"
+  },
+  {
+   "name": "ecommerce_test: EM difference last_number/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0289, -0.0089] vs independent [-0.0289, -0.01], resolved True (independent True)"
+  },
+  {
+   "name": "ecommerce_test: EM difference scale_aware_first/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0144, 0.0011] vs independent [-0.0144, 0.0011], resolved False (independent False)"
+  },
+  {
+   "name": "ecommerce_test: EM difference scale_aware_first/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0011, 0.0211] vs independent [-0.0011, 0.0211], resolved False (independent False)"
+  },
+  {
+   "name": "ecommerce_test: EM difference scale_aware_first/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0267, -0.0067] vs independent [-0.0267, -0.0078], resolved True (independent True)"
+  },
+  {
+   "name": "ecommerce_test: EM difference scale_aware_with_words/react_minus_search_o1",
+   "ok": true,
+   "detail": "summary [-0.0144, 0.0011] vs independent [-0.0144, 0.0011], resolved False (independent False)"
+  },
+  {
+   "name": "ecommerce_test: EM difference scale_aware_with_words/search_r1_minus_search_o1",
+   "ok": true,
+   "detail": "summary [0.0, 0.0233] vs independent [0.0, 0.0233], resolved False (independent False)"
+  },
+  {
+   "name": "ecommerce_test: EM difference scale_aware_with_words/react_minus_search_r1",
+   "ok": true,
+   "detail": "summary [-0.0278, -0.0078] vs independent [-0.0278, -0.0078], resolved True (independent True)"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count empty deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count placeholder deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count number in words deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 4, first reading 4, second reading 4"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count refusal plus non-numeric deep_research_react (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 588, first reading 588, second reading 588"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count empty deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 14, first reading 14, second reading 14"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count placeholder deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count number in words deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 4, first reading 4, second reading 4"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count refusal plus non-numeric deep_research_search_o1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 330, first reading 330, second reading 330"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count empty deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 43, first reading 43, second reading 43"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count placeholder deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count number in words deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 70, first reading 70, second reading 70"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count refusal plus non-numeric deep_research_search_r1 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 38, first reading 38, second reading 38"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count empty qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 240, first reading 240, second reading 240"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count placeholder qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count number in words qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count refusal plus non-numeric qwen-2.5-7b-instruct_no_retrieval (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 143, first reading 143, second reading 143"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count empty qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 531, first reading 531, second reading 531"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count placeholder qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count number in words qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 0, first reading 0, second reading 0"
+  },
+  {
+   "name": "ecommerce_test: unparsed class count refusal plus non-numeric qwen-2.5-7b-instruct_single_retrieval_e5 (exact, first or second reading)",
+   "ok": true,
+   "detail": "summary 19, first reading 19, second reading 19"
+  },
+  {
+   "name": "ecommerce_test: unparsed class split agrees on at least 95% of unparsed outputs",
+   "ok": true,
+   "detail": "2006 of 2024 (0.991)"
+  },
+  {
+   "name": "rankings that move over the three splits",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "name": "decisions: count and order",
+   "ok": true,
+   "detail": "8 rules"
+  },
+  {
+   "name": "decision F1",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision F2",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision F3",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision F4",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision F5",
+   "ok": true,
+   "detail": "supported; seeds ['supported', 'supported', 'supported', 'supported', 'supported']"
+  },
+  {
+   "name": "decision F6",
+   "ok": true,
+   "detail": "supported, p 9.999000099990002e-05"
+  },
+  {
+   "name": "decision F7",
+   "ok": true,
+   "detail": "supported, p 9.999000099990002e-05"
+  },
+  {
+   "name": "decision F8",
+   "ok": true,
+   "detail": "supported, p 9.999000099990002e-05"
+  },
+  {
+   "name": "tie to AMENDMENT-3 pooled excess_k (point and seed-1 interval equal)",
+   "ok": true,
+   "detail": "0.18460650994607242"
+  },
+  {
+   "name": "tie to AMENDMENT-3 pooled auroc_k (point and seed-1 interval equal)",
+   "ok": true,
+   "detail": "0.6579158819836786"
+  },
+  {
+   "name": "tie to AMENDMENT-3 permutation p",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tie_to_a3 gaps recorded as 0",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: Search-o1 predictions rotated by one question (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "k-by-correctness pooled",
+    "k-by-correctness per_agent",
+    "k-by-correctness correct_units_with_k_ge_1"
+   ]
+  },
+  {
+   "name": "label flip: one parsed wrong Search-R1 answer marked correct (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "spread positive_questions",
+    "spread positive_units",
+    "spread categories_with_a_positive_question"
+   ]
+  },
+  {
+   "name": "label flip: one correct ReAct answer marked wrong (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "spread positive_units",
+    "spread by_category",
+    "k-by-correctness pooled"
+   ]
+  },
+  {
+   "name": "membership change: one question dropped from the ReAct run (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "Ecommerce cohort size",
+    "k-by-correctness pooled",
+    "k-by-correctness per_agent"
+   ]
+  },
+  {
+   "name": "score change: a Search-R1 'two' answer changed to 'three' (Wiki2, words extractor)",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: cells deep_research_search_r1 scale_aware_with_words",
+    "wiki2_test: ranking scale_aware_with_words agents/50.0",
+    "wiki2_test: ranking scale_aware_with_words all_five/50.0"
+   ]
+  },
+  {
+   "name": "score change: a ReAct refusal emptied (Wiki2, unparsed classes only)",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: unparsed class count empty deep_research_react (exact, first or second reading)",
+    "wiki2_test: unparsed class count refusal plus non-numeric deep_research_react (exact, first or second reading)"
+   ]
+  },
+  {
+   "name": "input hash: one query string edited, hash check on (Ecommerce)",
+   "rejected": true,
+   "caught_by": [
+    "input hash ecommerce_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl"
+   ]
+  },
+  {
+   "name": "membership change: positive question [query identifier withheld] moved to category HU in all five runs",
+   "rejected": true,
+   "caught_by": [
+    "spread by_category",
+    "k-by-correctness categories_behind_them",
+    "point query_bootstrap/pooled/null_catbin"
+   ]
+  },
+  {
+   "name": "score change: F1 point (pooled excess, cluster bootstrap) +0.001",
+   "rejected": true,
+   "caught_by": [
+    "point category_cluster_bootstrap/pooled/excess_bin",
+    "decision F1"
+   ]
+  },
+  {
+   "name": "score change: F1 cluster lower bound +0.03",
+   "rejected": true,
+   "caught_by": [
+    "decision F1"
+   ]
+  },
+  {
+   "name": "score change: F5 cluster lower bound set below 0",
+   "rejected": true,
+   "caught_by": [
+    "decision F5"
+   ]
+  },
+  {
+   "name": "reorder: two by-category spread entries swapped",
+   "rejected": true,
+   "caught_by": [
+    "spread by_category"
+   ]
+  },
+  {
+   "name": "reorder: pooled k=1 and k=2 rows swapped in the k table",
+   "rejected": true,
+   "caught_by": [
+    "k-by-correctness pooled"
+   ]
+  },
+  {
+   "name": "membership change: distinct questions behind k>=1 correct units 8 to 9",
+   "rejected": true,
+   "caught_by": [
+    "k-by-correctness distinct_questions_behind_them"
+   ]
+  },
+  {
+   "name": "score change: positive units in top categories edited",
+   "rejected": true,
+   "caught_by": [
+    "spread positive_units_in_top_1_3_5_categories"
+   ]
+  },
+  {
+   "name": "score change: leave-one-category-out minimum +0.01",
+   "rejected": true,
+   "caught_by": [
+    "leave-one-category-out excess_bin_min"
+   ]
+  },
+  {
+   "name": "score change: strict permutation units alone 242 to 241",
+   "rejected": true,
+   "caught_by": [
+    "permutation category_within_bin_strict"
+   ]
+  },
+  {
+   "name": "score change: coupled permutation null mean +0.02",
+   "rejected": true,
+   "caught_by": [
+    "permutation coupled_within_category"
+   ]
+  },
+  {
+   "name": "label flip: F3 outcome set to inconclusive",
+   "rejected": true,
+   "caught_by": [
+    "decision F3"
+   ]
+  },
+  {
+   "name": "score change: Wiki2 Search-R1 EM under the words extractor 70 to 69",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: cells deep_research_search_r1 scale_aware_with_words"
+   ]
+  },
+  {
+   "name": "score change: Ecommerce ReAct unparsed total +1",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: unparsed total deep_research_react",
+    "ecommerce_test: unparsed classes sum to the total deep_research_react"
+   ]
+  },
+  {
+   "name": "membership change: one entry removed from the Wiki2 rankings that move",
+   "rejected": true,
+   "caught_by": [
+    "wiki2_test: rankings that move"
+   ]
+  },
+  {
+   "name": "score change: printed-cell matches of last_number on Wiki1 +1",
+   "rejected": true,
+   "caught_by": [
+    "wiki1_test: printed cell matches last_number"
+   ]
+  },
+  {
+   "name": "label flip: Ecommerce last_number ReAct minus Search-o1 marked unresolved",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: EM difference last_number/react_minus_search_o1"
+   ]
+  },
+  {
+   "name": "score change: rankings that move over all splits 8 to 7",
+   "rejected": true,
+   "caught_by": [
+    "rankings that move over the three splits"
+   ]
+  },
+  {
+   "name": "run name changed",
+   "rejected": true,
+   "caught_by": [
+    "run name"
+   ]
+  },
+  {
+   "name": "seal: recorded hash of scripts/run_amendment4.py changed",
+   "rejected": true,
+   "caught_by": [
+    "seal results/freeze-amendment-4.json:scripts/run_amendment4.py"
+   ]
+  },
+  {
+   "name": "score change: printed Ecommerce Search-o1 EM cell +0.11",
+   "rejected": true,
+   "caught_by": [
+    "ecommerce_test: printed cell matches sealed_first_number",
+    "ecommerce_test: printed cell matches scale_aware_first",
+    "ecommerce_test: printed cell matches scale_aware_with_words"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "name": "F1: pooled Ecommerce excess AUROC of k over the within-magnitude null, category-cluster bootstrap",
+   "point": 0.18460650994607336,
+   "ci95_independent_stream": [
+    0.0809379797720323,
+    0.26969235361002014
+   ]
+  },
+  "ecommerce_category": {
+   "spread": {
+    "categories": 63,
+    "questions_per_category_min_max": [
+     4,
+     19
+    ],
+    "positive_questions": 34,
+    "positive_units": 45,
+    "categories_with_a_positive_question": 25,
+    "positive_questions_per_category_max": 3,
+    "positive_units_in_top_1_3_5_categories": [
+     5,
+     12,
+     18
+    ],
+    "histogram_positive_questions_per_category": {
+     "0": 38,
+     "1": 18,
+     "2": 5,
+     "3": 2
+    },
+    "by_category": {
+     "BDSH": {
+      "questions": 14,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "BL": {
+      "questions": 10,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "CL": {
+      "questions": 16,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "CO": {
+      "questions": 13,
+      "positive_questions": 1,
+      "positive_units": 3
+     },
+     "DGCM": {
+      "questions": 15,
+      "positive_questions": 2,
+      "positive_units": 2
+     },
+     "DIS": {
+      "questions": 13,
+      "positive_questions": 3,
+      "positive_units": 5
+     },
+     "Dr": {
+      "questions": 18,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "HD": {
+      "questions": 11,
+      "positive_questions": 1,
+      "positive_units": 2
+     },
+     "LP": {
+      "questions": 14,
+      "positive_questions": 1,
+      "positive_units": 2
+     },
+     "M3": {
+      "questions": 18,
+      "positive_questions": 2,
+      "positive_units": 3
+     },
+     "MOT": {
+      "questions": 14,
+      "positive_questions": 3,
+      "positive_units": 4
+     },
+     "MT": {
+      "questions": 13,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "PC": {
+      "questions": 19,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "PHO": {
+      "questions": 17,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "PL": {
+      "questions": 15,
+      "positive_questions": 1,
+      "positive_units": 3
+     },
+     "RG": {
+      "questions": 11,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "RiC": {
+      "questions": 18,
+      "positive_questions": 2,
+      "positive_units": 3
+     },
+     "SFP": {
+      "questions": 15,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "Sho": {
+      "questions": 16,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "Socks": {
+      "questions": 15,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "TBC": {
+      "questions": 13,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "TV": {
+      "questions": 16,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "WM": {
+      "questions": 11,
+      "positive_questions": 2,
+      "positive_units": 2
+     },
+     "Web": {
+      "questions": 7,
+      "positive_questions": 1,
+      "positive_units": 1
+     },
+     "sui": {
+      "questions": 16,
+      "positive_questions": 2,
+      "positive_units": 2
+     }
+    }
+   },
+   "k_by_correctness": {
+    "pooled": {
+     "k=0": {
+      "correct": 26,
+      "wrong": 2332
+     },
+     "k=1": {
+      "correct": 10,
+      "wrong": 266
+     },
+     "k=2": {
+      "correct": 9,
+      "wrong": 57
+     }
+    },
+    "per_agent": {
+     "react": {
+      "k=0": {
+       "correct": 2,
+       "wrong": 811
+      },
+      "k=1": {
+       "correct": 3,
+       "wrong": 62
+      },
+      "k=2": {
+       "correct": 3,
+       "wrong": 19
+      }
+     },
+     "search_o1": {
+      "k=0": {
+       "correct": 8,
+       "wrong": 773
+      },
+      "k=1": {
+       "correct": 3,
+       "wrong": 94
+      },
+      "k=2": {
+       "correct": 3,
+       "wrong": 19
+      }
+     },
+     "search_r1": {
+      "k=0": {
+       "correct": 16,
+       "wrong": 748
+      },
+      "k=1": {
+       "correct": 4,
+       "wrong": 110
+      },
+      "k=2": {
+       "correct": 3,
+       "wrong": 19
+      }
+     }
+    },
+    "correct_units_with_k_ge_1": 19,
+    "distinct_questions_behind_them": 8,
+    "categories_behind_them": [
+     "CO",
+     "DIS",
+     "HD",
+     "LP",
+     "M3",
+     "MOT",
+     "PL",
+     "RiC"
+    ]
+   },
+   "points": {
+    "pooled": {
+     "auroc_k": 0.6579158819836786,
+     "null_bin": 0.4733093720376052,
+     "null_catbin": 0.5001915234308831,
+     "excess_bin": 0.18460650994607336,
+     "excess_catbin": 0.15772435855279543,
+     "auroc_b": 0.7054613935969868,
+     "diff_s_minus_b": 0.07116551579828423
+    },
+    "stratified": {
+     "auroc_k": 0.6538364684848027,
+     "null_bin": 0.46926600129454293,
+     "null_catbin": 0.49472820499955605,
+     "excess_bin": 0.18457046719025977,
+     "excess_catbin": 0.15910826348524665
+    }
+   },
+   "leave_one_category_out": {
+    "excess_bin_min": 0.1603703588363093,
+    "excess_bin_max": 0.19533983558028117,
+    "categories_where_excess_le_0": 0,
+    "min_category": "PL",
+    "excess_catbin_min": 0.1311229989836955,
+    "drop_top_category": {
+     "category": "DIS",
+     "positive_units_dropped": 5,
+     "excess_bin": 0.1700085586200452,
+     "excess_catbin": 0.15820616627625528
+    },
+    "ties_for_top_category": [
+     "DIS"
+    ]
+   }
+  },
+  "intervals_independent": {
+   "query/pooled/auroc_k": [
+    0.5433070710082905,
+    0.7548659980386728
+   ],
+   "query/pooled/null_bin": [
+    0.4626890129990146,
+    0.48582334013495454
+   ],
+   "query/pooled/null_catbin": [
+    0.4645425977492271,
+    0.5577955778148508
+   ],
+   "query/pooled/excess_bin": [
+    0.06732055673984277,
+    0.28352441500329717
+   ],
+   "query/pooled/excess_catbin": [
+    0.03431650232885415,
+    0.26096492282251477
+   ],
+   "query/pooled/auroc_b": [
+    0.695996789530116,
+    0.7150075800712345
+   ],
+   "query/pooled/diff_s_minus_b": [
+    0.0006263736263736726,
+    0.13124324699332846
+   ],
+   "query/stratified/auroc_k": [
+    0.5372440466039805,
+    0.7519873950143943
+   ],
+   "query/stratified/null_bin": [
+    0.458516453132081,
+    0.481620598883981
+   ],
+   "query/stratified/null_catbin": [
+    0.45899879073628186,
+    0.5533012245208927
+   ],
+   "query/stratified/excess_bin": [
+    0.06659681433581505,
+    0.28379938300424057
+   ],
+   "query/stratified/excess_catbin": [
+    0.034973061421869005,
+    0.2619045027085241
+   ],
+   "cluster/pooled/auroc_k": [
+    0.55801677678837,
+    0.7417445517196493
+   ],
+   "cluster/pooled/null_bin": [
+    0.4622080697654148,
+    0.48672790041210345
+   ],
+   "cluster/pooled/null_catbin": [
+    0.4677072591734745,
+    0.5344555884605896
+   ],
+   "cluster/pooled/excess_bin": [
+    0.0809379797720323,
+    0.26969235361002014
+   ],
+   "cluster/pooled/excess_catbin": [
+    0.060700744162404355,
+    0.24648531456951098
+   ],
+   "cluster/pooled/auroc_b": [
+    0.6885745405925585,
+    0.7222222222222222
+   ],
+   "cluster/pooled/diff_s_minus_b": [
+    0.009940485545153184,
+    0.12243702454067369
+   ],
+   "cluster/stratified/auroc_k": [
+    0.5528152875855219,
+    0.738294113942511
+   ],
+   "cluster/stratified/null_bin": [
+    0.45770564170746375,
+    0.48270981756381903
+   ],
+   "cluster/stratified/null_catbin": [
+    0.46181394389808056,
+    0.529045118452289
+   ],
+   "cluster/stratified/excess_bin": [
+    0.08122297073758784,
+    0.26923383056224703
+   ],
+   "cluster/stratified/excess_catbin": [
+    0.06316603351916733,
+    0.24757725620638793
+   ]
+  },
+  "permutation_independent": {
+   "within_bin_uncoupled_a3": {
+    "observed": 0.6579158819836786,
+    "null_mean": 0.4732288763339611,
+    "null_2_5_97_5": [
+     0.45254237288135596,
+     0.5049283322870892
+    ],
+    "exceed": 0,
+    "p_one_sided": 9.999000099990002e-05
+   },
+   "category_within_bin_strict": {
+    "observed": 0.6579158819836786,
+    "null_mean": 0.5002360899769825,
+    "null_2_5_97_5": [
+     0.4655702029713329,
+     0.5335050219711236
+    ],
+    "exceed": 0,
+    "p_one_sided": 9.999000099990002e-05,
+    "units_alone": 222,
+    "unparsed_alone": 20
+   },
+   "category_within_bin_fallback": {
+    "observed": 0.6579158819836786,
+    "null_mean": 0.49388525758526886,
+    "null_2_5_97_5": [
+     0.45932203389830506,
+     0.5268382506800586
+    ],
+    "exceed": 0,
+    "p_one_sided": 9.999000099990002e-05,
+    "units_alone": 3,
+    "unparsed_alone": 0
+   },
+   "coupled_within_category": {
+    "observed": 0.6579158819836786,
+    "null_mean": 0.4970834680895585,
+    "null_2_5_97_5": [
+     0.4704331450094162,
+     0.5398250680058589
+    ],
+    "exceed": 0,
+    "p_one_sided": 9.999000099990002e-05
+   }
+  },
+  "unparsed_class_comparison": {
+   "wiki1_test": {
+    "agreement_lower_count": 274,
+    "unparsed_total": 275,
+    "per_run": {
+     "deep_research_react": {
+      "summary": {
+       "empty": 0,
+       "refusal": 18,
+       "number_in_words": 1,
+       "placeholder": 0,
+       "non_numeric_answer": 30
+      },
+      "independent": {
+       "empty": 0,
+       "refusal": 19,
+       "number_in_words": 1,
+       "placeholder": 0,
+       "non_numeric_answer": 29
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 1,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -1
+      }
+     },
+     "deep_research_search_o1": {
+      "summary": {
+       "empty": 0,
+       "refusal": 8,
+       "number_in_words": 0,
+       "placeholder": 1,
+       "non_numeric_answer": 0
+      },
+      "independent": {
+       "empty": 0,
+       "refusal": 8,
+       "number_in_words": 0,
+       "placeholder": 1,
+       "non_numeric_answer": 0
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      }
+     },
+     "deep_research_search_r1": {
+      "summary": {
+       "empty": 20,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 4
+      },
+      "independent": {
+       "empty": 20,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 4
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      }
+     },
+     "qwen-2.5-7b-instruct_no_retrieval": {
+      "summary": {
+       "empty": 99,
+       "refusal": 1,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      },
+      "independent": {
+       "empty": 99,
+       "refusal": 1,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      }
+     },
+     "qwen-2.5-7b-instruct_single_retrieval_e5": {
+      "summary": {
+       "empty": 88,
+       "refusal": 5,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      },
+      "independent": {
+       "empty": 88,
+       "refusal": 5,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      }
+     }
+    }
+   },
+   "wiki2_test": {
+    "agreement_lower_count": 2383,
+    "unparsed_total": 2409,
+    "per_run": {
+     "deep_research_react": {
+      "summary": {
+       "empty": 0,
+       "refusal": 300,
+       "number_in_words": 8,
+       "placeholder": 0,
+       "non_numeric_answer": 210
+      },
+      "independent": {
+       "empty": 0,
+       "refusal": 314,
+       "number_in_words": 8,
+       "placeholder": 0,
+       "non_numeric_answer": 196
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 14,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -14
+      }
+     },
+     "deep_research_search_o1": {
+      "summary": {
+       "empty": 14,
+       "refusal": 170,
+       "number_in_words": 5,
+       "placeholder": 0,
+       "non_numeric_answer": 49
+      },
+      "independent": {
+       "empty": 14,
+       "refusal": 175,
+       "number_in_words": 6,
+       "placeholder": 0,
+       "non_numeric_answer": 43
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 5,
+       "number_in_words": 1,
+       "placeholder": 0,
+       "non_numeric_answer": -6
+      }
+     },
+     "deep_research_search_r1": {
+      "summary": {
+       "empty": 115,
+       "refusal": 3,
+       "number_in_words": 76,
+       "placeholder": 0,
+       "non_numeric_answer": 31
+      },
+      "independent": {
+       "empty": 115,
+       "refusal": 4,
+       "number_in_words": 76,
+       "placeholder": 0,
+       "non_numeric_answer": 30
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 1,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -1
+      }
+     },
+     "qwen-2.5-7b-instruct_no_retrieval": {
+      "summary": {
+       "empty": 459,
+       "refusal": 121,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 27
+      },
+      "independent": {
+       "empty": 459,
+       "refusal": 126,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 22
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 5,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -5
+      }
+     },
+     "qwen-2.5-7b-instruct_single_retrieval_e5": {
+      "summary": {
+       "empty": 785,
+       "refusal": 31,
+       "number_in_words": 1,
+       "placeholder": 0,
+       "non_numeric_answer": 4
+      },
+      "independent": {
+       "empty": 785,
+       "refusal": 31,
+       "number_in_words": 1,
+       "placeholder": 0,
+       "non_numeric_answer": 4
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      }
+     }
+    }
+   },
+   "ecommerce_test": {
+    "agreement_lower_count": 2006,
+    "unparsed_total": 2024,
+    "per_run": {
+     "deep_research_react": {
+      "summary": {
+       "empty": 0,
+       "refusal": 468,
+       "number_in_words": 4,
+       "placeholder": 0,
+       "non_numeric_answer": 120
+      },
+      "independent": {
+       "empty": 0,
+       "refusal": 476,
+       "number_in_words": 4,
+       "placeholder": 0,
+       "non_numeric_answer": 112
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 8,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -8
+      }
+     },
+     "deep_research_search_o1": {
+      "summary": {
+       "empty": 14,
+       "refusal": 270,
+       "number_in_words": 4,
+       "placeholder": 0,
+       "non_numeric_answer": 60
+      },
+      "independent": {
+       "empty": 14,
+       "refusal": 273,
+       "number_in_words": 4,
+       "placeholder": 0,
+       "non_numeric_answer": 57
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 3,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -3
+      }
+     },
+     "deep_research_search_r1": {
+      "summary": {
+       "empty": 43,
+       "refusal": 12,
+       "number_in_words": 70,
+       "placeholder": 0,
+       "non_numeric_answer": 26
+      },
+      "independent": {
+       "empty": 43,
+       "refusal": 12,
+       "number_in_words": 70,
+       "placeholder": 0,
+       "non_numeric_answer": 26
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 0,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 0
+      }
+     },
+     "qwen-2.5-7b-instruct_no_retrieval": {
+      "summary": {
+       "empty": 240,
+       "refusal": 115,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 28
+      },
+      "independent": {
+       "empty": 240,
+       "refusal": 121,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 22
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 6,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -6
+      }
+     },
+     "qwen-2.5-7b-instruct_single_retrieval_e5": {
+      "summary": {
+       "empty": 531,
+       "refusal": 15,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 4
+      },
+      "independent": {
+       "empty": 531,
+       "refusal": 16,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": 3
+      },
+      "difference_independent_minus_summary": {
+       "empty": 0,
+       "refusal": 1,
+       "number_in_words": 0,
+       "placeholder": 0,
+       "non_numeric_answer": -1
+      }
+     }
+    }
+   }
+  },
+  "extractor_cells_matched_under_the_second_reading": {
+   "wiki1_test": [],
+   "wiki2_test": [
+    {
+     "run": "deep_research_search_o1",
+     "extractor": "scale_aware_with_words",
+     "first_reading": {
+      "parsed": 1026,
+      "changed_values_vs_sealed": 8,
+      "sm_counts": {
+       "10.0": 220,
+       "20.0": 251,
+       "50.0": 366,
+       "90.0": 635
+      }
+     },
+     "second_reading_equals_summary": true
+    }
+   ],
+   "ecommerce_test": [
+    {
+     "run": "deep_research_react",
+     "extractor": "scale_aware_first",
+     "first_reading": {
+      "parsed": 308,
+      "changed_values_vs_sealed": 0,
+      "sm_counts": {
+       "10.0": 22,
+       "20.0": 35,
+       "50.0": 72,
+       "90.0": 155
+      }
+     },
+     "second_reading_equals_summary": true
+    },
+    {
+     "run": "deep_research_react",
+     "extractor": "scale_aware_with_words",
+     "first_reading": {
+      "parsed": 317,
+      "changed_values_vs_sealed": 9,
+      "sm_counts": {
+       "10.0": 22,
+       "20.0": 35,
+       "50.0": 72,
+       "90.0": 162
+      }
+     },
+     "second_reading_equals_summary": true
+    },
+    {
+     "run": "deep_research_react",
+     "parsed_format_first_reading": {
+      "parsed": 308,
+      "multiple_numbers": 46,
+      "scale_word_after_first": 0,
+      "scientific_after_first": 0,
+      "percent_sign": 15
+     },
+     "second_reading_equals_summary": true
+    }
+   ]
+  },
+  "number_in_words_outputs_full_list": {
+   "wiki2_test": {
+    "n_outputs": 91,
+    "n_distinct": 34,
+    "sha256": "4796e5ddae5134dec6127e591da770133110b8ea85b9e52cabb3f24d818236ad"
+   },
+   "ecommerce_test": {
+    "n_outputs": 78,
+    "n_distinct": 16,
+    "sha256": "78eb14f2117e73aa8b24f0bd4c3cf6076de4b5f95f82d0e869b373f2b72b9af2"
+   },
+   "note": "Raw output text withheld from the public release (TRQA asks readers not to reveal benchmark examples). Each list is replaced by its length, its number of distinct entries and the sha256 of json.dumps(list, ensure_ascii=False, sort_keys=True, separators=(',', ':')) in UTF-8. The full record is in the private handoff."
+  },
+  "extractor_cells": {
+   "wiki1_test": {
+    "deep_research_react": {
+     "sealed_first_number": {
+      "parsed": 120,
+      "em_count": 9
+     },
+     "last_number": {
+      "parsed": 120,
+      "em_count": 9
+     },
+     "scale_aware_first": {
+      "parsed": 120,
+      "em_count": 9
+     },
+     "scale_aware_with_words": {
+      "parsed": 121,
+      "em_count": 9
+     }
+    },
+    "deep_research_search_o1": {
+     "sealed_first_number": {
+      "parsed": 160,
+      "em_count": 19
+     },
+     "last_number": {
+      "parsed": 160,
+      "em_count": 19
+     },
+     "scale_aware_first": {
+      "parsed": 160,
+      "em_count": 19
+     },
+     "scale_aware_with_words": {
+      "parsed": 160,
+      "em_count": 19
+     }
+    },
+    "deep_research_search_r1": {
+     "sealed_first_number": {
+      "parsed": 145,
+      "em_count": 18
+     },
+     "last_number": {
+      "parsed": 145,
+      "em_count": 18
+     },
+     "scale_aware_first": {
+      "parsed": 145,
+      "em_count": 18
+     },
+     "scale_aware_with_words": {
+      "parsed": 145,
+      "em_count": 18
+     }
+    },
+    "qwen-2.5-7b-instruct_no_retrieval": {
+     "sealed_first_number": {
+      "parsed": 69,
+      "em_count": 4
+     },
+     "last_number": {
+      "parsed": 69,
+      "em_count": 4
+     },
+     "scale_aware_first": {
+      "parsed": 69,
+      "em_count": 4
+     },
+     "scale_aware_with_words": {
+      "parsed": 69,
+      "em_count": 4
+     }
+    },
+    "qwen-2.5-7b-instruct_single_retrieval_e5": {
+     "sealed_first_number": {
+      "parsed": 76,
+      "em_count": 6
+     },
+     "last_number": {
+      "parsed": 76,
+      "em_count": 6
+     },
+     "scale_aware_first": {
+      "parsed": 76,
+      "em_count": 6
+     },
+     "scale_aware_with_words": {
+      "parsed": 76,
+      "em_count": 6
+     }
+    }
+   },
+   "wiki2_test": {
+    "deep_research_react": {
+     "sealed_first_number": {
+      "parsed": 740,
+      "em_count": 67
+     },
+     "last_number": {
+      "parsed": 740,
+      "em_count": 66
+     },
+     "scale_aware_first": {
+      "parsed": 740,
+      "em_count": 67
+     },
+     "scale_aware_with_words": {
+      "parsed": 758,
+      "em_count": 68
+     }
+    },
+    "deep_research_search_o1": {
+     "sealed_first_number": {
+      "parsed": 1020,
+      "em_count": 77
+     },
+     "last_number": {
+      "parsed": 1020,
+      "em_count": 75
+     },
+     "scale_aware_first": {
+      "parsed": 1020,
+      "em_count": 77
+     },
+     "scale_aware_with_words": {
+      "parsed": 1026,
+      "em_count": 77
+     }
+    },
+    "deep_research_search_r1": {
+     "sealed_first_number": {
+      "parsed": 1033,
+      "em_count": 61
+     },
+     "last_number": {
+      "parsed": 1033,
+      "em_count": 61
+     },
+     "scale_aware_first": {
+      "parsed": 1033,
+      "em_count": 61
+     },
+     "scale_aware_with_words": {
+      "parsed": 1109,
+      "em_count": 70
+     }
+    },
+    "qwen-2.5-7b-instruct_no_retrieval": {
+     "sealed_first_number": {
+      "parsed": 651,
+      "em_count": 31
+     },
+     "last_number": {
+      "parsed": 651,
+      "em_count": 30
+     },
+     "scale_aware_first": {
+      "parsed": 651,
+      "em_count": 31
+     },
+     "scale_aware_with_words": {
+      "parsed": 651,
+      "em_count": 31
+     }
+    },
+    "qwen-2.5-7b-instruct_single_retrieval_e5": {
+     "sealed_first_number": {
+      "parsed": 437,
+      "em_count": 43
+     },
+     "last_number": {
+      "parsed": 437,
+      "em_count": 43
+     },
+     "scale_aware_first": {
+      "parsed": 437,
+      "em_count": 43
+     },
+     "scale_aware_with_words": {
+      "parsed": 438,
+      "em_count": 43
+     }
+    }
+   },
+   "ecommerce_test": {
+    "deep_research_react": {
+     "sealed_first_number": {
+      "parsed": 308,
+      "em_count": 8
+     },
+     "last_number": {
+      "parsed": 308,
+      "em_count": 6
+     },
+     "scale_aware_first": {
+      "parsed": 308,
+      "em_count": 8
+     },
+     "scale_aware_with_words": {
+      "parsed": 317,
+      "em_count": 8
+     }
+    },
+    "deep_research_search_o1": {
+     "sealed_first_number": {
+      "parsed": 552,
+      "em_count": 14
+     },
+     "last_number": {
+      "parsed": 552,
+      "em_count": 13
+     },
+     "scale_aware_first": {
+      "parsed": 552,
+      "em_count": 14
+     },
+     "scale_aware_with_words": {
+      "parsed": 558,
+      "em_count": 14
+     }
+    },
+    "deep_research_search_r1": {
+     "sealed_first_number": {
+      "parsed": 749,
+      "em_count": 23
+     },
+     "last_number": {
+      "parsed": 749,
+      "em_count": 23
+     },
+     "scale_aware_first": {
+      "parsed": 749,
+      "em_count": 23
+     },
+     "scale_aware_with_words": {
+      "parsed": 819,
+      "em_count": 24
+     }
+    },
+    "qwen-2.5-7b-instruct_no_retrieval": {
+     "sealed_first_number": {
+      "parsed": 517,
+      "em_count": 9
+     },
+     "last_number": {
+      "parsed": 517,
+      "em_count": 9
+     },
+     "scale_aware_first": {
+      "parsed": 517,
+      "em_count": 9
+     },
+     "scale_aware_with_words": {
+      "parsed": 517,
+      "em_count": 9
+     }
+    },
+    "qwen-2.5-7b-instruct_single_retrieval_e5": {
+     "sealed_first_number": {
+      "parsed": 350,
+      "em_count": 14
+     },
+     "last_number": {
+      "parsed": 350,
+      "em_count": 14
+     },
+     "scale_aware_first": {
+      "parsed": 350,
+      "em_count": 14
+     },
+     "scale_aware_with_words": {
+      "parsed": 350,
+      "em_count": 14
+     }
+    }
+   }
+  },
+  "rankings_that_move": {
+   "wiki1_test": [
+    {
+     "extractor": "scale_aware_first",
+     "ranking": "all_five/10.0"
+    },
+    {
+     "extractor": "scale_aware_with_words",
+     "ranking": "all_five/10.0"
+    }
+   ],
+   "wiki2_test": [
+    {
+     "extractor": "scale_aware_with_words",
+     "ranking": "agents/em"
+    },
+    {
+     "extractor": "scale_aware_with_words",
+     "ranking": "all_five/em"
+    },
+    {
+     "extractor": "scale_aware_with_words",
+     "ranking": "agents/50.0"
+    },
+    {
+     "extractor": "scale_aware_with_words",
+     "ranking": "all_five/50.0"
+    }
+   ],
+   "ecommerce_test": [
+    {
+     "extractor": "last_number",
+     "ranking": "all_five/em"
+    },
+    {
+     "extractor": "last_number",
+     "ranking": "all_five/10.0"
+    }
+   ]
+  }
+ },
+ "seconds": 49.1,
+ "public_copy_of": {
+  "record": "results/amendment-4-validation.json",
+  "sha256": "8bf2470b284a08a82fc8441d0b92c2f55a53043c705a95b49ad8a0675d5ac897",
+  "replaced": "/recomputed/number_in_words_outputs_full_list"
+ }
+}

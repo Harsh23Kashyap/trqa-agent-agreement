@@ -1,0 +1,985 @@
+{
+ "label": "separately implemented local validation",
+ "validator": "validate/validate_extension.py",
+ "run": "rerun2",
+ "inputs": {
+  "results/extension/rerun2/summary.json": "0ab3a93caeb2c131e33563f6facd25f7a3e5d69748626e08e92ec875043664c6",
+  "private/runs/rerun2/per_query.jsonl": "5cae1f03dfa074d5e4b13252069744dfc093832d134f6fd0b02e0e3c493368b7",
+  "private/data/trqa_results/wiki2_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl": "9131063a5bcdace228659e2ac39f7508e3c8c104e6646feda334b48404ad9589",
+  "private/data/trqa_results/wiki2_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl": "518dd604b0b68d88a543282f47afd7f420ddd17cf0f99713234082537d9234fa",
+  "private/data/trqa_results/wiki2_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl": "1cbbbe838a6e7ab87e37058c95587b9fdd9b69d0b1b750cba2fa19b021808668",
+  "private/data/trqa_results/wiki2_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl": "c3464fdb03f2350254e7b30a8e63e6e29d572bdd778e9e751030578124ac8cc2",
+  "private/data/trqa_results/wiki2_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl": "1b6322d0bdd2ac94a25f2014daff9272b119ac1de31d04f016f3aab71e61a6e7"
+ },
+ "definitions": "PROTOCOL.md Methods 1 to 4 and Secondary measures 1 to 7; TRQA metric: first number, commas removed, 3-decimal rounding, EM equality, SMx absolute error within x% of gold",
+ "bootstrap_tolerance": "interval bounds within 1e-09 of the run when redrawn from numpy default_rng at the protocol seed (same stream), and within 0.01 when drawn from an independent Philox stream at seed + 1000; 10000 resamples per seed; point estimates, counts and Clopper-Pearson bounds within 1e-9 or exact",
+ "passed": true,
+ "n_checks": 120,
+ "n_failed": 0,
+ "checks": [
+  {
+   "name": "input hash deep_research_react",
+   "ok": true,
+   "detail": "recomputed '9131063a5bcdace228659e2ac39f7508e3c8c104e6646feda334b48404ad9589', run '9131063a5bcdace228659e2ac39f7508e3c8c104e6646feda334b48404ad9589'"
+  },
+  {
+   "name": "input hash deep_research_search_o1",
+   "ok": true,
+   "detail": "recomputed '518dd604b0b68d88a543282f47afd7f420ddd17cf0f99713234082537d9234fa', run '518dd604b0b68d88a543282f47afd7f420ddd17cf0f99713234082537d9234fa'"
+  },
+  {
+   "name": "input hash deep_research_search_r1",
+   "ok": true,
+   "detail": "recomputed '1cbbbe838a6e7ab87e37058c95587b9fdd9b69d0b1b750cba2fa19b021808668', run '1cbbbe838a6e7ab87e37058c95587b9fdd9b69d0b1b750cba2fa19b021808668'"
+  },
+  {
+   "name": "input hash qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "recomputed 'c3464fdb03f2350254e7b30a8e63e6e29d572bdd778e9e751030578124ac8cc2', run 'c3464fdb03f2350254e7b30a8e63e6e29d572bdd778e9e751030578124ac8cc2'"
+  },
+  {
+   "name": "input hash qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "recomputed '1b6322d0bdd2ac94a25f2014daff9272b119ac1de31d04f016f3aab71e61a6e7', run '1b6322d0bdd2ac94a25f2014daff9272b119ac1de31d04f016f3aab71e61a6e7'"
+  },
+  {
+   "name": "no duplicate qids in deep_research_react",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "no duplicate qids in deep_research_search_o1",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "no duplicate qids in deep_research_search_r1",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "no duplicate qids in qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "no duplicate qids in qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "cohort size equals summary n",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "cohort equals union (no run drops a query)",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "gold answer identical across the 5 runs",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "EM recomputation equals stored exact_match (deep_research_react)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "SM10/20/50/90 recomputation equals stored soft_matches (deep_research_react)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "EM recomputation equals stored exact_match (deep_research_search_o1)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "SM10/20/50/90 recomputation equals stored soft_matches (deep_research_search_o1)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "EM recomputation equals stored exact_match (deep_research_search_r1)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "SM10/20/50/90 recomputation equals stored soft_matches (deep_research_search_r1)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "EM recomputation equals stored exact_match (qwen-2.5-7b-instruct_no_retrieval)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "SM10/20/50/90 recomputation equals stored soft_matches (qwen-2.5-7b-instruct_no_retrieval)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "EM recomputation equals stored exact_match (qwen-2.5-7b-instruct_single_retrieval_e5)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "SM10/20/50/90 recomputation equals stored soft_matches (qwen-2.5-7b-instruct_single_retrieval_e5)",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "per-query row count equals cohort",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "per-query qids in sorted cohort order",
+   "ok": true,
+   "detail": "recomputed count 1258, run count 1258; identical ordered lists; canonical list SHA-256 424593af812fa2f942b86feeea99ec74ede01787646a02a000368dbf5808ef4c; identifiers withheld in this publication copy",
+   "publication_redaction": {
+    "count_each": 1258,
+    "canonical_list_sha256": "424593af812fa2f942b86feeea99ec74ede01787646a02a000368dbf5808ef4c",
+    "original_detail_sha256": "1bd9c651a5b2f885db83a7b1df2288e6103d16d51a2593f51f4cd1899348f5e4"
+   }
+  },
+  {
+   "name": "per-query fields",
+   "ok": true,
+   "detail": "recomputed [('agreement', 'control', 'correct', 'qid')], run [('agreement', 'control', 'correct', 'qid')]"
+  },
+  {
+   "name": "per-query agreement equals recomputed k",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "per-query control equals recomputed c",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "per-query correct equals stored Search-o1 EM",
+   "ok": true,
+   "detail": "recomputed 0, run 0"
+  },
+  {
+   "name": "Search-o1 correct count",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "AUROC(k) point estimate",
+   "ok": true,
+   "detail": "recomputed 0.6934855999208243, run 0.6934855999208243, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC(c) point estimate",
+   "ok": true,
+   "detail": "recomputed 0.6152006334055445, run 0.6152006334055445, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC difference point estimate",
+   "ok": true,
+   "detail": "recomputed 0.07828496651527972, run 0.07828496651527972, tolerance 1e-12"
+  },
+  {
+   "name": "identity: auroc_diff = auroc_agreement - auroc_control",
+   "ok": true,
+   "detail": "recomputed 0.07828496651527972, run 0.07828496651527972, tolerance 1e-12"
+  },
+  {
+   "name": "agreement_by_label table",
+   "ok": true,
+   "detail": "recomputed {'0': [31, 905], '1': [28, 214], '2': [18, 62]}, run {'0': [31, 905], '1': [28, 214], '2': [18, 62]}"
+  },
+  {
+   "name": "identity: agreement_by_label sums to n",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "identity: agreement_by_label correct column sums to correct",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "control_by_label table",
+   "ok": true,
+   "detail": "recomputed {'0': [53, 1080], '1': [19, 96], '2': [5, 5]}, run {'0': [53, 1080], '1': [19, 96], '2': [5, 5]}"
+  },
+  {
+   "name": "identity: control_by_label sums to n",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "identity: control_by_label correct column sums to correct",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "floors.correct_with_k_ne_c",
+   "ok": true,
+   "detail": "recomputed 40, run 40"
+  },
+  {
+   "name": "floors.correct",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "floors.positive_floor_30_met",
+   "ok": true,
+   "detail": "recomputed True, run True"
+  },
+  {
+   "name": "floors.discordant_floor_20_met",
+   "ok": true,
+   "detail": "recomputed True, run True"
+  },
+  {
+   "name": "AUROC(k) by explicit pairwise count equals the tally",
+   "ok": true,
+   "detail": "recomputed 0.6934855999208243, run 0.6934855999208243, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC(k) by mid-rank Mann-Whitney equals the tally",
+   "ok": true,
+   "detail": "recomputed 0.6934855999208243, run 0.6934855999208243, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC(c) by explicit pairwise count equals the tally",
+   "ok": true,
+   "detail": "recomputed 0.6152006334055445, run 0.6152006334055445, tolerance 1e-12"
+  },
+  {
+   "name": "AUROC(c) by mid-rank Mann-Whitney equals the tally",
+   "ok": true,
+   "detail": "recomputed 0.6152006334055445, run 0.6152006334055445, tolerance 1e-12"
+  },
+  {
+   "name": "bootstrap seeds reported",
+   "ok": true,
+   "detail": "recomputed ['1', '2', '3', '4', '5'], run ['1', '2', '3', '4', '5']"
+  },
+  {
+   "name": "bootstrap bounds: seeded-stream recomputation reproduces every run bound",
+   "ok": true,
+   "detail": "largest bound difference 1.11e-16, tolerance 1e-09 (numpy default_rng at the protocol seed, 10000 resamples, same stream as the run)"
+  },
+  {
+   "name": "bootstrap bounds: independent Philox stream agrees within tolerance",
+   "ok": true,
+   "detail": "largest bound difference 0.0025, tolerance 0.01 (Philox at seed + 1000, 10000 resamples, no draws shared with the run)"
+  },
+  {
+   "name": "H1 decision under the independent stream (all 5 seeds)",
+   "ok": true,
+   "detail": "recomputed True, run True"
+  },
+  {
+   "name": "H2 decision under the independent stream (all 5 seeds)",
+   "ok": true,
+   "detail": "recomputed True, run True"
+  },
+  {
+   "name": "summary seed-1 intervals equal ci95_by_seed['1']",
+   "ok": true,
+   "detail": "recomputed [[0.6330862036988153, 0.7531392113077898], [0.5638027637120702, 0.6700556244416099], [0.012939028271900266, 0.1443641384369636]], run [[0.6330862036988153, 0.7531392113077898], [0.5638027637120702, 0.6700556244416099], [0.012939028271900266, 0.1443641384369636]]"
+  },
+  {
+   "name": "seed_spread_max equals largest bound change from seed 1",
+   "ok": true,
+   "detail": "recomputed 0.002045004475420298, run 0.002045004475420298, tolerance 1e-12"
+  },
+  {
+   "name": "H1 decision (lower bound above 0.5, all 5 seeds)",
+   "ok": true,
+   "detail": "recomputed True, run True"
+  },
+  {
+   "name": "H2 decision (difference lower bound above 0, all 5 seeds)",
+   "ok": true,
+   "detail": "recomputed True, run True"
+  },
+  {
+   "name": "fallback k>=1 answered",
+   "ok": true,
+   "detail": "recomputed 322, run 322"
+  },
+  {
+   "name": "fallback k>=1 n",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "fallback k>=1 correct_among_answered",
+   "ok": true,
+   "detail": "recomputed 46, run 46"
+  },
+  {
+   "name": "fallback k>=1 correct_total",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "fallback k>=1 coverage",
+   "ok": true,
+   "detail": "recomputed 0.2559618441971383, run 0.2559618441971383, tolerance 1e-12"
+  },
+  {
+   "name": "fallback k>=1 accuracy_answered",
+   "ok": true,
+   "detail": "recomputed 0.14285714285714285, run 0.14285714285714285, tolerance 1e-12"
+  },
+  {
+   "name": "fallback k>=1 recall_of_correct",
+   "ok": true,
+   "detail": "recomputed 0.5974025974025974, run 0.5974025974025974, tolerance 1e-12"
+  },
+  {
+   "name": "fallback abstained",
+   "ok": true,
+   "detail": "recomputed 936, run 936"
+  },
+  {
+   "name": "fallback correct_among_abstained",
+   "ok": true,
+   "detail": "recomputed 31, run 31"
+  },
+  {
+   "name": "fallback overall_accuracy",
+   "ok": true,
+   "detail": "recomputed 0.06120826709062003, run 0.06120826709062003, tolerance 1e-12"
+  },
+  {
+   "name": "fallback accuracy_answered_cp95 (Clopper-Pearson)",
+   "ok": true,
+   "detail": "recomputed [0.10652498900313663, 0.18591646008022672], run [0.10652498900313664, 0.18591646008022672]"
+  },
+  {
+   "name": "fallback accuracy_abstained_cp95 (Clopper-Pearson)",
+   "ok": true,
+   "detail": "recomputed [0.022611921180045357, 0.04668311871761655], run [0.022611921180045357, 0.04668311871761655]"
+  },
+  {
+   "name": "fallback overall_accuracy_cp95 (Clopper-Pearson)",
+   "ok": true,
+   "detail": "recomputed [0.04860304015294064, 0.07590907518319367], run [0.048603040152940646, 0.07590907518319367]"
+  },
+  {
+   "name": "split-half threshold chosen on half 0",
+   "ok": true,
+   "detail": "recomputed 1, run 1"
+  },
+  {
+   "name": "split-half half 0 answered",
+   "ok": true,
+   "detail": "recomputed 153, run 153"
+  },
+  {
+   "name": "split-half half 0 n",
+   "ok": true,
+   "detail": "recomputed 640, run 640"
+  },
+  {
+   "name": "split-half half 0 correct_among_answered",
+   "ok": true,
+   "detail": "recomputed 25, run 25"
+  },
+  {
+   "name": "split-half half 0 correct_total",
+   "ok": true,
+   "detail": "recomputed 39, run 39"
+  },
+  {
+   "name": "split-half half 0 Clopper-Pearson",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split-half half 1 answered",
+   "ok": true,
+   "detail": "recomputed 169, run 169"
+  },
+  {
+   "name": "split-half half 1 n",
+   "ok": true,
+   "detail": "recomputed 618, run 618"
+  },
+  {
+   "name": "split-half half 1 correct_among_answered",
+   "ok": true,
+   "detail": "recomputed 21, run 21"
+  },
+  {
+   "name": "split-half half 1 correct_total",
+   "ok": true,
+   "detail": "recomputed 38, run 38"
+  },
+  {
+   "name": "split-half half 1 Clopper-Pearson",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: half sizes sum to n",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "each-agent-as-target correct (deep_research_react)",
+   "ok": true,
+   "detail": "recomputed 67, run 67"
+  },
+  {
+   "name": "each-agent-as-target AUROC (deep_research_react)",
+   "ok": true,
+   "detail": "recomputed 0.7062107598030001, run 0.7062107598030001, tolerance 1e-12"
+  },
+  {
+   "name": "each-agent-as-target correct (deep_research_search_o1)",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "each-agent-as-target AUROC (deep_research_search_o1)",
+   "ok": true,
+   "detail": "recomputed 0.6934855999208243, run 0.6934855999208243, tolerance 1e-12"
+  },
+  {
+   "name": "each-agent-as-target correct (deep_research_search_r1)",
+   "ok": true,
+   "detail": "recomputed 61, run 61"
+  },
+  {
+   "name": "each-agent-as-target AUROC (deep_research_search_r1)",
+   "ok": true,
+   "detail": "recomputed 0.7032403412903845, run 0.7032403412903845, tolerance 1e-12"
+  },
+  {
+   "name": "identity: Search-o1 entry equals primary AUROC",
+   "ok": true,
+   "detail": "recomputed 0.6934855999208243, run 0.6934855999208243, tolerance 1e-12"
+  },
+  {
+   "name": "gold recall reference n_with_recall",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "gold recall reference AUROC(entity_recall)",
+   "ok": true,
+   "detail": "recomputed 0.6662147171206705, run 0.6662147171206705, tolerance 1e-12"
+  },
+  {
+   "name": "gold recall reference AUROC(agreement)",
+   "ok": true,
+   "detail": "recomputed 0.7032403412903845, run 0.7032403412903845, tolerance 1e-12"
+  },
+  {
+   "name": "gold recall difference interval: seeded stream reproduces the run",
+   "ok": true,
+   "detail": "recomputed [-0.051971870597833016, 0.12653976774210612], run [-0.051971870597833, 0.12653976774210612]"
+  },
+  {
+   "name": "gold recall difference interval: independent stream within tolerance",
+   "ok": true,
+   "detail": "recomputed [-0.05192527789751421, 0.12824598086211345], run [-0.051971870597833, 0.12653976774210612]"
+  },
+  {
+   "name": "gold recall difference interval includes 0 (same decision, independent stream)",
+   "ok": true,
+   "detail": "recomputed True, run True"
+  },
+  {
+   "name": "stratum small_integer_0_to_100 n",
+   "ok": true,
+   "detail": "recomputed 767, run 767"
+  },
+  {
+   "name": "stratum small_integer_0_to_100 correct",
+   "ok": true,
+   "detail": "recomputed 40, run 40"
+  },
+  {
+   "name": "stratum small_integer_0_to_100 AUROC",
+   "ok": true,
+   "detail": "recomputed 0.5549002751031636, run 0.5549002751031636, tolerance 1e-12"
+  },
+  {
+   "name": "stratum other n",
+   "ok": true,
+   "detail": "recomputed 491, run 491"
+  },
+  {
+   "name": "stratum other correct",
+   "ok": true,
+   "detail": "recomputed 37, run 37"
+  },
+  {
+   "name": "stratum other AUROC",
+   "ok": true,
+   "detail": "recomputed 0.8507262769377307, run 0.8507262769377307, tolerance 1e-12"
+  },
+  {
+   "name": "identity: strata sum to n",
+   "ok": true,
+   "detail": "recomputed 1258, run 1258"
+  },
+  {
+   "name": "majority selection correct",
+   "ok": true,
+   "detail": "recomputed 79, run 79"
+  },
+  {
+   "name": "majority selection target alone",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "replay deep_research_react em_count",
+   "ok": true,
+   "detail": "recomputed 67, run 67"
+  },
+  {
+   "name": "replay deep_research_react cell values",
+   "ok": true,
+   "detail": "recomputed {'em': 5.33, '10.0': 15.42, '20.0': 16.38, '50.0': 23.85, '90.0': 38.55}, run {'em': 5.33, '10.0': 15.42, '20.0': 16.38, '50.0': 23.85, '90.0': 38.55}"
+  },
+  {
+   "name": "replay deep_research_react cells_off",
+   "ok": true,
+   "detail": "recomputed ['em', '20.0', '50.0'], run ['em', '20.0', '50.0']"
+  },
+  {
+   "name": "replay deep_research_search_o1 em_count",
+   "ok": true,
+   "detail": "recomputed 77, run 77"
+  },
+  {
+   "name": "replay deep_research_search_o1 cell values",
+   "ok": true,
+   "detail": "recomputed {'em': 6.12, '10.0': 17.49, '20.0': 19.95, '50.0': 29.09, '90.0': 50.32}, run {'em': 6.12, '10.0': 17.49, '20.0': 19.95, '50.0': 29.09, '90.0': 50.32}"
+  },
+  {
+   "name": "replay deep_research_search_o1 cells_off",
+   "ok": true,
+   "detail": "recomputed ['10.0', '90.0'], run ['10.0', '90.0']"
+  },
+  {
+   "name": "replay deep_research_search_r1 em_count",
+   "ok": true,
+   "detail": "recomputed 61, run 61"
+  },
+  {
+   "name": "replay deep_research_search_r1 cell values",
+   "ok": true,
+   "detail": "recomputed {'em': 4.85, '10.0': 14.47, '20.0': 16.53, '50.0': 26.23, '90.0': 55.25}, run {'em': 4.85, '10.0': 14.47, '20.0': 16.53, '50.0': 26.23, '90.0': 55.25}"
+  },
+  {
+   "name": "replay deep_research_search_r1 cells_off",
+   "ok": true,
+   "detail": "recomputed [], run []"
+  },
+  {
+   "name": "seal hash PROTOCOL.md",
+   "ok": true,
+   "detail": "e0588142e36f072567e4bae8c0e1fbf29f6e69917c2be3b269c1135fbbcbe762"
+  },
+  {
+   "name": "seal hash environment/inputs.sha256",
+   "ok": true,
+   "detail": "4998cc6782d3d754db648a2df40ca4fb4c90a45390d1bcb350fcfc9065c91d59"
+  },
+  {
+   "name": "seal hash environment/pyproject.toml",
+   "ok": true,
+   "detail": "bbc88a72b3ff405c4a30e3452c5754a58eda0c642c51af9667ddfcf3e545f4f4"
+  },
+  {
+   "name": "seal hash environment/uv.lock",
+   "ok": true,
+   "detail": "ad70c98245ce5c89c4b9ef853870ae91c8b92c320ca560628e8ccd7926c6c7e7"
+  },
+  {
+   "name": "seal hash scripts/run_extension.py",
+   "ok": true,
+   "detail": "b81da475d21b1647fc891c941aaacacdbea24cd08694ead1a209602d0b36e5b2"
+  },
+  {
+   "name": "seal hash src/trqa_score.py",
+   "ok": true,
+   "detail": "f6ca2b521a8bee0e45b10cd49079f7e3738f639c365bac38ffe52bee704a3706"
+  },
+  {
+   "name": "seal hash tests/test_trqa_score.py",
+   "ok": true,
+   "detail": "ca24dfe700c721e32a1694b320b1bf4ca055ea69ed23c276cfe94664ab5621e4"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two per-query rows",
+   "rejected": true,
+   "failed_checks": [
+    "per-query qids in sorted cohort order",
+    "per-query agreement equals recomputed k"
+   ]
+  },
+  {
+   "name": "reorder: swap agreement scores between two queries",
+   "rejected": true,
+   "failed_checks": [
+    "per-query agreement equals recomputed k"
+   ]
+  },
+  {
+   "name": "reorder: swap two lines of the raw Search-o1 file",
+   "rejected": true,
+   "failed_checks": [
+    "input hash deep_research_search_o1"
+   ]
+  },
+  {
+   "name": "score change: AUROC(k) +0.001 in summary",
+   "rejected": true,
+   "failed_checks": [
+    "AUROC(k) point estimate",
+    "identity: auroc_diff = auroc_agreement - auroc_control",
+    "identity: Search-o1 entry equals primary AUROC"
+   ]
+  },
+  {
+   "name": "score change: difference lower bound +0.02 (seed 1)",
+   "rejected": true,
+   "failed_checks": [
+    "bootstrap bounds: seeded-stream recomputation reproduces every run bound",
+    "bootstrap bounds: independent Philox stream agrees within tolerance",
+    "seed_spread_max equals largest bound change from seed 1"
+   ]
+  },
+  {
+   "name": "score change: one control count 0 -> 1 in per-query file",
+   "rejected": true,
+   "failed_checks": [
+    "per-query control equals recomputed c"
+   ]
+  },
+  {
+   "name": "membership change: drop one per-query row",
+   "rejected": true,
+   "failed_checks": [
+    "per-query row count equals cohort",
+    "per-query qids in sorted cohort order"
+   ]
+  },
+  {
+   "name": "membership change: rename one per-query qid",
+   "rejected": true,
+   "failed_checks": [
+    "per-query qids in sorted cohort order"
+   ]
+  },
+  {
+   "name": "label flip: one correct answer marked wrong",
+   "rejected": true,
+   "failed_checks": [
+    "per-query correct equals stored Search-o1 EM"
+   ]
+  },
+  {
+   "name": "count change: correct_with_k_ne_c +1",
+   "rejected": true,
+   "failed_checks": [
+    "floors.correct_with_k_ne_c"
+   ]
+  },
+  {
+   "name": "count change: fallback answered +1",
+   "rejected": true,
+   "failed_checks": [
+    "fallback k>=1 answered"
+   ]
+  },
+  {
+   "name": "raw input change: one Search-o1 prediction edited",
+   "rejected": true,
+   "failed_checks": [
+    "input hash deep_research_search_o1",
+    "SM10/20/50/90 recomputation equals stored soft_matches (deep_research_search_o1)"
+   ]
+  },
+  {
+   "name": "raw label flip: one stored Search-o1 exact_match flipped",
+   "rejected": true,
+   "failed_checks": [
+    "input hash deep_research_search_o1",
+    "EM recomputation equals stored exact_match (deep_research_search_o1)",
+    "per-query correct equals stored Search-o1 EM",
+    "Search-o1 correct count",
+    "AUROC(k) point estimate",
+    "AUROC(c) point estimate"
+   ]
+  },
+  {
+   "name": "reorder: reverse the whole per-query file",
+   "rejected": true,
+   "failed_checks": [
+    "per-query qids in sorted cohort order",
+    "per-query agreement equals recomputed k",
+    "per-query control equals recomputed c",
+    "per-query correct equals stored Search-o1 EM"
+   ]
+  },
+  {
+   "name": "membership change: duplicate one per-query row",
+   "rejected": true,
+   "failed_checks": [
+    "per-query row count equals cohort",
+    "per-query qids in sorted cohort order"
+   ]
+  },
+  {
+   "name": "membership change: drop one query from the raw ReAct file",
+   "rejected": true,
+   "failed_checks": [
+    "input hash deep_research_react",
+    "cohort size equals summary n",
+    "cohort equals union (no run drops a query)",
+    "per-query row count equals cohort",
+    "per-query qids in sorted cohort order",
+    "AUROC(k) point estimate"
+   ]
+  },
+  {
+   "name": "label flip: one wrong answer marked correct",
+   "rejected": true,
+   "failed_checks": [
+    "per-query correct equals stored Search-o1 EM"
+   ]
+  },
+  {
+   "name": "score change: AUROC(c) -0.001 in summary",
+   "rejected": true,
+   "failed_checks": [
+    "AUROC(c) point estimate",
+    "identity: auroc_diff = auroc_agreement - auroc_control"
+   ]
+  },
+  {
+   "name": "score change: agreement upper bound -0.005 (seed 3, below the independent tolerance)",
+   "rejected": true,
+   "failed_checks": [
+    "bootstrap bounds: seeded-stream recomputation reproduces every run bound",
+    "seed_spread_max equals largest bound change from seed 1"
+   ]
+  },
+  {
+   "name": "count change: Search-o1 correct +1 in summary",
+   "rejected": true,
+   "failed_checks": [
+    "Search-o1 correct count"
+   ]
+  },
+  {
+   "name": "count change: split-half tested answered +1",
+   "rejected": true,
+   "failed_checks": [
+    "split-half half 1 answered"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "auroc_agreement": 0.6934855999208243,
+   "auroc_diff": 0.07828496651527972
+  },
+  "n": 1258,
+  "correct": 77,
+  "auroc_agreement": 0.6934855999208243,
+  "auroc_control": 0.6152006334055445,
+  "auroc_diff": 0.07828496651527972,
+  "ci95_by_seed_seeded_stream": {
+   "1": {
+    "agreement": [
+     0.6330862036988153,
+     0.7531392113077898
+    ],
+    "control": [
+     0.5638027637120702,
+     0.6700556244416099
+    ],
+    "diff": [
+     0.012939028271900266,
+     0.1443641384369636
+    ]
+   },
+   "2": {
+    "agreement": [
+     0.634322234398901,
+     0.7516391699931517
+    ],
+    "control": [
+     0.5623437666165158,
+     0.6688947045428347
+    ],
+    "diff": [
+     0.01259804997301673,
+     0.14247872604305653
+    ]
+   },
+   "3": {
+    "agreement": [
+     0.6328698745190645,
+     0.7517308793557645
+    ],
+    "control": [
+     0.5628308492883156,
+     0.6697260079221901
+    ],
+    "diff": [
+     0.013113228583805363,
+     0.14325836977052284
+    ]
+   },
+   "4": {
+    "agreement": [
+     0.6333075773329986,
+     0.7514154695831103
+    ],
+    "control": [
+     0.5643494178322882,
+     0.669959552433907
+    ],
+    "diff": [
+     0.013098027367537969,
+     0.1435450644682066
+    ]
+   },
+   "5": {
+    "agreement": [
+     0.6331468563548671,
+     0.753067222077211
+    ],
+    "control": [
+     0.5626842571242097,
+     0.6701934876021414
+    ],
+    "diff": [
+     0.010894023796479945,
+     0.1447857419658427
+    ]
+   }
+  },
+  "ci95_by_seed_independent_stream": {
+   "1": {
+    "agreement": [
+     0.6340057560690142,
+     0.7509046387638446
+    ],
+    "control": [
+     0.5631066454912609,
+     0.669548136423199
+    ],
+    "diff": [
+     0.012370588262751682,
+     0.14394515356072432
+    ]
+   },
+   "2": {
+    "agreement": [
+     0.6340725296211981,
+     0.7513329784249502
+    ],
+    "control": [
+     0.5624359942828457,
+     0.6690438087375997
+    ],
+    "diff": [
+     0.014177376497778572,
+     0.14325226072861788
+    ]
+   },
+   "3": {
+    "agreement": [
+     0.6339272123698748,
+     0.7516580302499105
+    ],
+    "control": [
+     0.5629019912573298,
+     0.6693994787002209
+    ],
+    "diff": [
+     0.012525499608536925,
+     0.14429027247216566
+    ]
+   },
+   "4": {
+    "agreement": [
+     0.634420912838043,
+     0.7522680184897749
+    ],
+    "control": [
+     0.5641385852054057,
+     0.6711230440695282
+    ],
+    "diff": [
+     0.011296145204413318,
+     0.1416193720439025
+    ]
+   },
+   "5": {
+    "agreement": [
+     0.6349456713542293,
+     0.7536079319180582
+    ],
+    "control": [
+     0.5633261444337978,
+     0.6694536379594339
+    ],
+    "diff": [
+     0.013435783569769887,
+     0.14567026125535334
+    ]
+   }
+  },
+  "bootstrap_bound_gap": {
+   "seeded_stream": 1.1102230246251565e-16,
+   "independent_stream": 0.0025417597732899193
+  },
+  "H1_supported": true,
+  "H2_supported": true,
+  "target_met": true,
+  "fallback_k_ge_1": {
+   "answered": 322,
+   "correct_among_answered": 46,
+   "abstained": 936,
+   "correct_among_abstained": 31
+  },
+  "split_half": {
+   "chosen": 1,
+   "half_1_answered": 169,
+   "half_1_correct": 21
+  },
+  "gold_recall_reference": {
+   "auroc_entity_recall": 0.6662147171206705,
+   "auroc_agreement": 0.7032403412903845,
+   "diff_ci95": [
+    -0.051971870597833016,
+    0.12653976774210612
+   ],
+   "diff_ci95_independent_stream": [
+    -0.05192527789751421,
+    0.12824598086211345
+   ]
+  },
+  "replay_cells_exact_of_15": 10
+ },
+ "not_validated": "whether fresh agent runs would agree in the same way; the release holds one run per agent"
+}

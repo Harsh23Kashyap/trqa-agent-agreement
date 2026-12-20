@@ -1,0 +1,8 @@
+{"event": "start", "run": "a2-ecommerce-rerun", "split": "ecommerce_test", "t": "2026-12-10T03:16:00"}
+{"event": "loaded", "n_common": 900, "per_run_ids": {"deep_research_react": 900, "deep_research_search_o1": 900, "deep_research_search_r1": 900, "qwen-2.5-7b-instruct_no_retrieval": 900, "qwen-2.5-7b-instruct_single_retrieval_e5": 900}}
+{"event": "search_o1_query_bootstrap_done", "seconds": 51.54}
+{"event": "search_o1_cluster_bootstrap_done", "seconds": 80.17}
+{"event": "pooled_targets_query_bootstrap_done", "seconds": 171.07}
+{"event": "pooled_targets_cluster_bootstrap_done", "seconds": 229.44}
+{"event": "permutation_null_done", "seconds": 241.26}
+{"event": "done", "seconds": 241.36}

@@ -1,0 +1,7 @@
+{"event": "start", "run": "a4-category", "t": "2026-12-11T22:58:08"}
+{"event": "query_bootstrap_done", "seconds": 10.34}
+{"event": "category_bootstrap_done", "seconds": 20.69}
+{"event": "loco_done", "seconds": 20.7}
+{"event": "permutations_done", "seconds": 78.35}
+{"event": "extractor_audit_done", "seconds": 78.7}
+{"event": "done", "seconds": 78.7}

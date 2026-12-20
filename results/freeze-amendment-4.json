@@ -1,0 +1,20 @@
+{
+ "label": "amendment-4",
+ "sealed_at": "2026-12-11T22:58:03+0530",
+ "files": {
+  "AMENDMENT-4.md": "adab3e9039213438dd8b6b839309f878b185336e15a3aa598c6a75bb448e6217",
+  "environment/amendment-4-decisions.json": "cfd4f0bd932ad066782fc47104db354c0375bbd79119fb0b03f5d9885b8f0f15",
+  "environment/inputs-ecommerce.sha256": "c81fb5a9a6f41744bd8e2be5f248777827d56399d0ad48809580f66994e60288",
+  "environment/inputs.sha256": "4998cc6782d3d754db648a2df40ca4fb4c90a45390d1bcb350fcfc9065c91d59",
+  "environment/table5-printed.json": "10e77a1779a8be451f69627386c6f529d237126637e90b27602da81138c24fa0",
+  "environment/uv.lock": "ad70c98245ce5c89c4b9ef853870ae91c8b92c320ca560628e8ccd7926c6c7e7",
+  "scripts/run_amendment.py": "4e4f15154e08a672d4981fa15eed1362bffba06d97ac196cb65ea6a773d01043",
+  "scripts/run_amendment2.py": "c52799fab8203a16179b66e68440fed2c38de3b8dfb1e136f203e88fc4428312",
+  "scripts/run_amendment3.py": "eaf1422908b008044272da0ac33486271c66654dbcff9e18d53a0e60f6a0f84a",
+  "scripts/run_amendment4.py": "15be67f08ea310fc95b88f486ef4fb16fc5cb540935f426a4fde9e6747a0507a",
+  "src/chance_null.py": "07c7829ab34c3fce676fa4319c3562c81a47b4bb18c35df184bdbb59e5e4edce",
+  "src/trqa_score.py": "f6ca2b521a8bee0e45b10cd49079f7e3738f639c365bac38ffe52bee704a3706",
+  "tests/test_amendment3.py": "3b00f2ac1748c1f44ada7250bd0d6db76ca72ca8334b76f70ffaed32898b3e0e",
+  "tests/test_amendment4.py": "78a0ecc2cea8ec224214ddb7b26a6394948f37aa7d6c3540661d007f8ab0061f"
+ }
+}

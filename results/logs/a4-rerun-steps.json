@@ -1,0 +1,21 @@
+{
+ "tag": "rerun",
+ "venv": "private/a4-rerun-venv",
+ "finished": "2026-12-11T23:05:08+0530",
+ "steps": {
+  "tests": {
+   "command": "private/a4-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+   "returncode": 0,
+   "seconds": 40.458,
+   "stdout_tail": ".................................                                        [100%]\n33 passed in 39.94s\n",
+   "stderr_tail": ""
+  },
+  "a4": {
+   "command": "private/a4-rerun-venv/bin/python -B scripts/run_amendment4.py a4-category-rerun",
+   "returncode": 0,
+   "seconds": 79.371,
+   "stdout_tail": "ithin-bin null, question bootstrap\", \"supported\"], [\"F5: pooled Ecommerce AUROC(s) minus AUROC(b), category-cluster bootstrap\", \"supported\"], [\"F6: category-within-bin permutation p (strict cells, a unit alone in its cell gets k = 0), pooled AUROC(k), Ecommerce\", \"supported\"], [\"F7: category-within-bin permutation p (cells of one merged into a cross-category cell of their bin), pooled AUROC(k), Ecommerce\", \"supported\"], [\"F8: coupled within-category permutation p (one donor question per question, shared by the three target agents), pooled AUROC(k), Ecommerce\", \"supported\"]], \"seconds\": 78.07}\n",
+   "stderr_tail": ""
+  }
+ }
+}

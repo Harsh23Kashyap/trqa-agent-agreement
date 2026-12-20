@@ -1,0 +1,201 @@
+{
+  "base": "/",
+  "readySelector": "#main[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "loadingSelector": "[aria-busy='true']",
+  "storageKeys": [
+    "trqa-agreement-prefs"
+  ],
+  "colorSchemes": [
+    "light",
+    "dark"
+  ],
+  "steps": [
+    {
+      "name": "choose the control score",
+      "actions": [
+        {
+          "click": "label:has(input[name=score][value=control])"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#readout-accuracy",
+            "19\\.2%"
+          ]
+        },
+        {
+          "text": [
+            "#readout-answered",
+            "125 of 1,258"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "require both to agree",
+      "actions": [
+        {
+          "click": "label:has(input[name=threshold][value='2'])"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#readout-accuracy",
+            "50\\.0%"
+          ]
+        },
+        {
+          "text": [
+            "#readout-kept",
+            "5 of 77"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "back to the agreement score",
+      "actions": [
+        {
+          "click": "label:has(input[name=score][value=agreement])"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#readout-accuracy",
+            "22\\.5%"
+          ]
+        },
+        {
+          "text": [
+            "#readout-compare",
+            "control"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "answer every question",
+      "actions": [
+        {
+          "click": "label:has(input[name=threshold][value='0'])"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#readout-answered",
+            "All 1,258"
+          ]
+        },
+        {
+          "text": [
+            "#readout-accuracy",
+            "4\\.9% to 7\\.6%"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keyboard moves the threshold",
+      "actions": [
+        {
+          "focus": "input[name=threshold][value='0']"
+        },
+        {
+          "press": "ArrowDown"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#readout-accuracy",
+            "14\\.3%"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "open how the bench works",
+      "actions": [
+        {
+          "click": "#bench-how summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#bench-how .bench-how__text"
+        }
+      ]
+    },
+    {
+      "name": "open the claim list",
+      "actions": [
+        {
+          "click": "#claims-disclosure summary"
+        }
+      ],
+      "expect": [
+        {
+          "visible": "#claims-list li"
+        },
+        {
+          "count": [
+            "#claims-list li",
+            73
+          ]
+        }
+      ]
+    },
+    {
+      "name": "switch to dark",
+      "actions": [
+        {
+          "click": "#theme-toggle"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#theme-toggle",
+            ""
+          ]
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      },
+      {
+        "visible": ".reduced-note"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "export": {
+    "before": [
+      {
+        "click": "label:has(input[name=threshold][value='1'])"
+      }
+    ],
+    "trigger": "#export-bench",
+    "checker": "python3 website/tools/check_export.py {file}"
+  },
+  "minTabStops": 8,
+  "tabStops": 30
+}

@@ -1,0 +1,1436 @@
+{
+ "validator": "validate/validate_amendment.py",
+ "label": "separately implemented local validation",
+ "scope": "AMENDMENT-1 run on TRQA-Wiki2 and AMENDMENT-2 run on TRQA-Ecommerce; no import from src/ or scripts/",
+ "independent_stream": "numpy Philox, base seed 20261210 (the runs use seeds 1 to 5 of their own generator)",
+ "resamples": 10000,
+ "cycles": 10000,
+ "tolerances": {
+  "point statistics and counts": "1e-09 (exact up to float summation order)",
+  "intervals, masks with 30 or more positives": 0.01,
+  "intervals, fewer positives": 0.03,
+  "intervals, lumpy statistics": "the larger of the above and the width of the independent stream's 95% order-statistic interval for that percentile",
+  "exact null against own cycle mean": 0.01
+ },
+ "assumptions": [
+  "a query alone in its magnitude bin has no other query to draw from, so its null k is 0",
+  "inside a bootstrap resample, the null for query i draws from the resampled weights of the other queries in its bin (copies of i excluded)",
+  "pooled targets form one set of units: pairs and coverage ranks run across the three targets"
+ ],
+ "inputs": {
+  "results/amendment/a1-wiki2/summary.json": "e7a715f1f7b6e409465f8e259fbe4d9d766ea259cc5d390456fe66172d00fc4b",
+  "private/runs/a1-wiki2/per_query.jsonl": "7e79e210ad650d7e1e6004eb49185a5c5c539701c0b85359451e8a9e7aef78eb",
+  "private/data/trqa_results/wiki2_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl": "9131063a5bcdace228659e2ac39f7508e3c8c104e6646feda334b48404ad9589",
+  "private/data/trqa_results/wiki2_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl": "518dd604b0b68d88a543282f47afd7f420ddd17cf0f99713234082537d9234fa",
+  "private/data/trqa_results/wiki2_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl": "1cbbbe838a6e7ab87e37058c95587b9fdd9b69d0b1b750cba2fa19b021808668",
+  "private/data/trqa_results/wiki2_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl": "c3464fdb03f2350254e7b30a8e63e6e29d572bdd778e9e751030578124ac8cc2",
+  "private/data/trqa_results/wiki2_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl": "1b6322d0bdd2ac94a25f2014daff9272b119ac1de31d04f016f3aab71e61a6e7",
+  "results/amendment/a2-ecommerce/summary.json": "d59feca412cbcaeb294277210645f6d5dda9c6a4ecc09e0c08ebdaff1fabf603",
+  "private/runs/a2-ecommerce/per_query.jsonl": "5c105ff353086fe9452e5f0ec310fc5c0ab22a9764660851ace57977f588dc1c",
+  "private/data/trqa_results/ecommerce_test/generation_deep_research_react/evaluation_results_per_query_metrics.jsonl": "5dd13160163ede491847c9b2ffe92fad09fad02b0a4fd418ba37cb4abfc0ed2a",
+  "private/data/trqa_results/ecommerce_test/generation_deep_research_search_o1/evaluation_results_per_query_metrics.jsonl": "7ed0616d9eead40df050830dc771c86657fb36cb18a9ac74d8da2862bcbe8b80",
+  "private/data/trqa_results/ecommerce_test/generation_deep_research_search_r1/evaluation_results_per_query_metrics.jsonl": "a7d51ffb301315a2eaae385099115499dfe78dd787e47791e5cee13f3bda0317",
+  "private/data/trqa_results/ecommerce_test/generation_qwen-2.5-7b-instruct_no_retrieval/evaluation_results_per_query_metrics.jsonl": "2879151f68c04eb4b3b2d2684aba385dae28515606865a0c652ddfd545a19b7c",
+  "private/data/trqa_results/ecommerce_test/generation_qwen-2.5-7b-instruct_single_retrieval_e5/evaluation_results_per_query_metrics.jsonl": "dc037355ebf5758d0c8c751cc5b6a0bbf568597c68701f533672e3de82f973c5"
+ },
+ "checks": [
+  {
+   "name": "wiki2_test:a1-wiki2: five input files match the sealed hash listing",
+   "ok": true,
+   "detail": "5 of 5 equal"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: seals results/freeze.json, results/freeze-amendment-1.json intact",
+   "ok": true,
+   "detail": "13 files equal"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: no duplicate query ids in any raw file",
+   "ok": true,
+   "detail": "{\"deep_research_react\": [1258, 1258], \"deep_research_search_o1\": [1258, 1258], \"deep_research_search_r1\": [1258, 1258], \"qwen-2.5-7b-instruct_no_retrieval\": [1258, 1258], \"qwen-2.5-7b-instruct_single_retrieval_e5\": [1258, 1258]}"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: summary run = a1-wiki2",
+   "ok": true,
+   "detail": "summary 'a1-wiki2'"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: summary split = wiki2_test",
+   "ok": true,
+   "detail": "summary 'wiki2_test'"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: summary n = 1258",
+   "ok": true,
+   "detail": "summary 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: summary cohort_rule = query ids present in all five runs",
+   "ok": true,
+   "detail": "summary 'query ids present in all five runs'"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: summary resamples = 10000",
+   "ok": true,
+   "detail": "summary 10000"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: summary seeds = [1, 2, 3, 4, 5]",
+   "ok": true,
+   "detail": "summary [1, 2, 3, 4, 5]"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: summary permutations = 10000",
+   "ok": true,
+   "detail": "summary 10000"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: parse count deep_research_react",
+   "ok": true,
+   "detail": "recomputed 740 of 1258, summary 740 of 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: parse count deep_research_search_o1",
+   "ok": true,
+   "detail": "recomputed 1020 of 1258, summary 1020 of 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: parse count deep_research_search_r1",
+   "ok": true,
+   "detail": "recomputed 1033 of 1258, summary 1033 of 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: parse count qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "recomputed 651 of 1258, summary 651 of 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: parse count qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "recomputed 437 of 1258, summary 437 of 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: own EM equals stored exact_match (deep_research_react)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: own EM equals stored exact_match (deep_research_search_o1)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: own EM equals stored exact_match (deep_research_search_r1)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: own EM equals stored exact_match (qwen-2.5-7b-instruct_no_retrieval)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: own EM equals stored exact_match (qwen-2.5-7b-instruct_single_retrieval_e5)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: cluster counts and the 100-cluster, 10% guard",
+   "ok": true,
+   "detail": "{\"rule\": \"query id without its last underscore segment\", \"clusters\": 845, \"largest\": 3, \"size_counts\": {\"1\": 520, \"2\": 237, \"3\": 88}, \"applied\": true}"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: per-query file has one row per cohort query, sorted by id",
+   "ok": true,
+   "detail": "1258 rows, cohort 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed",
+   "ok": true,
+   "detail": "0 differing fields"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: search_o1 positives and units",
+   "ok": true,
+   "detail": "recomputed 77 of 1258"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: search_o1 coverage points",
+   "ok": true,
+   "detail": "{\"k_ge_1\": 0.2559618441971383, \"k_eq_2\": 0.06359300476947535, \"c_ge_1\": 0.09936406995230525, \"c_eq_2\": 0.00794912559618442, \"fixed_5pct\": 0.05, \"fixed_10pct\": 0.1, \"fixed_25pct\": 0.25}"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+   "ok": true,
+   "detail": "79 of 79 equal"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: search_o1 query_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: search_o1 query_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider",
+   "ok": true,
+   "detail": "79 intervals, largest gap at 30+ positives 0.0083"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: search_o1 cluster_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider",
+   "ok": true,
+   "detail": "79 intervals, largest gap at 30+ positives 0.0077"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: pooled_targets positives and units",
+   "ok": true,
+   "detail": "recomputed 205 of 3774"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: pooled_targets coverage points",
+   "ok": true,
+   "detail": "{\"k_ge_1\": 0.24059353471118178, \"k_eq_2\": 0.06359300476947535, \"c_ge_1\": 0.09300476947535771, \"c_eq_2\": 0.006094329623741388, \"fixed_5pct\": 0.05, \"fixed_10pct\": 0.1, \"fixed_25pct\": 0.25}"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)",
+   "ok": true,
+   "detail": "79 of 79 equal"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: pooled_targets query_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: pooled_targets cluster_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: pooled_targets query_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider",
+   "ok": true,
+   "detail": "79 intervals, largest gap at 30+ positives 0.0100"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: pooled_targets cluster_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider",
+   "ok": true,
+   "detail": "79 intervals, largest gap at 30+ positives 0.0054"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: permutation null (observed exact; null mean, percentiles and p by 10000 own cycles; exact null within 0.01 of the cycle mean)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: AUROC decomposition blocks, shares, concordances and recomposition",
+   "ok": true,
+   "detail": "6 non-empty blocks, total pairs 90937"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: split-half coverage by sha256(query id) mod 2",
+   "ok": true,
+   "detail": "{\"half_0_threshold_1\": 153, \"half_0_threshold_2\": 37, \"half_1_threshold_1\": 169, \"half_1_threshold_2\": 43}"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: zero agreement among parsed target answers",
+   "ok": true,
+   "detail": "{\"k_eq_0_with_target_parsed\": 698, \"c_eq_0_with_target_parsed\": 895}"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: strata sizes and correct counts",
+   "ok": true,
+   "detail": "{\"all\": {\"n\": 1258, \"correct\": 77}, \"target_parsed\": {\"n\": 1020, \"correct\": 77}, \"small_integer_0_to_100\": {\"n\": 767, \"correct\": 40}, \"other_parsed\": {\"n\": 253, \"correct\": 37}}"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: gold answers that are integers 0 to 100",
+   "ok": true,
+   "detail": "recomputed 1022"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: 12 most common target answers and their correct and wrong counts",
+   "ok": true,
+   "detail": "top totals [209, 162, 101, 54, 40]"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: seed-1 intervals equal the sealed main run's (results/extension/main/summary.json)",
+   "ok": true,
+   "detail": "AUROC(k) [0.6330862036988153, 0.7531392113077898], difference [0.012939028271900266, 0.1443641384369636]"
+  },
+  {
+   "name": "wiki2_test:a1-wiki2: k and c consistency flags",
+   "ok": true,
+   "detail": "{\"k_equals_sealed_scorer\": true, \"c_equals_sealed_scorer\": true}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: five input files match the sealed hash listing",
+   "ok": true,
+   "detail": "5 of 5 equal"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: seals results/freeze.json, results/freeze-amendment-1.json, results/freeze-amendment-2.json intact",
+   "ok": true,
+   "detail": "22 files equal"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: no duplicate query ids in any raw file",
+   "ok": true,
+   "detail": "{\"deep_research_react\": [900, 900], \"deep_research_search_o1\": [900, 900], \"deep_research_search_r1\": [900, 900], \"qwen-2.5-7b-instruct_no_retrieval\": [900, 900], \"qwen-2.5-7b-instruct_single_retrieval_e5\": [900, 900]}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: summary run = a2-ecommerce",
+   "ok": true,
+   "detail": "summary 'a2-ecommerce'"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: summary split = ecommerce_test",
+   "ok": true,
+   "detail": "summary 'ecommerce_test'"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: summary n = 900",
+   "ok": true,
+   "detail": "summary 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: summary cohort_rule = query ids present in all five runs",
+   "ok": true,
+   "detail": "summary 'query ids present in all five runs'"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: summary resamples = 10000",
+   "ok": true,
+   "detail": "summary 10000"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: summary seeds = [1, 2, 3, 4, 5]",
+   "ok": true,
+   "detail": "summary [1, 2, 3, 4, 5]"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: summary permutations = 10000",
+   "ok": true,
+   "detail": "summary 10000"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: parse count deep_research_react",
+   "ok": true,
+   "detail": "recomputed 308 of 900, summary 308 of 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: parse count deep_research_search_o1",
+   "ok": true,
+   "detail": "recomputed 552 of 900, summary 552 of 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: parse count deep_research_search_r1",
+   "ok": true,
+   "detail": "recomputed 749 of 900, summary 749 of 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: parse count qwen-2.5-7b-instruct_no_retrieval",
+   "ok": true,
+   "detail": "recomputed 517 of 900, summary 517 of 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: parse count qwen-2.5-7b-instruct_single_retrieval_e5",
+   "ok": true,
+   "detail": "recomputed 350 of 900, summary 350 of 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: own EM equals stored exact_match (deep_research_react)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: own EM equals stored exact_match (deep_research_search_o1)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: own EM equals stored exact_match (deep_research_search_r1)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: own EM equals stored exact_match (qwen-2.5-7b-instruct_no_retrieval)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: own EM equals stored exact_match (qwen-2.5-7b-instruct_single_retrieval_e5)",
+   "ok": true,
+   "detail": "0 mismatches"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: cluster counts and the 100-cluster, 10% guard",
+   "ok": true,
+   "detail": "{\"rule\": \"query id without its last underscore segment\", \"clusters\": 900, \"largest\": 1, \"size_counts\": {\"1\": 900}, \"applied\": true}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: per-query file has one row per cohort query, sorted by id",
+   "ok": true,
+   "detail": "900 rows, cohort 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed",
+   "ok": true,
+   "detail": "0 differing fields"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: search_o1 positives and units",
+   "ok": true,
+   "detail": "recomputed 14 of 900"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: search_o1 coverage points",
+   "ok": true,
+   "detail": "{\"k_ge_1\": 0.1322222222222222, \"k_eq_2\": 0.024444444444444446, \"c_ge_1\": 0.09333333333333334, \"c_eq_2\": 0.0044444444444444444, \"fixed_5pct\": 0.05, \"fixed_10pct\": 0.1, \"fixed_25pct\": 0.25}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+   "ok": true,
+   "detail": "79 of 79 equal"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: search_o1 query_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: search_o1 query_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider",
+   "ok": true,
+   "detail": "79 intervals, largest gap at 30+ positives 0.0000"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: pooled_targets positives and units",
+   "ok": true,
+   "detail": "recomputed 45 of 2700"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: pooled_targets coverage points",
+   "ok": true,
+   "detail": "{\"k_ge_1\": 0.12666666666666668, \"k_eq_2\": 0.024444444444444446, \"c_ge_1\": 0.09444444444444444, \"c_eq_2\": 0.005185185185185185, \"fixed_5pct\": 0.05, \"fixed_10pct\": 0.1, \"fixed_25pct\": 0.25}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)",
+   "ok": true,
+   "detail": "79 of 79 equal"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: pooled_targets query_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: pooled_targets cluster_bootstrap: seed-1 interval, seed extremes and points consistent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: pooled_targets query_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider",
+   "ok": true,
+   "detail": "79 intervals, largest gap at 30+ positives 0.0068"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: permutation null (observed exact; null mean, percentiles and p by 10000 own cycles; exact null within 0.01 of the cycle mean)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: AUROC decomposition blocks, shares, concordances and recomposition",
+   "ok": true,
+   "detail": "6 non-empty blocks, total pairs 12404"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: split-half coverage by sha256(query id) mod 2",
+   "ok": true,
+   "detail": "{\"half_0_threshold_1\": 56, \"half_0_threshold_2\": 10, \"half_1_threshold_1\": 63, \"half_1_threshold_2\": 12}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: zero agreement among parsed target answers",
+   "ok": true,
+   "detail": "{\"k_eq_0_with_target_parsed\": 433, \"c_eq_0_with_target_parsed\": 468}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: strata sizes and correct counts",
+   "ok": true,
+   "detail": "{\"all\": {\"n\": 900, \"correct\": 14}, \"target_parsed\": {\"n\": 552, \"correct\": 14}, \"small_integer_0_to_100\": {\"n\": 474, \"correct\": 13}, \"other_parsed\": {\"n\": 78, \"correct\": 1}}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: gold answers that are integers 0 to 100",
+   "ok": true,
+   "detail": "recomputed 593"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: 12 most common target answers and their correct and wrong counts",
+   "ok": true,
+   "detail": "top totals [118, 66, 55, 28, 19]"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: k and c consistency flags",
+   "ok": true,
+   "detail": "{\"k_equals_sealed_scorer\": true, \"c_equals_sealed_scorer\": true}"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: EM and SM re-scored for all five runs (counts, percentages, record mismatches)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: one decision per sealed rule, same names and order",
+   "ok": true,
+   "detail": "9 decisions, 9 rules"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'P1 (primary): excess AUROC of k over the' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded supported, rule gives supported"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'P1 (primary): excess AUROC of k over the' on the independent stream",
+   "ok": true,
+   "detail": "independent supported on [0.0678, 0.2827]; run seeds 1 to 5 give ['supported']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S1: within-value concordance of k, three' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded inconclusive, rule gives inconclusive"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S1: within-value concordance of k, three' on the independent stream",
+   "ok": true,
+   "detail": "independent inconclusive on [0.4369, 0.6088]; run seeds 1 to 5 give ['inconclusive']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S2: excess AUROC of k inside small-integ' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded supported, rule gives supported"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S2: excess AUROC of k inside small-integ' on the independent stream",
+   "ok": true,
+   "detail": "independent supported on [0.0190, 0.2921]; run seeds 1 to 5 give ['supported']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S3: AUROC of k, three agents pooled (sea' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded supported, rule gives supported"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S3: AUROC of k, three agents pooled (sea' on the independent stream",
+   "ok": true,
+   "detail": "independent supported on [0.5451, 0.7531]; run seeds 1 to 5 give ['supported']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S4: AUROC(k) minus AUROC(c), three agent' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded inconclusive, rule gives inconclusive"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S4: AUROC(k) minus AUROC(c), three agent' on the independent stream",
+   "ok": true,
+   "detail": "independent inconclusive on [-0.0105, 0.2614]; run seeds 1 to 5 give ['inconclusive']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S5: excess(k) minus excess(c), three age' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded inconclusive, rule gives inconclusive"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S5: excess(k) minus excess(c), three age' on the independent stream (seed-sensitive, reported only)",
+   "ok": true,
+   "detail": "independent inconclusive on [-0.0012, 0.2686]; run seeds 1 to 5 give ['inconclusive', 'supported']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S6: accuracy(k) minus accuracy(c) at the' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded inconclusive, rule gives inconclusive"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S6: accuracy(k) minus accuracy(c) at the' on the independent stream",
+   "ok": true,
+   "detail": "independent inconclusive on [-0.0057, 0.0909]; run seeds 1 to 5 give ['inconclusive']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S7: excess AUROC of k, Search-o1 as targ' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded inconclusive (floor not met), rule gives inconclusive (floor not met)"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S7: excess AUROC of k, Search-o1 as targ' on the independent stream",
+   "ok": true,
+   "detail": "independent inconclusive (floor not met) on [0.0359, 0.3294]; run seeds 1 to 5 give ['inconclusive (floor not met)']"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S8: AUROC of k, Search-o1 as target (the' follows the sealed rule on the run's own numbers",
+   "ok": true,
+   "detail": "recorded inconclusive (floor not met), rule gives inconclusive (floor not met)"
+  },
+  {
+   "name": "ecommerce_test:a2-ecommerce: decision 'S8: AUROC of k, Search-o1 as target (the' on the independent stream",
+   "ok": true,
+   "detail": "independent inconclusive (floor not met) on [0.5232, 0.8036]; run seeds 1 to 5 give ['inconclusive (floor not met)']"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "wiki2_test: reorder: two per-query rows swapped",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query file has one row per cohort query, sorted by id",
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "wiki2_test: reorder: Search-o1 raw file lines reversed (hash check)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: five input files match the sealed hash listing"
+   ]
+  },
+  {
+   "name": "wiki2_test: swap two scores: AUROC(k) and AUROC(c) points exchanged",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "wiki2_test:a1-wiki2: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: primary excess AUROC point +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "wiki2_test:a1-wiki2: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: primary excess interval lower bound -0.05",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: search_o1 query_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: small-integer excess point +0.005",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "wiki2_test:a1-wiki2: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: null AUROC of c point -0.002",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "wiki2_test:a1-wiki2: pooled_targets cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: matched-coverage accuracy of k at c >= 1 +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "wiki2_test:a1-wiki2: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: within-value concordance point +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "wiki2_test:a1-wiki2: pooled_targets cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: permutation p-value set to 0.2",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: permutation null (observed exact; null mean, percentiles and p by 10000 own cycles; exact null within 0.01 of the cycle mean)"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: per-query null P(k_null >= 1) +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: per-query k +1 on a wrong parsed answer",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: one per-query row dropped",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query file has one row per cohort query, sorted by id",
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: one per-query id replaced",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query file has one row per cohort query, sorted by id",
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: per-query bin changed",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: positives count +1 (pooled)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: pooled_targets positives and units"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: strata size changed",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: strata sizes and correct counts"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: Search-o1 parse count -1",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: parse count deep_research_search_o1"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: one query dropped from the raw ReAct file (hash check)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: five input files match the sealed hash listing",
+    "wiki2_test:a1-wiki2: summary n = 1257",
+    "wiki2_test:a1-wiki2: parse count deep_research_react"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: one query dropped from the raw ReAct file (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: summary n = 1257",
+    "wiki2_test:a1-wiki2: parse count deep_research_react",
+    "wiki2_test:a1-wiki2: parse count deep_research_search_o1"
+   ]
+  },
+  {
+   "name": "wiki2_test: membership change: duplicated raw Search-R1 row (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: no duplicate query ids in any raw file"
+   ]
+  },
+  {
+   "name": "wiki2_test: label flip: one per-query correct label",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "wiki2_test: label flip: one stored Search-o1 exact_match (hash check)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: five input files match the sealed hash listing",
+    "wiki2_test:a1-wiki2: own EM equals stored exact_match (deep_research_search_o1)"
+   ]
+  },
+  {
+   "name": "wiki2_test: label flip: one stored Search-o1 exact_match (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: own EM equals stored exact_match (deep_research_search_o1)",
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed",
+    "wiki2_test:a1-wiki2: search_o1 positives and units"
+   ]
+  },
+  {
+   "name": "wiki2_test: prediction change: a Search-o1 answer replaced by Search-R1's (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed",
+    "wiki2_test:a1-wiki2: search_o1 coverage points",
+    "wiki2_test:a1-wiki2: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)"
+   ]
+  },
+  {
+   "name": "wiki2_test: seal: one byte of src/chance_null.py changed",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: seals results/freeze.json, results/freeze-amendment-1.json intact"
+   ]
+  },
+  {
+   "name": "wiki2_test: score change: sealed-interval gap set to 0.001",
+   "rejected": true,
+   "failed_checks": [
+    "wiki2_test:a1-wiki2: seed-1 intervals equal the sealed main run's (results/extension/main/summary.json)"
+   ]
+  },
+  {
+   "name": "ecommerce_test: reorder: two per-query rows swapped",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query file has one row per cohort query, sorted by id",
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "ecommerce_test: reorder: Search-o1 raw file lines reversed (hash check)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: five input files match the sealed hash listing"
+   ]
+  },
+  {
+   "name": "ecommerce_test: swap two scores: AUROC(k) and AUROC(c) points exchanged",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "ecommerce_test:a2-ecommerce: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent",
+    "ecommerce_test:a2-ecommerce: decision 'S8: AUROC of k, Search-o1 as target (the' follows the sealed rule on the run's own numbers"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: primary excess AUROC point +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "ecommerce_test:a2-ecommerce: pooled_targets cluster_bootstrap: seed-1 interval, seed extremes and points consistent",
+    "ecommerce_test:a2-ecommerce: decision 'P1 (primary): excess AUROC of k over the' follows the sealed rule on the run's own numbers"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: primary excess interval lower bound -0.05",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: pooled_targets query_bootstrap intervals within 0.01 (masks with 30+ positives) or 0.03 (fewer) of an independent Philox stream, or within the stream's own order-statistic band where wider",
+    "ecommerce_test:a2-ecommerce: decision 'P1 (primary): excess AUROC of k over the' follows the sealed rule on the run's own numbers"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: small-integer excess point +0.005",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "ecommerce_test:a2-ecommerce: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: null AUROC of c point -0.002",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "ecommerce_test:a2-ecommerce: pooled_targets cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: matched-coverage accuracy of k at c >= 1 +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "ecommerce_test:a2-ecommerce: search_o1 cluster_bootstrap: seed-1 interval, seed extremes and points consistent"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: within-value concordance point +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "ecommerce_test:a2-ecommerce: pooled_targets cluster_bootstrap: seed-1 interval, seed extremes and points consistent",
+    "ecommerce_test:a2-ecommerce: decision 'S1: within-value concordance of k, three' follows the sealed rule on the run's own numbers"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: permutation p-value set to 0.2",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: permutation null (observed exact; null mean, percentiles and p by 10000 own cycles; exact null within 0.01 of the cycle mean)"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: per-query null P(k_null >= 1) +0.01",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: per-query k +1 on a wrong parsed answer",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: one per-query row dropped",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query file has one row per cohort query, sorted by id",
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: one per-query id replaced",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query file has one row per cohort query, sorted by id",
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: per-query bin changed",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: positives count +1 (pooled)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: pooled_targets positives and units",
+    "ecommerce_test:a2-ecommerce: decision 'P1 (primary): excess AUROC of k over the' follows the sealed rule on the run's own numbers",
+    "ecommerce_test:a2-ecommerce: decision 'S1: within-value concordance of k, three' follows the sealed rule on the run's own numbers"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: strata size changed",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: strata sizes and correct counts"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: Search-o1 parse count -1",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: parse count deep_research_search_o1"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: one query dropped from the raw ReAct file (hash check)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: five input files match the sealed hash listing",
+    "ecommerce_test:a2-ecommerce: summary n = 899",
+    "ecommerce_test:a2-ecommerce: parse count deep_research_react"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: one query dropped from the raw ReAct file (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: summary n = 899",
+    "ecommerce_test:a2-ecommerce: parse count deep_research_react",
+    "ecommerce_test:a2-ecommerce: parse count deep_research_search_o1"
+   ]
+  },
+  {
+   "name": "ecommerce_test: membership change: duplicated raw Search-R1 row (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: no duplicate query ids in any raw file"
+   ]
+  },
+  {
+   "name": "ecommerce_test: label flip: one per-query correct label",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed"
+   ]
+  },
+  {
+   "name": "ecommerce_test: label flip: one stored Search-o1 exact_match (hash check)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: five input files match the sealed hash listing",
+    "ecommerce_test:a2-ecommerce: own EM equals stored exact_match (deep_research_search_o1)",
+    "ecommerce_test:a2-ecommerce: EM and SM re-scored for all five runs (counts, percentages, record mismatches)"
+   ]
+  },
+  {
+   "name": "ecommerce_test: label flip: one stored Search-o1 exact_match (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: own EM equals stored exact_match (deep_research_search_o1)",
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed",
+    "ecommerce_test:a2-ecommerce: search_o1 positives and units"
+   ]
+  },
+  {
+   "name": "ecommerce_test: prediction change: a Search-o1 answer replaced by Search-R1's (recomputation only)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: per-query k, c, label, bin, exact null P(k_null >= 1), popularity and cluster recomputed",
+    "ecommerce_test:a2-ecommerce: search_o1 79 point statistics recomputed exactly (tolerance 1e-09)",
+    "ecommerce_test:a2-ecommerce: pooled_targets 79 point statistics recomputed exactly (tolerance 1e-09)"
+   ]
+  },
+  {
+   "name": "ecommerce_test: seal: one byte of src/chance_null.py changed",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: seals results/freeze.json, results/freeze-amendment-1.json, results/freeze-amendment-2.json intact"
+   ]
+  },
+  {
+   "name": "ecommerce_test: decision flip: P1 recorded as refuted",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: decision 'P1 (primary): excess AUROC of k over the' follows the sealed rule on the run's own numbers",
+    "ecommerce_test:a2-ecommerce: decision 'P1 (primary): excess AUROC of k over the' on the independent stream"
+   ]
+  },
+  {
+   "name": "ecommerce_test: decision flip: S7 floor ignored (recorded as supported)",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: decision 'S7: excess AUROC of k, Search-o1 as targ' follows the sealed rule on the run's own numbers",
+    "ecommerce_test:a2-ecommerce: decision 'S7: excess AUROC of k, Search-o1 as targ' on the independent stream"
+   ]
+  },
+  {
+   "name": "ecommerce_test: score change: re-scored Search-o1 EM count +1",
+   "rejected": true,
+   "failed_checks": [
+    "ecommerce_test:a2-ecommerce: EM and SM re-scored for all five runs (counts, percentages, record mismatches)"
+   ]
+  }
+ ],
+ "recomputed": {
+  "wiki2_test": {
+   "n": 1258,
+   "positives_search_o1": 77,
+   "positives_pooled": 205,
+   "parsed": {
+    "deep_research_react": 740,
+    "deep_research_search_o1": 1020,
+    "deep_research_search_r1": 1033,
+    "qwen-2.5-7b-instruct_no_retrieval": 651,
+    "qwen-2.5-7b-instruct_single_retrieval_e5": 437
+   },
+   "search_o1/all/auroc_k": {
+    "point": 0.6934855999208243,
+    "independent_ci95": [
+     0.6338186331115732,
+     0.7514724956152287
+    ]
+   },
+   "search_o1/all/auroc_c": {
+    "point": 0.6152006334055445,
+    "independent_ci95": [
+     0.5628818807616047,
+     0.6699174414228992
+    ]
+   },
+   "search_o1/all/diff_k_minus_c": {
+    "point": 0.07828496651527972,
+    "independent_ci95": [
+     0.013389456677885372,
+     0.14360810499744603
+    ]
+   },
+   "search_o1/all/null_auroc_k": {
+    "point": 0.45244411865945994,
+    "independent_ci95": [
+     0.43971095472734667,
+     0.4658182776456335
+    ]
+   },
+   "search_o1/all/excess_k": {
+    "point": 0.24104148126136432,
+    "independent_ci95": [
+     0.18151342556196987,
+     0.29933533764522274
+    ]
+   },
+   "search_o1/all/excess_k_minus_excess_c": {
+    "point": 0.10698560630129167,
+    "independent_ci95": [
+     0.043078442571271434,
+     0.17070365570258397
+    ]
+   },
+   "search_o1/all/within_value_k": {
+    "point": 0.667528735632184,
+    "independent_ci95": [
+     0.5825826381141775,
+     0.7355590946314723
+    ]
+   },
+   "search_o1/small_integer_0_to_100/auroc_k": {
+    "point": 0.5549002751031636,
+    "independent_ci95": [
+     0.475246967264294,
+     0.6355225345365398
+    ]
+   },
+   "search_o1/small_integer_0_to_100/excess_k": {
+    "point": 0.1280117306246713,
+    "independent_ci95": [
+     0.05398975839019597,
+     0.20290168040140416
+    ]
+   },
+   "search_o1/other_parsed/auroc_k": {
+    "point": 0.8053678678678678,
+    "independent_ci95": [
+     0.7283028386950613,
+     0.8793277990535907
+    ]
+   },
+   "search_o1/other_parsed/excess_k": {
+    "point": 0.30261526317420595,
+    "independent_ci95": [
+     0.22542182329081784,
+     0.3766329646332144
+    ]
+   },
+   "search_o1/target_parsed/diff_k_minus_c": {
+    "point": 0.06198785308011179,
+    "independent_ci95": [
+     -0.004555204572932226,
+     0.12850542192870978
+    ]
+   },
+   "search_o1/coverage/c_ge_1/k_minus_c": {
+    "point": -0.0063471074380165304,
+    "independent_ci95": [
+     -0.06822241982118796,
+     0.06458386278680263
+    ]
+   },
+   "pooled_targets/all/auroc_k": {
+    "point": 0.7009444471020781,
+    "independent_ci95": [
+     0.6513156805840777,
+     0.7450955556933904
+    ]
+   },
+   "pooled_targets/all/auroc_c": {
+    "point": 0.628016319389868,
+    "independent_ci95": [
+     0.5818105798572383,
+     0.6751522250184009
+    ]
+   },
+   "pooled_targets/all/diff_k_minus_c": {
+    "point": 0.07292812771221013,
+    "independent_ci95": [
+     0.01727796318778807,
+     0.1275571300502677
+    ]
+   },
+   "pooled_targets/all/null_auroc_k": {
+    "point": 0.4616664262808105,
+    "independent_ci95": [
+     0.4509961579002663,
+     0.4726398948378025
+    ]
+   },
+   "pooled_targets/all/excess_k": {
+    "point": 0.23927802082126765,
+    "independent_ci95": [
+     0.187945627749382,
+     0.28511003420522274
+    ]
+   },
+   "pooled_targets/all/excess_k_minus_excess_c": {
+    "point": 0.10169138447127435,
+    "independent_ci95": [
+     0.04693391467886462,
+     0.15650932699577522
+    ]
+   },
+   "pooled_targets/all/within_value_k": {
+    "point": 0.6035703747418117,
+    "independent_ci95": [
+     0.5211164812842705,
+     0.672451532918877
+    ]
+   },
+   "pooled_targets/small_integer_0_to_100/auroc_k": {
+    "point": 0.5438735660239199,
+    "independent_ci95": [
+     0.4728495571719024,
+     0.6104161054953547
+    ]
+   },
+   "pooled_targets/small_integer_0_to_100/excess_k": {
+    "point": 0.1140525624455549,
+    "independent_ci95": [
+     0.0440795165779266,
+     0.18040824622243232
+    ]
+   },
+   "pooled_targets/other_parsed/auroc_k": {
+    "point": 0.8007649308620183,
+    "independent_ci95": [
+     0.7330589898334744,
+     0.8527151773441538
+    ]
+   },
+   "pooled_targets/other_parsed/excess_k": {
+    "point": 0.29938494621649714,
+    "independent_ci95": [
+     0.2318435484683166,
+     0.3516516044448717
+    ]
+   },
+   "pooled_targets/target_parsed/diff_k_minus_c": {
+    "point": 0.050647453537904785,
+    "independent_ci95": [
+     -0.006883156973166403,
+     0.10710213512640719
+    ]
+   },
+   "pooled_targets/coverage/c_ge_1/k_minus_c": {
+    "point": -0.00769401368203762,
+    "independent_ci95": [
+     -0.06238557548282151,
+     0.059075954440787774
+    ]
+   },
+   "permutation_null_k_all": {
+    "exact_null": 0.45244411865945994,
+    "own_cycle_mean": 0.45250170777571286
+   }
+  },
+  "ecommerce_test": {
+   "n": 900,
+   "positives_search_o1": 14,
+   "positives_pooled": 45,
+   "parsed": {
+    "deep_research_react": 308,
+    "deep_research_search_o1": 552,
+    "deep_research_search_r1": 749,
+    "qwen-2.5-7b-instruct_no_retrieval": 517,
+    "qwen-2.5-7b-instruct_single_retrieval_e5": 350
+   },
+   "search_o1/all/auroc_k": {
+    "point": 0.6595856175427282,
+    "independent_ci95": [
+     0.5232228322072072,
+     0.8035526824116214
+    ]
+   },
+   "search_o1/all/auroc_c": {
+    "point": 0.4887133182844244,
+    "independent_ci95": [
+     0.4456874691668812,
+     0.5738444193912063
+    ]
+   },
+   "search_o1/all/diff_k_minus_c": {
+    "point": 0.17087229925830377,
+    "independent_ci95": [
+     -0.011118355445151242,
+     0.33894538606403013
+    ]
+   },
+   "search_o1/all/null_auroc_k": {
+    "point": 0.48059802164524745,
+    "independent_ci95": [
+     0.4616257032737402,
+     0.5030132518020045
+    ]
+   },
+   "search_o1/all/excess_k": {
+    "point": 0.1789875958974807,
+    "independent_ci95": [
+     0.03591921168172533,
+     0.32939164256180564
+    ]
+   },
+   "search_o1/all/excess_k_minus_excess_c": {
+    "point": 0.17520462038642376,
+    "independent_ci95": [
+     0.0016058059289548701,
+     0.3394713930360092
+    ]
+   },
+   "search_o1/all/within_value_k": {
+    "point": 0.46842105263157896,
+    "independent_ci95": [
+     0.4016393442622951,
+     0.6071428571428571
+    ]
+   },
+   "search_o1/small_integer_0_to_100/auroc_k": {
+    "point": 0.5996996495911897,
+    "independent_ci95": [
+     0.4504507603890263,
+     0.7578342281879195
+    ]
+   },
+   "search_o1/small_integer_0_to_100/excess_k": {
+    "point": 0.16766262231921336,
+    "independent_ci95": [
+     0.011402600418062443,
+     0.33379188374394336
+    ]
+   },
+   "search_o1/other_parsed/auroc_k": {
+    "point": 0.922077922077922,
+    "independent_ci95": [
+     0.8764705882352941,
+     0.9642857142857143
+    ]
+   },
+   "search_o1/other_parsed/excess_k": {
+    "point": 0.35440763663419905,
+    "independent_ci95": [
+     0.26943080114617224,
+     0.4340420195332207
+    ]
+   },
+   "search_o1/target_parsed/diff_k_minus_c": {
+    "point": 0.1658921933085502,
+    "independent_ci95": [
+     -0.01825076265509592,
+     0.33803260046983147
+    ]
+   },
+   "search_o1/coverage/c_ge_1/k_minus_c": {
+    "point": 0.046637211585665195,
+    "independent_ci95": [
+     -0.0027594650399255126,
+     0.10094009281062205
+    ]
+   },
+   "pooled_targets/all/auroc_k": {
+    "point": 0.6579158819836786,
+    "independent_ci95": [
+     0.5451384746860766,
+     0.7531270723281183
+    ]
+   },
+   "pooled_targets/all/auroc_c": {
+    "point": 0.5194224733207784,
+    "independent_ci95": [
+     0.4728742852128625,
+     0.5802804934301962
+    ]
+   },
+   "pooled_targets/all/diff_k_minus_c": {
+    "point": 0.13849340866290016,
+    "independent_ci95": [
+     -0.010500393413842067,
+     0.2613710191555339
+    ]
+   },
+   "pooled_targets/all/null_auroc_k": {
+    "point": 0.47330937203760504,
+    "independent_ci95": [
+     0.4625767646489279,
+     0.4856382713165225
+    ]
+   },
+   "pooled_targets/all/excess_k": {
+    "point": 0.18460650994607353,
+    "independent_ci95": [
+     0.06783686204815131,
+     0.28265563750244643
+    ]
+   },
+   "pooled_targets/all/excess_k_minus_excess_c": {
+    "point": 0.1459879821976694,
+    "independent_ci95": [
+     -0.0012048466000440087,
+     0.26857237037115006
+    ]
+   },
+   "pooled_targets/all/within_value_k": {
+    "point": 0.502749770852429,
+    "independent_ci95": [
+     0.43685619769746004,
+     0.6087595606879859
+    ]
+   },
+   "pooled_targets/small_integer_0_to_100/auroc_k": {
+    "point": 0.598399831561217,
+    "independent_ci95": [
+     0.4509796223091136,
+     0.7181450676923168
+    ]
+   },
+   "pooled_targets/small_integer_0_to_100/excess_k": {
+    "point": 0.1689501879702447,
+    "independent_ci95": [
+     0.019040260406081238,
+     0.2920893072219783
+    ]
+   },
+   "pooled_targets/other_parsed/auroc_k": {
+    "point": 0.7207729468599033,
+    "independent_ci95": [
+     0.4264705882352941,
+     0.8873635189147479
+    ]
+   },
+   "pooled_targets/other_parsed/excess_k": {
+    "point": 0.2068523744762737,
+    "independent_ci95": [
+     -0.09481563660317333,
+     0.3787064588683725
+    ]
+   },
+   "pooled_targets/target_parsed/diff_k_minus_c": {
+    "point": 0.13434214265416305,
+    "independent_ci95": [
+     -0.01816274742509833,
+     0.26125001976674544
+    ]
+   },
+   "pooled_targets/coverage/c_ge_1/k_minus_c": {
+    "point": 0.03861892583120205,
+    "independent_ci95": [
+     -0.005674647845620303,
+     0.090949382042649
+    ]
+   },
+   "primary_endpoint": {
+    "point": 0.18460650994607353,
+    "independent_ci95": [
+     0.06783686204815131,
+     0.28265563750244643
+    ]
+   },
+   "permutation_null_k_all": {
+    "exact_null": 0.48059802164524745,
+    "own_cycle_mean": 0.4804663737504031
+   }
+  }
+ },
+ "primary_endpoint": {
+  "point": 0.18460650994607353,
+  "independent_ci95": [
+   0.06783686204815131,
+   0.28265563750244643
+  ]
+ },
+ "passed": true,
+ "seconds": 127.5
+}

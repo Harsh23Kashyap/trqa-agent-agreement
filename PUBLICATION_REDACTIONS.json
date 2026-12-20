@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "scope": "Publication copies only; original evidence and seals remain unchanged in the private package. These copies do not certify the original protocol seal.",
+  "files": [
+    {
+      "path": "results/main-validation.json",
+      "redacted_pointers": [
+        "/checks/24/detail"
+      ],
+      "all_other_fields_unchanged": true,
+      "original_record_sha256": "3163596e1d5049fbc719d755cf08b41ee8a632161d1ffd34bf2d46e097834d2c",
+      "before_public_copy_sha256": "3163596e1d5049fbc719d755cf08b41ee8a632161d1ffd34bf2d46e097834d2c",
+      "public_copy_sha256": "1a2c2c0203931e6a6c2127e9d87925fb5f94610506a6bf6662ff20be4b32ac7a"
+    },
+    {
+      "path": "results/main-independent-validation.json",
+      "redacted_pointers": [
+        "/checks/24/detail"
+      ],
+      "all_other_fields_unchanged": true,
+      "original_record_sha256": "bd24288790df6f1010048cf64a0c9c16c51d30c9abfbc8a200e0f68ac88f98d4",
+      "before_public_copy_sha256": "bd24288790df6f1010048cf64a0c9c16c51d30c9abfbc8a200e0f68ac88f98d4",
+      "public_copy_sha256": "3f4068c8676d90df7bd4cd309df67a21f39a0ce07ede68e870d9b9f6f27272ab"
+    },
+    {
+      "path": "results/rerun2-validation.json",
+      "redacted_pointers": [
+        "/checks/24/detail"
+      ],
+      "all_other_fields_unchanged": true,
+      "original_record_sha256": "6c2ac241ecff8c48efe20a54711e273d204e32e797fb01c00eb864d0ef4c0a95",
+      "before_public_copy_sha256": "6c2ac241ecff8c48efe20a54711e273d204e32e797fb01c00eb864d0ef4c0a95",
+      "public_copy_sha256": "f106ed6094db11c32eff9183d261cd80d5439ce75ec35081085a43789d2d56e1"
+    },
+    {
+      "path": "results/amendment-4-validation.public.json",
+      "scope": "query identifier in corruption-test name",
+      "numeric_and_boolean_structure_unchanged": true,
+      "original_record_sha256": "521752ffbd637f8b4c808897f827c7765626615dda97c541e60a9b66708b6afa",
+      "before_public_copy_sha256": "521752ffbd637f8b4c808897f827c7765626615dda97c541e60a9b66708b6afa",
+      "public_copy_sha256": "7b8d8aa520cd96a3742c0ac95d0bbae10d6a59dc1eb04d5f60f8b1855d9c77ff"
+    },
+    {
+      "path": "results/amendment-4-rerun-validation.public.json",
+      "scope": "query identifier in corruption-test name",
+      "numeric_and_boolean_structure_unchanged": true,
+      "original_record_sha256": "452518a92699d9587c95f6851135e7ea8f71cf8eb81a1125c444635d6d593ba1",
+      "before_public_copy_sha256": "452518a92699d9587c95f6851135e7ea8f71cf8eb81a1125c444635d6d593ba1",
+      "public_copy_sha256": "c95f06ec568b505309a5642263661f9a7af6c88f8c39b349baf386c45c5ebdb0"
+    },
+    {
+      "path": "AMENDMENT-4.md",
+      "scope": "inline example identifiers only",
+      "original_record_sha256": "adab3e9039213438dd8b6b839309f878b185336e15a3aa598c6a75bb448e6217",
+      "before_public_copy_sha256": "adab3e9039213438dd8b6b839309f878b185336e15a3aa598c6a75bb448e6217",
+      "public_copy_sha256": "824b9def4672e267956c48ca3bb3740855f1e802af5765c1806f832df1f6af87"
+    }
+  ]
+}

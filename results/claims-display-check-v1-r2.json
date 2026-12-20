@@ -1,0 +1,1068 @@
+{
+ "claims_file": "claims.json",
+ "claims_md": "CLAIMS.md",
+ "claims": [
+  {
+   "id": "C1",
+   "values": [
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.693",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "0.633",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.753",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "values": [
+    {
+     "value": "0.615",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.564",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.670",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "values": [
+    {
+     "value": "0.078",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "95%",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "0.013",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.144",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.011",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "values": [
+    {
+     "value": "0.002",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "10,000",
+     "in_text": true,
+     "status": "UNTRACED"
+    }
+   ],
+   "non_json_evidence": [
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C5",
+   "values": [
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "30",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "40",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "20",
+     "in_text": true,
+     "status": "UNTRACED"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "values": [
+    {
+     "value": "18",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "80",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "22.5%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "28",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "242",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "11.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "31",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "936",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "3.3%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "values": [
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "50.0%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "19",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "115",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "16.5%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "53",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "1,133",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "4.7%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "values": [
+    {
+     "value": "322",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "25.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "14.3%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "10.7%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "18.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "6.1%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "4.9%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "7.6%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "values": [
+    {
+     "value": "936",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "31",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "3.3%",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "2.3%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "4.7%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "46",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "values": [
+    {
+     "value": "276",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "322",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "values": [
+    {
+     "value": "618",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "21",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "12.4%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "7.9%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "18.4%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "27.3%",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "values": [
+    {
+     "value": "0",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "100",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "767",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "40",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.555",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.851",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "491",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "37",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "values": [
+    {
+     "value": "0.078",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.161",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.012",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.306",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "values": [
+    {
+     "value": "0.706",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "67",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.693",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.703",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "61",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "values": [
+    {
+     "value": "0.703",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.666",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.052",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.127",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "values": [
+    {
+     "value": "79",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "values": [
+    {
+     "value": "15",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "15",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "2",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "11.24",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "19",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "UNTRACED"
+    }
+   ],
+   "non_json_evidence": [
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C18",
+   "values": [
+    {
+     "value": "67",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "61",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "15",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "2",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.01",
+     "in_text": true,
+     "status": "UNTRACED"
+    }
+   ]
+  },
+  {
+   "id": "C19",
+   "values": [
+    {
+     "value": "120",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "120",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "21",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "21",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.0025",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "values": [
+    {
+     "value": "27",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "27",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C21",
+   "values": [
+    {
+     "value": "one",
+     "in_text": true,
+     "status": "UNTRACED"
+    }
+   ],
+   "non_json_evidence": [
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C22",
+   "values": [
+    {
+     "value": "1",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "84.92",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "71.63",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "12.1",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "7.0",
+     "in_text": true,
+     "status": "UNTRACED"
+    }
+   ],
+   "non_json_evidence": [
+    "FEASIBILITY.md",
+    "GAP.md"
+   ]
+  },
+  {
+   "id": "C23",
+   "values": [
+    {
+     "value": "80",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "6.4%",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "22.5%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "18",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "77",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C24",
+   "values": [
+    {
+     "value": "125",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "1,258",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "9.9%",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "19.2%",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "24",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "0.8%",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "50.0%",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ]
+  },
+  {
+   "id": "C25",
+   "values": [
+    {
+     "value": "169",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "20",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "50",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "90",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5.33",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "9.47",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "15.38",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "26.63",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "37.28",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "11.24",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "18.34",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "24.85",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "39.05",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "56.80",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "10.65",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "20.12",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "23.67",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "43.20",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "58.58",
+     "in_text": true,
+     "status": "traced (search)"
+    }
+   ],
+   "non_json_evidence": [
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C26",
+   "values": [
+    {
+     "value": "5",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5.33",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "5.32",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "20",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "16.38",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "16.37",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "50",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "23.85",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "23.84",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "10",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "17.49",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "17.48",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "90",
+     "in_text": true,
+     "status": "UNTRACED"
+    },
+    {
+     "value": "50.32",
+     "in_text": true,
+     "status": "traced (search)"
+    },
+    {
+     "value": "50.31",
+     "in_text": true,
+     "status": "UNTRACED"
+    }
+   ],
+   "non_json_evidence": [
+    "scripts/run_extension.py"
+   ]
+  }
+ ],
+ "problems": [
+  "C1: '95%' UNTRACED",
+  "C3: '95%' UNTRACED",
+  "C4: '5' UNTRACED",
+  "C4: '10,000' UNTRACED",
+  "C5: '30' UNTRACED",
+  "C5: '20' UNTRACED",
+  "C9: '3.3%' UNTRACED",
+  "C10: '276' UNTRACED",
+  "C12: '0' UNTRACED",
+  "C12: '100' UNTRACED",
+  "C17: '15' UNTRACED",
+  "C17: '15' UNTRACED",
+  "C17: '5' UNTRACED",
+  "C17: '2' UNTRACED",
+  "C17: '11.24' UNTRACED",
+  "C17: '19' UNTRACED",
+  "C17: '169' UNTRACED",
+  "C18: '10' UNTRACED",
+  "C18: '0.01' UNTRACED",
+  "C21: 'one' UNTRACED",
+  "C22: '1' UNTRACED",
+  "C22: '84.92' UNTRACED",
+  "C22: '71.63' UNTRACED",
+  "C22: '12.1' UNTRACED",
+  "C22: '7.0' UNTRACED",
+  "C23: '6.4%' UNTRACED",
+  "C24: '125' UNTRACED",
+  "C24: '9.9%' UNTRACED",
+  "C24: '19.2%' UNTRACED",
+  "C24: '24' UNTRACED",
+  "C24: '0.8%' UNTRACED",
+  "C25: '10' UNTRACED",
+  "C25: '50' UNTRACED",
+  "C25: '90' UNTRACED",
+  "C26: '5.32' UNTRACED",
+  "C26: '16.37' UNTRACED",
+  "C26: '23.84' UNTRACED",
+  "C26: '10' UNTRACED",
+  "C26: '17.48' UNTRACED",
+  "C26: '90' UNTRACED",
+  "C26: '50.31' UNTRACED"
+ ],
+ "counts": {
+  "UNTRACED": 41,
+  "traced (search)": 132
+ },
+ "passed": false
+}

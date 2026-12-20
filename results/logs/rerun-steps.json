@@ -1,0 +1,28 @@
+{
+ "tag": "rerun",
+ "venv": "private/amendment-rerun-venv",
+ "finished": "2026-12-10T03:20:03+0530",
+ "steps": {
+  "tests": {
+   "command": "./private/amendment-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+   "returncode": 0,
+   "seconds": 74.856,
+   "stdout_tail": ".......................                                                  [100%]\n23 passed in 70.44s (0:01:10)\n",
+   "stderr_tail": ""
+  },
+  "a1": {
+   "command": "./private/amendment-rerun-venv/bin/python -B scripts/run_amendment.py wiki2_test a1-wiki2-rerun",
+   "returncode": 0,
+   "seconds": 474.41,
+   "stdout_tail": "{\"n\": 1258, \"auroc_k\": 0.6934855999208243, \"excess_k\": 0.24104148126136582, \"excess_k_ci95\": [0.18159555925919005, 0.30180589394148516], \"seconds\": 458.38}\n",
+   "stderr_tail": ""
+  },
+  "a2": {
+   "command": "./private/amendment-rerun-venv/bin/python -B scripts/run_amendment2.py a2-ecommerce-rerun",
+   "returncode": 0,
+   "seconds": 256.025,
+   "stdout_tail": "ts pooled\", \"supported\"], [\"S3: AUROC of k, three agents pooled (sealed H1 on a new split)\", \"supported\"], [\"S4: AUROC(k) minus AUROC(c), three agents pooled (sealed H2 on a new split)\", \"inconclusive\"], [\"S5: excess(k) minus excess(c), three agents pooled\", \"inconclusive\"], [\"S6: accuracy(k) minus accuracy(c) at the coverage of the rule c >= 1, three agents pooled\", \"inconclusive\"], [\"S7: excess AUROC of k, Search-o1 as target (the sealed target)\", \"inconclusive (floor not met)\"], [\"S8: AUROC of k, Search-o1 as target (the sealed target)\", \"inconclusive (floor not met)\"]], \"seconds\": 241.36}\n",
+   "stderr_tail": ""
+  }
+ }
+}

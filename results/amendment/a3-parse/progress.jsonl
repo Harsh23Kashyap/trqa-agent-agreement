@@ -1,0 +1,8 @@
+{"event": "start", "run": "a3-parse", "t": "2026-12-11T10:16:11"}
+{"event": "wiki1_test_bootstrap_done", "seconds": 1.64}
+{"event": "wiki1_test_permutation_done", "seconds": 3.68}
+{"event": "wiki2_test_bootstrap_done", "seconds": 13.51}
+{"event": "wiki2_test_permutation_done", "seconds": 16.26}
+{"event": "ecommerce_test_bootstrap_done", "seconds": 24.11}
+{"event": "ecommerce_test_permutation_done", "seconds": 26.99}
+{"event": "done", "seconds": 27.04}

@@ -1,0 +1,388 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- python3 -c <driver> where the driver calls prt.integrity.run_with_receipt([./environment/.venv/bin/python, ./scripts/run_amendment2.py, a2-ecommerce], ./results/receipts/amendment-a2-ecommerce.json.gz, cwd=., timeout=3600) and writes stdout and stderr to ./results/logs/amendment-a2-ecommerce.log",
+ "started": "2026-12-10T01:46:16+0530",
+ "finished": "2026-12-10T01:50:00+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/main/summary.json",
+  "results/extension/main/progress.jsonl",
+  "results/receipts/extension-main.json.gz",
+  "results/logs/extension-main.log",
+  "private/runs/main/per_query.jsonl",
+  "results/amendment/a1-wiki2/summary.json",
+  "results/amendment/a1-wiki2/progress.jsonl",
+  "results/receipts/amendment-a1-wiki2.json.gz",
+  "results/logs/amendment-a1-wiki2.log",
+  "private/runs/a1-wiki2/per_query.jsonl",
+  "results/amendment/a2-ecommerce/summary.json",
+  "results/amendment/a2-ecommerce/progress.jsonl",
+  "results/receipts/amendment-a2-ecommerce.json.gz",
+  "results/logs/amendment-a2-ecommerce.log",
+  "private/runs/a2-ecommerce/per_query.jsonl"
+ ],
+ "receipts": 2,
+ "note": "Fix round, 2026-12-10. The record written on 2026-12-09 for the sealed run main is kept byte for byte as results/extension-run.v1.json; its outputs are listed first here and are unchanged. This record adds the two amendment runs; command, started, finished and exit_code above are the confirmatory run a2-ecommerce, and runs lists both. receipts counts the two amendment receipts.",
+ "previous_record": {
+  "path": "results/extension-run.v1.json",
+  "sha256": "d68a5e9bf23dd18730767941a65b9da43e8f6c4e43cdccc76006766534da8c51"
+ },
+ "seals": {
+  "protocol": "results/freeze.json",
+  "amendment_1": "results/freeze-amendment-1.json",
+  "amendment_2": "results/freeze-amendment-2.json"
+ },
+ "runs": [
+  {
+   "name": "a1-wiki2",
+   "amendment": "AMENDMENT-1.md",
+   "kind": "exploratory",
+   "split": "wiki2_test",
+   "command": "cd ../../toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- python3 -c <driver> where the driver calls prt.integrity.run_with_receipt([./environment/.venv/bin/python, ./scripts/run_amendment.py, wiki2_test, a1-wiki2], ./results/receipts/amendment-a1-wiki2.json.gz, cwd=., timeout=3600) and writes stdout and stderr to ./results/logs/amendment-a1-wiki2.log",
+   "started": "2026-12-10T01:37:04+0530",
+   "finished": "2026-12-10T01:39:39+0530",
+   "exit_code": 0,
+   "runner_seconds": 152.76,
+   "receipt": "results/receipts/amendment-a1-wiki2.json.gz",
+   "n": 1258,
+   "search_o1_correct": 77,
+   "pooled_positive_units": 205,
+   "sealed_main_interval_reproduced": {
+    "auroc_k_ci95_gap": 0.0,
+    "diff_ci95_gap": 0.0,
+    "auroc_k_point_gap": 0.0
+   },
+   "parse_rates": {
+    "deep_research_react": "740 of 1258",
+    "deep_research_search_o1": "1020 of 1258",
+    "deep_research_search_r1": "1033 of 1258",
+    "qwen-2.5-7b-instruct_no_retrieval": "651 of 1258",
+    "qwen-2.5-7b-instruct_single_retrieval_e5": "437 of 1258"
+   },
+   "search_o1": {
+    "excess_k_all": {
+     "point": 0.24104148126136582,
+     "ci95_seed1": [
+      0.18159555925919005,
+      0.30180589394148516
+     ],
+     "lower_min_over_5_seeds": 0.1803763273860289,
+     "upper_max_over_5_seeds": 0.30180589394148516
+    },
+    "null_auroc_k_all": {
+     "point": 0.45244411865945844,
+     "ci95_seed1": [
+      0.4398254803958018,
+      0.46551001560083966
+     ],
+     "lower_min_over_5_seeds": 0.4396318001250635,
+     "upper_max_over_5_seeds": 0.4658257023782522
+    },
+    "auroc_k_small_integer": {
+     "point": 0.5549002751031636,
+     "ci95_seed1": [
+      0.474574957599718,
+      0.636510791753944
+     ],
+     "lower_min_over_5_seeds": 0.4727997878917256,
+     "upper_max_over_5_seeds": 0.6388755437868963
+    },
+    "excess_k_small_integer": {
+     "point": 0.1280117306246708,
+     "ci95_seed1": [
+      0.054373041217835844,
+      0.20509227851787024
+     ],
+     "lower_min_over_5_seeds": 0.05330461681889065,
+     "upper_max_over_5_seeds": 0.20509227851787024
+    },
+    "auroc_k_other_parsed": {
+     "point": 0.8053678678678678,
+     "ci95_seed1": [
+      0.7262208552694688,
+      0.878256539856772
+     ],
+     "lower_min_over_5_seeds": 0.723764867852951,
+     "upper_max_over_5_seeds": 0.8788737111128694
+    },
+    "diff_k_minus_c_target_parsed": {
+     "point": 0.06198785308011179,
+     "ci95_seed1": [
+      -0.0046337144270548565,
+      0.12973757923111368
+     ],
+     "lower_min_over_5_seeds": -0.006618830630843853,
+     "upper_max_over_5_seeds": 0.12973757923111368
+    },
+    "within_value_k_all": {
+     "point": 0.667528735632184,
+     "ci95_seed1": [
+      0.5840580369385904,
+      0.7365118099348639
+     ],
+     "lower_min_over_5_seeds": 0.5822450801631315,
+     "upper_max_over_5_seeds": 0.7365118099348639
+    },
+    "coverage_c_ge_1_k_minus_c": {
+     "point": -0.0063471074380165304,
+     "ci95_seed1": [
+      -0.06745854039662531,
+      0.06336582920278273
+     ],
+     "lower_min_over_5_seeds": -0.0695118255706943,
+     "upper_max_over_5_seeds": 0.06476320248647405
+    }
+   },
+   "pooled_excess_k_all": {
+    "point": 0.2392780208212707,
+    "ci95_seed1": [
+     0.18660292287112829,
+     0.28649524350824823
+    ],
+    "lower_min_over_5_seeds": 0.18660292287112829,
+    "upper_max_over_5_seeds": 0.2866521705958996
+   },
+   "outputs": [
+    "results/amendment/a1-wiki2/summary.json",
+    "results/amendment/a1-wiki2/progress.jsonl",
+    "results/receipts/amendment-a1-wiki2.json.gz",
+    "results/logs/amendment-a1-wiki2.log",
+    "private/runs/a1-wiki2/per_query.jsonl"
+   ]
+  },
+  {
+   "name": "a2-ecommerce",
+   "amendment": "AMENDMENT-2.md",
+   "kind": "confirmatory",
+   "split": "ecommerce_test",
+   "command": "cd ../../toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- python3 -c <driver> where the driver calls prt.integrity.run_with_receipt([./environment/.venv/bin/python, ./scripts/run_amendment2.py, a2-ecommerce], ./results/receipts/amendment-a2-ecommerce.json.gz, cwd=., timeout=3600) and writes stdout and stderr to ./results/logs/amendment-a2-ecommerce.log",
+   "started": "2026-12-10T01:46:16+0530",
+   "finished": "2026-12-10T01:50:00+0530",
+   "exit_code": 0,
+   "runner_seconds": 211.63,
+   "receipt": "results/receipts/amendment-a2-ecommerce.json.gz",
+   "n": 900,
+   "search_o1_correct": 14,
+   "pooled_positive_units": 45,
+   "parse_rates": {
+    "deep_research_react": "308 of 900",
+    "deep_research_search_o1": "552 of 900",
+    "deep_research_search_r1": "749 of 900",
+    "qwen-2.5-7b-instruct_no_retrieval": "517 of 900",
+    "qwen-2.5-7b-instruct_single_retrieval_e5": "350 of 900"
+   },
+   "primary": {
+    "name": "P1 (primary): excess AUROC of k over the within-magnitude chance-collision null, three agents pooled as targets",
+    "point": 0.18460650994607242,
+    "ci95_seed1": [
+     0.06615801258043835,
+     0.28147876733000565
+    ],
+    "lower_min_over_5_seeds": 0.06421591799515491,
+    "upper_max_over_5_seeds": 0.2848726641208928,
+    "floor_positive_units_30_met": true,
+    "target": "95% lower bound above 0",
+    "target_met": true,
+    "outcome_seed1": "supported",
+    "outcomes_seeds_1_to_5": [
+     "supported",
+     "supported",
+     "supported",
+     "supported",
+     "supported"
+    ]
+   },
+   "decisions": [
+    {
+     "name": "P1 (primary): excess AUROC of k over the within-magnitude chance-collision null, three agents pooled as targets",
+     "outcome_seed1": "supported",
+     "estimate": 0.18460650994607242,
+     "interval_seed1": [
+      0.06615801258043835,
+      0.28147876733000565
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+     ]
+    },
+    {
+     "name": "S1: within-value concordance of k, three agents pooled",
+     "outcome_seed1": "inconclusive",
+     "estimate": 0.502749770852429,
+     "interval_seed1": [
+      0.43696804887798146,
+      0.603513264549671
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "inconclusive"
+     ]
+    },
+    {
+     "name": "S2: excess AUROC of k inside small-integer predictions, three agents pooled",
+     "outcome_seed1": "supported",
+     "estimate": 0.16895018797024047,
+     "interval_seed1": [
+      0.018802849184190243,
+      0.29236494711720246
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+     ]
+    },
+    {
+     "name": "S3: AUROC of k, three agents pooled (sealed H1 on a new split)",
+     "outcome_seed1": "supported",
+     "estimate": 0.6579158819836786,
+     "interval_seed1": [
+      0.5413201618977929,
+      0.7530347963740326
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+     ]
+    },
+    {
+     "name": "S4: AUROC(k) minus AUROC(c), three agents pooled (sealed H2 on a new split)",
+     "outcome_seed1": "inconclusive",
+     "estimate": 0.13849340866290016,
+     "interval_seed1": [
+      -0.014878842380136214,
+      0.2583787425283444
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "inconclusive"
+     ]
+    },
+    {
+     "name": "S5: excess(k) minus excess(c), three agents pooled",
+     "outcome_seed1": "inconclusive",
+     "estimate": 0.14598798219766929,
+     "interval_seed1": [
+      -0.0053744631332927895,
+      0.26511909697935687
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "supported"
+     ]
+    },
+    {
+     "name": "S6: accuracy(k) minus accuracy(c) at the coverage of the rule c >= 1, three agents pooled",
+     "outcome_seed1": "inconclusive",
+     "estimate": 0.03861892583120205,
+     "interval_seed1": [
+      -0.006288055140022565,
+      0.0904367008498349
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "inconclusive",
+      "inconclusive"
+     ]
+    },
+    {
+     "name": "S7: excess AUROC of k, Search-o1 as target (the sealed target)",
+     "outcome_seed1": "inconclusive (floor not met)",
+     "estimate": 0.1789875958974808,
+     "interval_seed1": [
+      0.03207357049007264,
+      0.32839879270028427
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+     ]
+    },
+    {
+     "name": "S8: AUROC of k, Search-o1 as target (the sealed target)",
+     "outcome_seed1": "inconclusive (floor not met)",
+     "estimate": 0.6595856175427282,
+     "interval_seed1": [
+      0.5184848911411412,
+      0.8023634809720678
+     ],
+     "outcomes_seeds_1_to_5_ignoring_floors": [
+      "supported",
+      "supported",
+      "supported",
+      "supported",
+      "supported"
+     ]
+    }
+   ],
+   "outputs": [
+    "results/amendment/a2-ecommerce/summary.json",
+    "results/amendment/a2-ecommerce/progress.jsonl",
+    "results/receipts/amendment-a2-ecommerce.json.gz",
+    "results/logs/amendment-a2-ecommerce.log",
+    "private/runs/a2-ecommerce/per_query.jsonl"
+   ]
+  }
+ ],
+ "sealed_protocol_primary_unchanged": {
+  "auroc_agreement": 0.6935,
+  "auroc_agreement_ci95_seed1": [
+   0.6331,
+   0.7531
+  ],
+  "auroc_control": 0.6152,
+  "auroc_control_ci95_seed1": [
+   0.5638,
+   0.6701
+  ],
+  "auroc_diff": 0.0783,
+  "auroc_diff_ci95_seed1": [
+   0.0129,
+   0.1444
+  ],
+  "diff_ci95_lower_bound_min_over_5_seeds": 0.0109,
+  "agreement_ci95_lower_bound_min_over_5_seeds": 0.6329,
+  "seed_spread_max": 0.002,
+  "floors": {
+   "correct": 77,
+   "positive_floor_30_met": true,
+   "correct_with_k_ne_c": 40,
+   "discordant_floor_20_met": true
+  },
+  "target": "AUROC(k) at least 0.65 with lower bound above 0.5; difference lower bound above 0",
+  "target_met": true,
+  "H1": "supported (lower bound 0.633 above 0.5 under all 5 seeds)",
+  "H2": "supported (difference lower bound above 0 under all 5 seeds; smallest 0.0109)"
+ },
+ "secondary_misses": [
+  "Measure 7, Table 5 Wiki2 replay: 10 of 15 cells exact under 2-decimal rounding, not 15 of 15. The 5 other cells differ by 0.01 (ReAct EM, SM20, SM50; Search-o1 SM10, SM90). Per-record EM and SM fields agree with the scorer on 0 mismatches for all 3 agents. Post hoc and outside the protocol: truncation matches 12 of 15, so neither rule reproduces the paper's display values.",
+  "AMENDMENT-2 S1: within-value concordance of k (pooled) 0.503, interval 0.437 to 0.604, inconclusive; the Wiki2 exploratory value was 0.604.",
+  "AMENDMENT-2 S4: AUROC(k) minus AUROC(c) (pooled) 0.138, interval -0.015 to 0.258, inconclusive under all 5 seeds; the sealed H2 did not replicate on Ecommerce.",
+  "AMENDMENT-2 S5: excess(k) minus excess(c) (pooled) inconclusive under seeds 1 to 4 and supported under seed 5.",
+  "AMENDMENT-2 S6: matched-coverage accuracy difference at the c >= 1 coverage (pooled) inconclusive.",
+  "AMENDMENT-2 S7 and S8: Search-o1 alone has 14 correct answers on Ecommerce, below the floor of 30, so both are inconclusive (floor not met), as declared before the run."
+ ]
+}

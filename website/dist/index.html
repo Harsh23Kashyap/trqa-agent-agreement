@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <title>TRQA reproduction study of agent agreement</title>
+  <meta name="description" content="Re-scoring the released Total Recall QA outputs and testing whether agent agreement flags right answers beyond chance collisions of common values.">
+  <meta property="og:title" content="Agent agreement on Total Recall QA: a reproduction study">
+  <meta property="og:description" content="Released-output replay of TRQA Table 5, a sealed agreement test on 1,258 TRQA-Wiki2 questions and a confirmatory chance-null test on 900 TRQA-Ecommerce questions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://trqa-agent-agreement.pages.dev/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3f4f0">
+  <link rel="canonical" href="https://trqa-agent-agreement.pages.dev/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/archivo-latin-standard-normal-DY7AcnAa.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/source-serif-4-latin-wght-normal-DMe4EKeb.woff2">
+  <link rel="preload" as="fetch" crossorigin href="./data.json">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script type="module" crossorigin src="/static/main-CzVcyKqc.js"></script>
+  <link rel="stylesheet" crossorigin href="/static/main-C1EyQW27.css">
+</head>
+<body>
+  <!-- tech page (site-kind tech, page type product). Deal of 9 Dec kept: madder #8f6178 on grey-green paper, Archivo with Source Serif 4, the pinned-chapters moment in the method section, the ledger as signature. Fix round 1: sections set to one or two screens. Fix round 2: Table 5 parse reading added after the paper section, section shading re-alternated. Final pass: the first screen leads with the reproduction and the Table 5 reading; five screens added for the unscored outputs, the extractors, the Ecommerce signal and the category check. -->
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="brand" href="#top" aria-label="Agreement on TRQA, back to the top">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="4" rx="1" fill="#8f6178"/><rect x="9.5" y="4" width="5" height="4" rx="1" fill="#8f6178"/><rect x="16" y="4" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="10" width="5" height="4" rx="1" fill="#8f6178"/><rect x="9.5" y="10" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="16" y="10" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="16" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9.5" y="16" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="16" y="16" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Agreement on TRQA</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#paper">Paper</a>
+        <a href="#table5">Table 5</a>
+        <a href="#confirm">Ecommerce</a>
+        <a href="#study">Wiki2</a>
+        <a href="#bench">Bench</a>
+        <a href="#evidence">Evidence</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="btn btn--primary nav__export" id="export-nav" type="button" disabled aria-describedby="export-note">Export a fallback record</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="boot" id="boot" aria-label="Loading state">
+      <div class="boot__wrap">
+      <p id="status" class="boot__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="boot__error" role="alert" hidden>
+        <p><strong>The saved results could not be loaded.</strong> Check the connection and press Retry. Nothing on this page is computed in your browser from raw data, so the page needs that one file.</p>
+        <button id="retry" class="btn btn--secondary" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          Retry
+        </button>
+      </div>
+      </div>
+    </section>
+
+    <section class="hero section" id="top" data-enter>
+      <div class="wrap">
+       <div class="hero-text hero__grid">
+        <div class="hero__text">
+          <h1>When agents agree, are they right?</h1>
+          <p class="lead">A study of Total Recall QA’s released answers: what the rankings measure, and whether agreement helps identify correct answers.</p>
+          <p class="finding" data-claim="C17 C53">The released Wiki1 predictions reproduce 15 of 15 Table 5 cells, including Search-o1 EM 11.24 (19 of 169). On the 529 Wiki2 questions where all three agents give a number, they are right on 41, 42 and 41.</p>
+          <p class="limit-line" data-claim="C49">On held-out Ecommerce, agreement is not shown to add to simply checking whether an answer contains a number.</p>
+          <details class="disclosure hero-detail"><summary><svg class="icon disclosure__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg> Agreement on the held-out Ecommerce questions</summary>
+          <p class="control-line" data-claim="C27 C61 C60 C48">Agreement comes second: on 900 TRQA-Ecommerce questions its AUROC beats a chance-collision null by 0.185 (category-cluster interval 0.082 to 0.269), yet only 19 of 45 right answers have an agreeing peer, and asking only whether an output holds a number ranks them higher (AUROC 0.705 against 0.658).</p>
+          </details>
+          <div class="btn-row">
+            <button class="btn btn--secondary" id="export-hero" type="button" disabled aria-describedby="export-note">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+              Export a fallback record
+            </button>
+            <a class="btn btn--primary" href="#bench">Try the fallback bench</a>
+          </div>
+          <p class="note" id="export-note">The record holds the Wiki2 rule chosen in the bench, its counts, its claim ids and a hash of the data file; <code>tools/check_export.py</code> checks it.</p>
+        </div>
+        <div class="hero__figure" role="group" aria-labelledby="hero-tests-title">
+          <p id="hero-tests-title" class="figure-title">TRQA-Wiki2 exact match, three readings of the same released outputs</p>
+          <div class="forest forest--readings" id="hero-readings" data-ui="readings"></div>
+        </div>
+       </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="paper" style="--h: 1; --hm: 2" aria-labelledby="paper-title">
+      <div class="wrap">
+        <h2 id="paper-title">The TRQA paper and our re-score</h2>
+        <div class="split">
+          <div class="split__text">
+            <p>TRQA (Rafiee, Soudani, Abbasiantaeb, Aliannejadi, Hasibi and Zamani, SIGIR 2026) asks numeric questions whose answer needs every relevant entity retrieved, so an agent that misses evidence gets the count or the total wrong. Its Table 5 scores three deep research agents, ReAct, Search-o1 and Search-R1, built on Qwen2.5-7B with the E5 retriever.</p>
+            <p>Exact match keeps the first number in an answer, drops thousands commas and rounds to three decimals. We wrote our own scorer from the paper and the authors' MIT-licensed code and ran it on the released per-question outputs. No agent, retriever or model was run.</p>
+            <p class="finding-sm" data-claim="C17">Re-scoring the released Wiki1 predictions reproduces 15 of 15 Table 5 cells to 2 decimals, including Search-o1 EM 11.24 (19 of 169).</p>
+            <p data-claim="C18 C73">On Wiki2 the EM counts of 67, 77 and 61 of 1,258 match the stored labels, and 10 of 15 printed cells match to 2 decimals; the other 5 differ by 0.01. Re-scoring every record of the five released runs on all three splits gives 0 mismatches with the stored labels.</p>
+            <p data-claim="C55">Across all 75 printed cells on the three splits, 61 equal our value rounded and 54 equal it truncated: every cell fits one of the two rules, and neither rule fits all of them.</p>
+          </div>
+          <div class="split__visual" data-ui="table5">
+            <p class="figure-title">Table 5 cells, ours against the printed table</p>
+            <div class="scroll-region grid-region" role="region" aria-label="Table 5 cells, Wiki1 and Wiki2" tabindex="0">
+              <div class="match-figure" id="grid-wiki1"></div>
+              <div class="match-figure" id="grid-wiki2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="table5" style="--h: 1; --hm: 2" aria-labelledby="table5-title">
+      <div class="wrap">
+        <h2 id="table5-title">TRQA Table 5 split into parse rate and accuracy</h2>
+        <div class="split">
+          <div class="split__text">
+            <p>TRQA's exact match scores an output with no number as wrong, and the agents differ in how often they give one, so each printed score is the share of outputs holding a number times the accuracy among them. The split describes the printed table and leaves its ranking as printed (AMENDMENT-3, sealed after every split had been read).</p>
+            <p data-claim="C53">On the 529 Wiki2 questions where all three agents give a number, ReAct, Search-o1 and Search-R1 are right on 41, 42 and 41. The printed Wiki2 gap is itself unresolved: over all questions ReAct minus Search-o1 is minus 0.008 (95% interval minus 0.021 to 0.006).</p>
+            <p data-claim="C52">Among each agent's own outputs that hold a number, ReAct is right on 67 of 740 (9.05%) and Search-o1 on 77 of 1,020 (7.55%), the reverse of their order over all 1,258 questions. The paired difference, 0.015 (minus 0.005 to 0.035), includes 0, so this is a point reversal only.</p>
+            <p data-claim="C54">On TRQA-Ecommerce, ReAct trails Search-R1 by 0.017 over all 900 questions (0.007 to 0.027); among parsed outputs the gap is 0.005 (minus 0.013 to 0.022), and on the 208 questions all three agents parse they are right on 8, 8 and 14.</p>
+          </div>
+          <div class="split__visual" role="group" aria-labelledby="parse-title">
+            <p id="parse-title" class="figure-title">ReAct and Search-o1 on the 1,258 Wiki2 questions, exact match read two ways</p>
+            <div class="forest" id="parse-chart" data-ui="parse"></div>
+            <div class="forest forest--inline" id="parse-diff" data-ui="parse-diff"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section--alt" id="unscored" style="--h: 1; --hm: 2" aria-labelledby="unscored-title">
+      <div class="wrap">
+        <h2 id="unscored-title">TRQA outputs that hold no number, by kind</h2>
+        <div class="split">
+          <div class="split__text">
+            <p data-claim="C66">On Wiki2, most outputs that ReAct and Search-o1 leave without a number are refusals: 300 of ReAct's 518 (314 under a second keyword list) and 170 of Search-o1's 238 (175). Search-R1's 225 are mostly empty (115) or spell the number in words (76).</p>
+            <p data-claim="C67">TRQA-Ecommerce repeats the pattern: 468 of ReAct's 592 and 270 of Search-o1's 348 are refusals, while Search-R1's 151 hold 70 numbers in words and 43 empty outputs. The two runs with no agent loop mostly return nothing: 459 of 607 and 785 of 821 unparsed outputs are empty on Wiki2, 240 of 383 and 531 of 550 on Ecommerce.</p>
+            <p>A keyword list separates refusals from other text, so those two columns shift under a second list by the counts in brackets above; the empty and number-in-words counts agree exactly under both. No output text is shown, because TRQA asks readers not to reveal benchmark examples.</p>
+          </div>
+          <div class="split__visual">
+            <div class="scroll-region table-region" role="region" aria-labelledby="unscored-caption" tabindex="0" data-ui="unscored">
+              <table class="data-table kinds-table stack-table" data-claim="C66 C67">
+                <caption id="unscored-caption">Outputs with no number in each agent run, by kind</caption>
+                <thead><tr><th scope="col">Agent run</th><th scope="col">No number</th><th scope="col">Refusal</th><th scope="col">Other text</th><th scope="col">Empty</th><th scope="col">In words</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">ReAct, Wiki2, of 1,258</th><td data-label="No number">518</td><td data-label="Refusal">300</td><td data-label="Other text">210</td><td data-label="Empty">none</td><td data-label="In words">8</td></tr>
+                  <tr><th scope="row">Search-o1, Wiki2</th><td data-label="No number">238</td><td data-label="Refusal">170</td><td data-label="Other text">49</td><td data-label="Empty">14</td><td data-label="In words">5</td></tr>
+                  <tr><th scope="row">Search-R1, Wiki2</th><td data-label="No number">225</td><td data-label="Refusal">3</td><td data-label="Other text">31</td><td data-label="Empty">115</td><td data-label="In words">76</td></tr>
+                  <tr><th scope="row">ReAct, Ecommerce, of 900</th><td data-label="No number">592</td><td data-label="Refusal">468</td><td data-label="Other text">120</td><td data-label="Empty">none</td><td data-label="In words">4</td></tr>
+                  <tr><th scope="row">Search-o1, Ecommerce</th><td data-label="No number">348</td><td data-label="Refusal">270</td><td data-label="Other text">60</td><td data-label="Empty">14</td><td data-label="In words">4</td></tr>
+                  <tr><th scope="row">Search-R1, Ecommerce</th><td data-label="No number">151</td><td data-label="Refusal">12</td><td data-label="Other text">26</td><td data-label="Empty">43</td><td data-label="In words">70</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="kinds" id="kinds-chart" role="img" data-ui="kinds"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="extractors" style="--h: 1; --hm: 2" aria-labelledby="extractors-title">
+      <div class="wrap">
+        <h2 id="extractors-title">TRQA Table 5 under four answer extractors</h2>
+        <div class="split">
+          <div class="split__text">
+            <p data-claim="C68">The first-number extractor, which TRQA's released field matches, reproduces 61 of the 75 printed cells under two-decimal rounding; the last number in the output reproduces 28, a scale-aware first number 52, and the scale-aware reading with spelled-out numbers 42. This supports first-number extraction as the authors' rule.</p>
+            <p data-claim="C69">Completion, the share of outputs holding a number, moves only when spelled-out numbers are read: Search-R1 rises from 0.821 to 0.882 on Wiki2 and from 0.832 to 0.910 on Ecommerce. On Wiki2 that lifts its exact-match count from 61 to 70, past ReAct (67 to 68), and its Soft 50 count from 330 to 371, past Search-o1 (366).</p>
+            <p data-claim="C70 C71">Over the three other extractors, 8 agent or five-run rankings change: 3 only make or break a tie and 5 change the order. No paired Wiki2 agent gap in exact match turns from unresolved to resolved; on Ecommerce the last number resolves ReAct minus Search-o1, minus 0.008 (minus 0.016 to minus 0.001), unresolved under the first-number rule (minus 0.007, minus 0.014 to 0.001).</p>
+          </div>
+          <div class="split__visual">
+            <div class="scroll-region table-region" role="region" aria-labelledby="extractors-caption" tabindex="0" data-ui="extractors">
+              <table class="data-table extractor-table stack-table" data-claim="C68 C69 C70">
+                <caption id="extractors-caption">Four extractors on the released TRQA outputs</caption>
+                <thead><tr><th scope="col">Extractor</th><th scope="col">Cells reproduced, of 75</th><th scope="col">Search-R1 completion, Wiki2</th><th scope="col">Search-R1 completion, Ecommerce</th><th scope="col">Rankings that move</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">First number, TRQA's rule</th><td data-label="Cells reproduced">61</td><td data-label="Completion, Wiki2">0.821</td><td data-label="Completion, Ecommerce">0.832</td><td data-label="Rankings that move">the reference</td></tr>
+                  <tr><th scope="row">Last number</th><td data-label="Cells reproduced">28</td><td data-label="Completion, Wiki2">0.821</td><td data-label="Completion, Ecommerce">0.832</td><td data-label="Rankings that move">one order change on Ecommerce, one tie</td></tr>
+                  <tr><th scope="row">Scale-aware first number</th><td data-label="Cells reproduced">52</td><td data-label="Completion, Wiki2">0.821</td><td data-label="Completion, Ecommerce">0.832</td><td data-label="Rankings that move">one tie on Wiki1</td></tr>
+                  <tr><th scope="row">Scale-aware, spelled-out numbers read</th><td data-label="Cells reproduced">42</td><td data-label="Completion, Wiki2">0.882</td><td data-label="Completion, Ecommerce">0.910</td><td data-label="Rankings that move">4 order changes on Wiki2, one tie on Wiki1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="method" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="method-title">
+      <div class="wrap mo-pc__grid">
+        <div class="mo-pc__text">
+          <h2 id="method-title">Agreement count on the TRQA runs</h2>
+          <ol class="mo-pc__steps">
+            <li class="mo-pc__step">
+              <h3>Five released runs per question</h3>
+              <p>Each test question has one final answer from each of three agents and from two runs of the same model with no agent loop: closed-book, and with one E5 retrieval step.</p>
+              <figure class="mo-pc__visual mo-pc__visual--lit mo-pc__visual--flow"><div class="visual-region"><div class="flow-card" role="img" aria-label="Five answer lanes: ReAct, Search-o1 and Search-R1 in madder, the closed-book and single-retrieval runs in slate, each ending in one final answer">
+                <ul class="lanes">
+                  <li class="lane"><span class="lane__name">ReAct</span><span class="lane__track"><i></i><i></i><i></i></span><span class="lane__out">answer</span></li>
+                  <li class="lane"><span class="lane__name">Search-o1</span><span class="lane__track"><i></i><i></i></span><span class="lane__out">answer</span></li>
+                  <li class="lane"><span class="lane__name">Search-R1</span><span class="lane__track"><i></i><i></i></span><span class="lane__out">answer</span></li>
+                  <li class="lane lane--control"><span class="lane__name">Closed-book</span><span class="lane__track"></span><span class="lane__out">answer</span></li>
+                  <li class="lane lane--control"><span class="lane__name">One retrieval</span><span class="lane__track"></span><span class="lane__out">answer</span></li>
+                </ul>
+              </div></div></figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Agreement count of 0, 1 or 2</h3>
+              <p>Answers are normalised by TRQA's exact-match rule. The count k is how many of the other two agents give the target's answer; the control count c does the same over the two runs with no agent loop.</p>
+              <figure class="mo-pc__visual mo-pc__visual--lit mo-pc__visual--flow"><div class="visual-region"><div class="ledger-figure--svg" id="method-ledger"></div></div></figure>
+            </li>
+            <li class="mo-pc__step">
+              <h3>Chance-collision null for TRQA answers</h3>
+              <p>The null gives each question the peer answers of another question drawn from the same magnitude bin, never its own. The excess is the AUROC of k minus its exact expected AUROC under that null.</p>
+              <figure class="mo-pc__visual mo-pc__visual--lit mo-pc__visual--flow"><div class="visual-region"><div class="flow-card" role="img" aria-label="Three boxes in a row: the target's answer and its magnitude bin, another question from the same bin, and that question's peer answers, which give the null count">
+                <ol class="norm">
+                  <li class="norm__box">target answer and its magnitude bin</li>
+                  <li class="norm__box">another question from the same bin</li>
+                  <li class="norm__box">its peers' answers give the null count</li>
+                </ol>
+              </div></div></figure>
+            </li>
+          </ol>
+          <p class="note" data-claim="C22">The idea comes from R2C (Soudani, Zamani and Hasibi, SIGIR 2026): count how often other runs reach the same answer. Its own reproduction (Table 1, R2C AUROC 84.92 against SelfC 71.63) did not run: it needs about 12.1 GB of downloads against 7.0 GB of free shared cache.</p>
+        </div>
+        <div class="mo-pc__visuals frame"></div>
+      </div>
+    </section>
+
+    <section class="section" id="confirm" style="--h: 1; --hm: 2" aria-labelledby="confirm-title">
+      <div class="wrap">
+        <h2 id="confirm-title">Confirmatory test on TRQA-Ecommerce, 900 questions</h2>
+        <p class="measure" data-claim="C29">Sealed locally before any code read an Ecommerce record. Search-o1 is right on 14 of 900 questions, ReAct on 8 and Search-R1 on 23; with Search-o1 below the floor of 30, the primary test pools the three agents.</p>
+        <div class="scroll-region table-region" role="region" aria-labelledby="decisions-caption" tabindex="0" data-ui="decisions">
+          <table class="data-table decision-table" id="decision-table">
+            <caption id="decisions-caption">Every sealed Ecommerce test with its 95% bootstrap interval and the outcome its rule gives</caption>
+            <thead><tr><th scope="col">Test</th><th scope="col">Estimate</th><th scope="col">95% interval</th><th scope="col">Outcome</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="measure" data-claim="C33">S5 is inconclusive: its lower bound is below 0 under four of five bootstrap seeds and 0.002 under the fifth, within resampling noise of 0.</p>
+      </div>
+    </section>
+
+
+    <section class="section section--alt" id="signal" style="--h: 1; --hm: 2" aria-labelledby="signal-title">
+      <div class="wrap">
+        <h2 id="signal-title">Where the TRQA-Ecommerce agreement signal sits</h2>
+        <div class="split">
+          <div class="split__text">
+            <p data-claim="C60">Pooled over the three agents: with both other agents agreeing, 9 answers are right and 57 wrong; with one, 10 and 266; with neither, 26 and 2,332. Only 19 of the 45 right answers have a peer giving the same answer, and they come from 8 distinct questions in 8 categories.</p>
+            <p>So the Ecommerce signal rests on a handful of questions where agents sharing one model and one retriever reached the same right number.</p>
+            <p data-claim="C59">The 900 query ids carry 63 category codes, with 4 to 19 questions each. The 34 questions with a right agent fall in 25 of the 63 categories, at most 3 in one, and the largest category holds 5 of the 45 right answers, the top 3 hold 12 and the top 5 hold 18.</p>
+          </div>
+          <figure class="split__visual k-figure" role="group" aria-labelledby="k-title">
+            <p class="figure-title" id="k-title">The 2,700 pooled Ecommerce answers by agreement count, one cell each</p>
+            <div id="k-ledger"></div>
+            <p class="figure-key"><span class="key-item"><span class="key key--right" aria-hidden="true"></span> right</span> <span class="key-item"><span class="key key--wrong" aria-hidden="true"></span> wrong</span></p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories" style="--h: 1; --hm: 2" aria-labelledby="categories-title">
+      <div class="wrap">
+        <h2 id="categories-title">Category-aware check on TRQA-Ecommerce, post hoc</h2>
+        <div class="split">
+          <div class="split__text">
+            <p>Questions from one product category may move together, which a question bootstrap ignores. AMENDMENT-4, a post hoc sensitivity analysis sealed before it ran, resamples whole categories, draws null donors from the same category and drops one category at a time.</p>
+            <p data-claim="C61">Resampling whole categories, the pooled excess over the within-magnitude null is 0.185 (95% interval 0.082 to 0.269), against 0.066 to 0.281 under the question bootstrap: clustering by category does not widen it.</p>
+            <p data-claim="C62">With donors from the same category and magnitude bin, the null AUROC is 0.500 and the excess 0.158 (0.059 to 0.246 by category, 0.031 to 0.261 by question).</p>
+            <p data-claim="C63">Leaving out one category at a time keeps the excess between 0.160 and 0.195 over all 63 removals; removing the category with the most right answers (5) gives 0.170.</p>
+            <p data-claim="C64">With b marking an output that holds a number and s adding the agreement count to it, AUROC(s) minus AUROC(b) is 0.071 (0.010 to 0.122) by category, against minus 0.001 to 0.129 by question. With right answers in only 25 of 63 clusters a percentile cluster bootstrap may under-cover, so this is a boundary result, not a gain.</p>
+          </div>
+          <div class="split__visual" role="group" aria-labelledby="category-fig-title">
+            <p id="category-fig-title" class="figure-title">Pooled Ecommerce estimates, question against category resampling</p>
+            <div class="forest" id="category-chart" data-ui="category"></div>
+            <div class="forest forest--inline" id="loco-chart" role="img" data-ui="loco"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="permutations" style="--h: 1; --hm: 2" aria-labelledby="perm-title">
+      <div class="wrap">
+        <h2 id="perm-title">Permutation nulls on TRQA-Ecommerce, four schemes</h2>
+        <div class="split">
+          <div class="split__text">
+            <p data-claim="C51">In the third amendment&#39;s permutation, each target agent's questions are cycled separately within the magnitude bins of its own answers, so the three answers to one question usually take their peers from three different donor questions. Under that scheme the pooled AUROC(k) averages 0.473 (95% of permutations between 0.452 and 0.506).</p>
+            <p data-claim="C65">With one donor question shared by all three target agents and drawn from the same category, the null averages 0.497 (0.470 to 0.540); within category and magnitude bin it averages 0.500 (0.466 to 0.533), with 222 parsed answers left without an agreeing peer because no other question shares their category and bin. Under each of the four schemes none of 10,000 permutations reaches the observed 0.658, a Monte Carlo p of 0.0001 for that scheme only.</p>
+            <p>These nulls shuffle peer answers within magnitude bins and keep no parse status, so they say nothing on whether agreement adds to parse status; the category section and the parse baseline answer that.</p>
+          </div>
+          <div class="split__visual" role="group" aria-labelledby="perm-fig-title">
+            <p id="perm-fig-title" class="figure-title">Pooled TRQA-Ecommerce AUROC(k) under three of the four schemes</p>
+            <div class="forest forest--perm" id="perm-chart" data-ui="permutations"></div>
+            <p class="figure-key"><span class="key-item"><span class="key key--open" aria-hidden="true"></span> null mean, bar for its central 95%</span> <span class="key-item"><span class="key key--right" aria-hidden="true"></span> observed</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="study" style="--h: 1; --hm: 2" aria-labelledby="study-title">
+      <div class="wrap">
+        <h2 id="study-title">The sealed study on TRQA-Wiki2, 1,258 questions</h2>
+        <div class="split">
+          <div class="split__text">
+            <p>This plan was sealed before any Wiki2 per-question value was read, with Search-o1 as the target and ReAct and Search-R1 as its peers. Wiki1 was the development slice.</p>
+            <p data-claim="C3">The paired difference from the control is 0.078 (95% interval 0.013 to 0.144); its lower bound stays above 0 under all 5 bootstrap seeds, the smallest being 0.011.</p>
+            <p data-claim="C13 C42">That is below the protocol's minimum detectable difference, about half the 0.161 on Wiki1, and on the 1,020 questions with a parseable Search-o1 answer it is 0.062 (minus 0.005 to 0.130), which includes 0.</p>
+            <p data-claim="C50">Post hoc, on data already read, so exploratory: with b marking an output that holds a number and the three agents pooled, AUROC(k) minus AUROC(b) on Wiki2 is 0.064 (0.012 to 0.109), and the combined score minus parse status alone is 0.119 (0.081 to 0.154).</p>
+            <p data-claim="C5">Both protocol floors are met: 77 correct answers against a floor of 30, and 40 correct answers where the two scores differ against a floor of 20.</p>
+          </div>
+          <div class="split__visual" role="group" aria-labelledby="interval-title">
+            <p id="interval-title" class="figure-title">AUROC for Search-o1 correctness on Wiki2, 95% bootstrap intervals</p>
+            <div class="forest" id="interval-chart" data-ui="intervals"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="coverage" style="--h: 1; --hm: 2" aria-labelledby="coverage-title">
+      <div class="wrap">
+        <h2 id="coverage-title">Matched coverage against the Wiki2 control</h2>
+        <p class="measure" data-claim="C38">At the control's own operating points its point accuracy is higher, and both intervals include 0. The agreement count is ahead only at the coverage of the rule fixed on Wiki1.</p>
+        <div class="scroll-region table-region" role="region" aria-labelledby="coverage-caption" tabindex="0" data-ui="coverage">
+          <table class="data-table" id="coverage-table">
+            <caption id="coverage-caption">Search-o1 on the 1,258 Wiki2 questions, accuracy among answered at matched coverage, with paired 95% intervals</caption>
+            <thead><tr><th scope="col">Coverage matched to</th><th scope="col">Answered</th><th scope="col">With k</th><th scope="col">With c</th><th scope="col">k minus c</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">c at least 1</th><td>125 of 1,258</td><td>18.6%</td><td>19.2%</td><td>minus 0.006 (minus 0.067 to 0.063)</td></tr>
+              <tr><th scope="row">c = 2</th><td>10 of 1,258</td><td>22.5%</td><td>50.0%</td><td>minus 0.275 (minus 0.538 to 0.063)</td></tr>
+              <tr><th scope="row">k at least 1</th><td>322 of 1,258 (25.6%)</td><td>14.3%</td><td>10.3%</td><td>0.040 (0.012 to 0.066)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="measure" data-claim="C7 C37">The control spreads questions over fewer levels: when both non-agentic runs agree with Search-o1 it is right on 5 of 10 questions, with one on 19 of 115 (16.5%), and with none on 53 of 1,133 (4.7%). Parseable answers on Wiki2, of 1,258 each: Search-o1 1,020, ReAct 740, Search-R1 1,033, closed-book 651 and one retrieval step 437; all 238 unparsed Search-o1 outputs are wrong.</p>
+      </div>
+    </section>
+
+    <section class="section" id="explore" style="--h: 1; --hm: 2" aria-labelledby="explore-title">
+      <div class="wrap">
+        <h2 id="explore-title">Chance null and answer type on Wiki2, exploratory</h2>
+        <div class="split">
+          <div class="split__text">
+            <p data-claim="C35">These were computed after the first version, on data already analysed. The null puts the agreement count's AUROC at 0.452 (0.440 to 0.466), below 0.5. A plausible reason, suggested by the counts but not tested, is that Search-o1's most common answers are mostly wrong: it answered 0 on 209 questions and was right on 1.</p>
+            <p data-claim="C12">Small-integer predictions from 0 to 100 cover 767 of 1,258 questions (61%; 40 correct), where the AUROC is 0.555 (0.475 to 0.637), an interval that includes 0.5. The other 253 parsed predictions (37 correct) reach 0.805.</p>
+            <p data-claim="C41">Answer popularity alone gives AUROC 0.470 (0.429 to 0.511).</p>
+            <div class="forest forest--inline" id="explore-excess" data-ui="excess" role="group" aria-label="Excess AUROC over the chance null on Wiki2, Search-o1 as target"></div>
+          </div>
+          <div class="split__visual" role="group" aria-labelledby="explore-fig-title">
+            <p id="explore-fig-title" class="figure-title">Search-o1 on Wiki2: AUROC of k against its chance null</p>
+            <div class="forest" id="explore-chart" data-ui="auroc"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="bench" style="--h: 2; --hm: 2" aria-labelledby="bench-title">
+      <div class="wrap">
+        <h2 id="bench-title">Fallback bench on the Wiki2 counts</h2>
+        <p class="measure" data-claim="C39">Pick a score and a threshold; the bench shows which questions the rule answers and exports the choice. Under the rule fixed on Wiki1, accuracy among answered minus abstained is 0.110 (0.071 to 0.151). No fallback system was run.</p>
+        <div class="bench" id="bench-panel" data-ui="bench">
+          <div class="bench__controls">
+            <fieldset class="choice" id="score-choice">
+              <legend>Score</legend>
+              <label class="choice__option"><input type="radio" name="score" value="agreement" checked> <span><span class="choice__title">Other agents agree</span> <span class="choice__desc">ReAct and Search-R1</span></span></label>
+              <label class="choice__option"><input type="radio" name="score" value="control"> <span><span class="choice__title">Same-model runs agree</span> <span class="choice__desc">the control, no agent loop</span></span></label>
+            </fieldset>
+            <fieldset class="choice" id="threshold-choice">
+              <legend>Answer when at least this many agree</legend>
+              <div class="choice__row">
+                <label class="choice__option"><input type="radio" name="threshold" value="0"> <span><span class="choice__title">0</span> <span class="choice__desc">every question</span></span></label>
+                <label class="choice__option"><input type="radio" name="threshold" value="1" checked> <span><span class="choice__title">1</span> <span class="choice__desc">fixed on Wiki1</span></span></label>
+                <label class="choice__option"><input type="radio" name="threshold" value="2"> <span><span class="choice__title">2</span> <span class="choice__desc">both agree</span></span></label>
+              </div>
+            </fieldset>
+            <div class="playback" id="playback">
+              <button class="btn btn--secondary" id="play" type="button">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+                <span id="play-label">Step through thresholds</span>
+              </button>
+              <button class="btn btn--quiet" id="reset" type="button" aria-label="Reset the threshold to the rule fixed on Wiki1">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Reset</span>
+              </button>
+              <p class="note" id="playstate" aria-live="polite">Playback idle</p>
+              <p class="note reduced-note">Playback is off because your system asks for reduced motion; pick a threshold above.</p>
+            </div>
+          </div>
+          <div class="bench__view">
+            <div class="bench__ledgers">
+              <div class="ledger-figure" role="group" aria-labelledby="bench-ledger-a-title">
+                <h3 id="bench-ledger-a-title">Agreement ledger: other agents</h3>
+                <div class="ledger" id="bench-ledger-agreement" data-score="agreement"></div>
+              </div>
+              <div class="ledger-figure" role="group" aria-labelledby="bench-ledger-c-title">
+                <h3 id="bench-ledger-c-title">Control ledger: same-model runs</h3>
+                <div class="ledger" id="bench-ledger-control" data-score="control"></div>
+              </div>
+            </div>
+            <div class="readout" id="readout" aria-live="polite">
+              <h3 id="readout-title">The chosen rule</h3>
+              <dl class="readout__list">
+                <div><dt>Questions answered</dt><dd id="readout-answered"></dd></div>
+                <div><dt>Accuracy among answered</dt><dd id="readout-accuracy"></dd></div>
+                <div><dt>Correct answers kept</dt><dd id="readout-kept"></dd></div>
+              </dl>
+              <p class="readout__compare" id="readout-compare"></p>
+              <p class="readout__empty" id="readout-empty" hidden>This rule answers no questions, so every question goes to the fallback.</p>
+            </div>
+            <div class="bench__claims">
+              <h3 class="evidence-head">Claims behind the chosen rule</h3>
+              <ul class="evidence-list" id="bench-evidence"></ul>
+            </div>
+            <div class="bench__export">
+              <button class="btn btn--primary" id="export-bench" type="button" disabled aria-describedby="export-status">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                Export a fallback record
+              </button>
+              <p class="note" id="export-status" role="status">The export is ready once the saved results load.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limits" style="--h: 1; --hm: 2" aria-labelledby="limits-title">
+      <div class="wrap">
+        <h2 id="limits-title">Study limits and failures</h2>
+        <div class="split">
+          <div class="split__text">
+            <ul class="plain-list">
+              <li data-claim="C46">The confirmatory test rests on 45 correct answers from 34 distinct questions (26 with one correct agent, 5 with two, 3 with three).</li>
+              <li data-claim="C49">On Ecommerce, agreement is not shown to add to parse status under the question bootstrap: adding it gains 0.071 (minus 0.001 to 0.129), and among parsed answers its AUROC is 0.621 (0.499 to 0.720).</li>
+              <li>No null keeps peer parse status or question difficulty, so the excess is not separated from easy questions on which every agent gives a number.</li>
+              <li data-claim="C58">Groups finer than the category code in the 900 Ecommerce query ids are unrun (the query and qrels files are not in the extracted release), as are the R2C reproduction, fresh agent runs and a source-list null.</li>
+              <li data-claim="C21">The release holds one run per agent, so seed variance cannot be measured; the bootstrap seeds vary only the resampling.</li>
+              <li>All five runs use Qwen2.5-7B and one E5 retriever, scored by exact match only. The control also differs from the agents in retrieval depth, prompting and parse rate, so the contrast is descriptive.</li>
+              <li data-claim="C10 C8">Accuracy stays low: 276 of the 322 answered Wiki2 questions are wrong.</li>
+            </ul>
+          </div>
+          <figure class="split__visual limits-figure" data-claim="C8 C9 C10">
+            <p class="figure-title" id="limits-ledger-note"></p>
+            <div id="limits-ledger"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="evidence" style="--h: 1; --hm: 2" aria-labelledby="evidence-title">
+      <div class="wrap">
+        <h2 id="evidence-title">Study evidence, checks and sources</h2>
+        <div class="split">
+          <div class="split__text">
+            <p data-claim="C19 C44 C57 C72">Separately written validators passed 120 of 120 checks on the sealed run, 109 of 109 on the first two amendments, 627 of 627 on the third and 499 of 499 on the fourth, rejecting 21 of 21, 56 of 56, 27 of 27 and 28 of 28 planted corruptions; the third and fourth reuse parts of the second, so they are not fully independent of it.</p>
+            <p data-claim="C28">The 5 bootstrap seeds measure only the resampling's own Monte Carlo error, not extra evidence: the lowest of their lower bounds for the Ecommerce excess is 0.064, and the validator's second stream gives 0.068 to 0.283.</p>
+            <p data-claim="C20 C45 C57 C72">Clean reruns in fresh environments matched 27 of 27, 33 of 33, 13 of 13 and 16 of 16 compared items exactly. The plan and four amendments are hash-sealed locally, so the sealing time cannot be checked from outside; ERRATA.md maps their superseded sentences to replacements.</p>
+            <p>No question text, answer or question id appears here, because the TRQA paper asks readers not to reveal benchmark examples. No model-generated text is shown, so nothing needed redacting.</p>
+            <div class="btn-row">
+              <a class="btn btn--secondary" href="data.json" download="trqa-agreement-data.json">Download the data file</a>
+              <a class="btn btn--secondary" href="source/index.html">Code and saved evidence</a>
+            </div>
+          </div>
+          <div class="split__visual">
+            <div class="check-ledger" id="check-ledger" role="img" aria-label="Validator records, one cell per check: every check passed and every planted corruption was rejected, for the sealed Wiki2 run, the first two amendments, the third and the fourth"></div>
+            <details class="disclosure">
+              <summary><svg class="icon disclosure__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg> Study sources and licences</summary>
+              <ul class="plain-list sources">
+                <li>Rafiee, Soudani, Abbasiantaeb, Aliannejadi, Hasibi, Zamani. <a href="https://arxiv.org/abs/2603.18516v2">Total Recall QA: A Verifiable Evaluation Suite for Deep Research Agents</a>. SIGIR 2026, arXiv:2603.18516.</li>
+                <li>Soudani, Zamani, Hasibi. <a href="https://arxiv.org/abs/2510.11483v3">Uncertainty Quantification for Retrieval-Augmented Reasoning</a>. SIGIR 2026, arXiv:2510.11483, CC BY 4.0.</li>
+                <li>Released outputs: <a href="https://huggingface.co/datasets/mahtaa/trqa_experiments">mahtaa/trqa_experiments</a>, revision a95f566. The card names no licence, so per-question files stay private and only counts are published.</li>
+                <li>TRQA code: <a href="https://github.com/mahta-r/total-recall-qa">mahta-r/total-recall-qa</a>, MIT licence; its scorer was read and then reimplemented.</li>
+                <li>Fonts Archivo and Source Serif 4 (SIL Open Font License), icons from Lucide (ISC), the pinned method section from tasteskill (MIT), review method from unslop by Damir Sokolovsky (CC BY 4.0).</li>
+              </ul>
+            </details>
+            <details class="disclosure" id="bench-how">
+              <summary><svg class="icon disclosure__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg> How the bench and its export work</summary>
+              <p class="bench-how__text">The bench reads one file, <code>data.json</code>, which the build writes from the sealed run's summary only after the validation records pass and the input hashes match. The export holds the score, the threshold, the counts, the claim ids and the SHA-256 of the data body; <code>python3 website/tools/check_export.py &lt;file&gt;</code> recomputes every count and exits non-zero on any difference.</p>
+            </details>
+            <details class="disclosure" id="claims-disclosure">
+              <summary><svg class="icon disclosure__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg> Every claim on this page, with its evidence</summary>
+              <p class="note claims-labels">Labels: a released-output replay re-scores the released TRQA predictions against the printed value; actual local execution is a study script run on this laptop with no separate check behind that number; separately implemented local validation is a recomputation by a validator written apart from the run; a clean rerun is reproduced exactly in a fresh environment; unrun is stated as not done, with the reason.</p>
+              <ol class="claims-list" id="claims-list"></ol>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" id="site-footer" style="--h: 1; --hm: 2" hidden>
+    <div class="wrap">
+      <div class="split close-split">
+        <div class="split__text close">
+          <h2 id="close-title">Fallback record from the Wiki2 bench</h2>
+          <p>The record holds the chosen rule, its counts and the claim ids behind them, and the bundled checker recomputes every count.</p>
+          <a class="btn btn--primary" href="#bench">Export a fallback record</a>
+        </div>
+        <div class="split__visual record-preview" data-ui="record" role="group" aria-labelledby="record-title">
+          <p class="figure-title" id="record-title">The record for the rule chosen in the bench</p>
+          <pre class="record-preview__code" id="record-preview"></pre>
+        </div>
+      </div>
+      <div class="footer__rows">
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#paper">Paper</a><a href="#table5">Table 5</a><a href="#method">Method</a><a href="#confirm">Ecommerce</a><a href="#study">Wiki2</a><a href="#bench">Bench</a><a href="#evidence">Evidence</a>
+        </nav>
+        <div class="footer__theme"><button class="btn btn--quiet theme-toggle" id="theme-toggle" type="button" aria-label="Colour theme: follows the system. Switch to dark" title="Switch colour theme">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg>
+          </button> <span id="theme-state" class="footer__theme-label">Colour theme follows the system</span></div>
+        <div class="footer__legal">
+          <p>An independent study of "Total Recall QA: A Verifiable Evaluation Suite for Deep Research Agents"; not affiliated with or endorsed by its authors.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

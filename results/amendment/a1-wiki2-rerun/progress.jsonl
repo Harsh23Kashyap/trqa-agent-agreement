@@ -1,0 +1,8 @@
+{"event": "start", "run": "a1-wiki2-rerun", "split": "wiki2_test", "t": "2026-12-10T03:08:07"}
+{"event": "loaded", "n_common": 1258, "per_run_ids": {"deep_research_react": 1258, "deep_research_search_o1": 1258, "deep_research_search_r1": 1258, "qwen-2.5-7b-instruct_no_retrieval": 1258, "qwen-2.5-7b-instruct_single_retrieval_e5": 1258}}
+{"event": "search_o1_query_bootstrap_done", "seconds": 74.1}
+{"event": "search_o1_cluster_bootstrap_done", "seconds": 129.31}
+{"event": "pooled_targets_query_bootstrap_done", "seconds": 299.04}
+{"event": "pooled_targets_cluster_bootstrap_done", "seconds": 446.42}
+{"event": "permutation_null_done", "seconds": 458.19}
+{"event": "done", "seconds": 458.38}

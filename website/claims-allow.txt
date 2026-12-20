@@ -1,0 +1,17 @@
+# Structural numbers: publication year, arXiv identifiers, the model size in a model name, the 4 in the font name
+# Source Serif 4, the licence version CC BY 4.0, chart axis ticks.
+2026
+2603.18516
+2510.11483
+7
+0.5
+0.6
+0.7
+0.8
+0.1
+0.2
+4
+4.0
+1.0
+# soft-match level in the name Soft 50, as in the Table 5 column heads
+50

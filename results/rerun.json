@@ -1,0 +1,92 @@
+{
+ "label": "clean rerun",
+ "scope": "final pass: AMENDMENT-4 (a4-category); the fix-round-2 rerun of AMENDMENT-3 is kept unchanged in results/rerun.v3.json, the fix-round-1 rerun of AMENDMENT-1 and AMENDMENT-2 in results/rerun.v2.json and the 2026-12-09 rerun of the sealed extension in results/rerun.v1.json",
+ "environment": "fresh venv private/a4-rerun-venv built with UV_NO_CACHE=1 and uv sync --frozen --no-cache from environment/uv.lock; bytecode off (-B, PYTHONDONTWRITEBYTECODE, empty PYTHONPYCACHEPREFIX), pytest cache plugin off, minimal environment with no credentials, new process per step, new run name",
+ "runs": {
+  "a4-category": "a4-category-rerun"
+ },
+ "finished": "2026-12-11T23:12:18+0530",
+ "commands": [
+  "private/a4-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+  "private/a4-rerun-venv/bin/python -B scripts/run_amendment4.py a4-category-rerun",
+  "private/a4-rerun-venv/bin/python -B validate/validate_amendment4.py a4-category-rerun results/amendment-4-rerun-validation.json"
+ ],
+ "receipts": {
+  "tests": "results/receipts/a4-rerun-tests.json.gz",
+  "a4": "results/receipts/a4-rerun-a4.json.gz",
+  "validation": "results/receipts/a4-rerun-validation.json.gz"
+ },
+ "step_results": {
+  "tests": {
+   "command": "private/a4-rerun-venv/bin/python -B -m pytest -q -p no:cacheprovider tests",
+   "returncode": 0,
+   "seconds": 40.458,
+   "stdout_tail": ".................................                                        [100%]\n33 passed in 39.94s\n",
+   "stderr_tail": ""
+  },
+  "a4": {
+   "command": "private/a4-rerun-venv/bin/python -B scripts/run_amendment4.py a4-category-rerun",
+   "returncode": 0,
+   "seconds": 79.371,
+   "stdout_tail": "ithin-bin null, question bootstrap\", \"supported\"], [\"F5: pooled Ecommerce AUROC(s) minus AUROC(b), category-cluster bootstrap\", \"supported\"], [\"F6: category-within-bin permutation p (strict cells, a unit alone in its cell gets k = 0), pooled AUROC(k), Ecommerce\", \"supported\"], [\"F7: category-within-bin permutation p (cells of one merged into a cross-category cell of their bin), pooled AUROC(k), Ecommerce\", \"supported\"], [\"F8: coupled within-category permutation p (one donor question per question, shared by the three target agents), pooled AUROC(k), Ecommerce\", \"supported\"]], \"seconds\": 78.07}\n",
+   "stderr_tail": ""
+  },
+  "validation": {
+   "command": "private/a4-rerun-venv/bin/python -B validate/validate_amendment4.py a4-category-rerun results/amendment-4-rerun-validation.json",
+   "returncode": 0,
+   "seconds": 49.551,
+   "stdout_tail": "{\"passed\": true, \"n_checks\": 499, \"n_failed\": 0, \"corruptions_rejected\": 28, \"corruptions\": 28, \"seconds\": 48.3}\n",
+   "stderr_tail": ""
+  }
+ },
+ "compared": [
+  "results/amendment/a4-category-rerun/summary.json:amendment",
+  "results/amendment/a4-category-rerun/summary.json:decisions",
+  "results/amendment/a4-category-rerun/summary.json:ecommerce_category",
+  "results/amendment/a4-category-rerun/summary.json:extractor_audit",
+  "results/amendment/a4-category-rerun/summary.json:extractors",
+  "results/amendment/a4-category-rerun/summary.json:permutations",
+  "results/amendment/a4-category-rerun/summary.json:rankings_that_move_all_splits",
+  "results/amendment/a4-category-rerun/summary.json:resamples",
+  "results/amendment/a4-category-rerun/summary.json:seeds",
+  "results/amendment/a4-category-rerun/summary.json:tie_to_a3",
+  "results/amendment/a4-category-rerun/summary.json:unparsed_classes",
+  "results/amendment/a4-category-rerun/summary.json:run equals a4-category-rerun",
+  "exit code of tests",
+  "exit code of a4",
+  "exit code of validation",
+  "results/amendment-4-rerun-validation.json:passed"
+ ],
+ "excluded_fields": [
+  "run",
+  "seconds",
+  "progress.jsonl timestamps",
+  "receipt timings"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (AMENDMENT-4 Rerun tolerance)"
+ },
+ "earlier_records": {
+  "v3": {
+   "path": "results/rerun.v3.json",
+   "sha256": "e031f277cd2450744761fd4713180443a6bbcc34f6cb38f31b70d463e412401c",
+   "matched": true,
+   "n_compared": 13
+  },
+  "v2": {
+   "path": "results/rerun.v2.json",
+   "sha256": "4159894e874a065261a214d7b7d950cf06af03d7385c718b2277ef162f3433ff",
+   "matched": true,
+   "n_compared": 33
+  },
+  "v1": {
+   "path": "results/rerun.v1.json",
+   "sha256": "ae9ed4cce5d0bc1fd8d9d796edca510e4a330bce436f6084c5b4de0d99aab977",
+   "matched": true,
+   "n_compared": 27
+  }
+ },
+ "matched_final_pass": true,
+ "matched": true,
+ "differences": []
+}
