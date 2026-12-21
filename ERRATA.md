@@ -49,3 +49,10 @@ Dated 11 Dec 2026 (fix round 2; entries for AMENDMENT-3 Why and AMENDMENT-4 Stat
 
 - Superseded: "63 codes of 14 to 19 questions each over the 900 questions".
   Replacement (C59): the run counts 4 to 19 questions per category code.
+
+
+## Amendment-4 validator: class-count agreement
+
+The historical validator calls its marginal-count gate “at least 95% agreement” and names the computed count `agreement_lower_count`. Those labels overstate what the gate establishes. For two class-count vectors with the same total n, n minus half their absolute count difference is the maximum possible agreement compatible with the marginals. It is not a lower bound on observed paired agreement. Equal counts can conceal swapped labels.
+
+The current validation guide therefore describes this gate as marginal-count compatibility. Exact checks on empty, placeholder, number-in-words and the combined refusal/non-numeric count remain as recorded. Neither the guide nor the website claims per-output classification agreement from this gate. This correction does not change the historical validator, its reports, the stored class totals or the separate EM, soft-match and AUROC calculations. Establishing paired class agreement would require the original per-output class assignments; the summary counts alone do not supply them.
