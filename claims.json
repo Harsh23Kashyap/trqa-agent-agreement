@@ -203,6 +203,68 @@
     "31",
     "936",
     "3.3%"
+   ],
+   "display_sources": [
+    {
+     "pointer": "results/extension/main/summary.json#/agreement_by_label/2/0",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/agreement_by_label/2/0",
+      "results/extension/main/summary.json#/agreement_by_label/2/1"
+     ],
+     "op": "sum",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/agreement_by_label/2/0",
+      "results/extension/main/summary.json#/agreement_by_label/2/1"
+     ],
+     "op": "share",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/agreement_by_label/1/0",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/agreement_by_label/1/0",
+      "results/extension/main/summary.json#/agreement_by_label/1/1"
+     ],
+     "op": "sum",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/agreement_by_label/1/0",
+      "results/extension/main/summary.json#/agreement_by_label/1/1"
+     ],
+     "op": "share",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/agreement_by_label/0/0",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/agreement_by_label/0/0",
+      "results/extension/main/summary.json#/agreement_by_label/0/1"
+     ],
+     "op": "sum",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/agreement_by_label/0/0",
+      "results/extension/main/summary.json#/agreement_by_label/0/1"
+     ],
+     "op": "share",
+     "format": "pct:1"
+    }
    ]
   },
   {
@@ -222,6 +284,68 @@
     "53",
     "1,133",
     "4.7%"
+   ],
+   "display_sources": [
+    {
+     "pointer": "results/extension/main/summary.json#/control_by_label/2/0",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/control_by_label/2/0",
+      "results/extension/main/summary.json#/control_by_label/2/1"
+     ],
+     "op": "sum",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/control_by_label/2/0",
+      "results/extension/main/summary.json#/control_by_label/2/1"
+     ],
+     "op": "share",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/control_by_label/1/0",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/control_by_label/1/0",
+      "results/extension/main/summary.json#/control_by_label/1/1"
+     ],
+     "op": "sum",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/control_by_label/1/0",
+      "results/extension/main/summary.json#/control_by_label/1/1"
+     ],
+     "op": "share",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/control_by_label/0/0",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/control_by_label/0/0",
+      "results/extension/main/summary.json#/control_by_label/0/1"
+     ],
+     "op": "sum",
+     "format": "int_comma"
+    },
+    {
+     "pointers": [
+      "results/extension/main/summary.json#/control_by_label/0/0",
+      "results/extension/main/summary.json#/control_by_label/0/1"
+     ],
+     "op": "share",
+     "format": "pct:1"
+    }
    ]
   },
   {
@@ -241,6 +365,44 @@
     "6.1%",
     "4.9%",
     "7.6%"
+   ],
+   "display_sources": [
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/answered",
+     "format": "int"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/n",
+     "format": "int_comma"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/coverage",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/accuracy_answered",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/accuracy_answered_cp95/0",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/accuracy_answered_cp95/1",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/overall_accuracy",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/overall_accuracy_cp95/0",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/gate_dev_threshold/overall_accuracy_cp95/1",
+     "format": "pct:1"
+    }
    ]
   },
   {
@@ -336,6 +498,36 @@
     "7.9%",
     "18.4%",
     "27.3%"
+   ],
+   "display_sources": [
+    {
+     "pointer": "results/extension/main/summary.json#/split_half_threshold/tested_on_half_1/n",
+     "format": "int"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/split_half_threshold/tested_on_half_1/correct_among_answered",
+     "format": "int"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/split_half_threshold/tested_on_half_1/answered",
+     "format": "int"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/split_half_threshold/tested_on_half_1/accuracy_answered",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/split_half_threshold/tested_on_half_1/accuracy_answered_cp95/0",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/split_half_threshold/tested_on_half_1/accuracy_answered_cp95/1",
+     "format": "pct:1"
+    },
+    {
+     "pointer": "results/extension/main/summary.json#/split_half_threshold/tested_on_half_1/coverage",
+     "format": "pct:1"
+    }
    ]
   },
   {
@@ -699,7 +891,7 @@
   },
   {
    "id": "C19",
-   "text": "A separately written validator passed 120 of 120 checks and rejected 21 of 21 planted corruptions; its bootstrap on a second random stream gives interval bounds within 0.0025 of the run's.",
+   "text": "A separately written validator passed 120 of 120 checks and rejected 21 of 21 planted corruptions; its bootstrap on a second random stream gives interval bounds within about 0.0025 of the run's.",
    "label": "separately implemented local validation",
    "evidence": [
     "results/main-independent-validation.json#/n_checks",
@@ -712,6 +904,34 @@
     "21",
     "21",
     "0.0025"
+   ],
+   "display_sources": [
+    {
+     "pointer": "results/main-independent-validation.json#/n_checks",
+     "format": "int"
+    },
+    {
+     "pointer": "results/main-independent-validation.json#/n_checks",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/main-independent-validation.json#/corruption_tests"
+     ],
+     "op": "count",
+     "format": "int"
+    },
+    {
+     "pointers": [
+      "results/main-independent-validation.json#/corruption_tests"
+     ],
+     "op": "count",
+     "format": "int"
+    },
+    {
+     "pointer": "results/main-independent-validation.json#/recomputed/bootstrap_bound_gap/independent_stream",
+     "format": "round:4"
+    }
    ]
   },
   {

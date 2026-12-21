@@ -10,8 +10,10 @@
 
 `test_amendment4.py`: 5 tests for `scripts/run_amendment4.py`: the sealed extractor equals the sealed scorer, the three alternative extractors on known strings (last number, scale words, scientific notation, spelled-out numbers), the unparsed-output classes, a cell-based null that equals the sealed null when the cells are the magnitude bins, and the coupled permutation's donor draw (one donor question per question, from the same category, never the question itself).
 
+`test_claims_sources.py`: four post-study checks cover the explicitly mapped agreement/control percentages, an undefined zero-total percentage and the existing ratio operation. The current suite has 37 tests; these additions do not rerun the research.
+
 ```
-environment/.venv/bin/python -m pytest -q -p no:cacheprovider tests
+PYTHONPATH=vendor environment/.venv/bin/python -m pytest -q -p no:cacheprovider tests
 ```
 
 The final-pass clean rerun passed 33 of 33 (`results/rerun.json`); the fix-round-2 rerun passed 28 of 28 (`results/rerun.v3.json`); the fix-round-1 rerun passed 23 of 23 (`results/rerun.v2.json`) and the first clean rerun 12 of 12, before the amendment tests existed.

@@ -1574,7 +1574,7 @@
   },
   {
    "id": "C19",
-   "text": "A separately written validator passed 120 of 120 checks and rejected 21 of 21 planted corruptions; its bootstrap on a second random stream gives interval bounds within 0.0025 of the run's.",
+   "text": "A separately written validator passed 120 of 120 checks and rejected 21 of 21 planted corruptions; its bootstrap on a second random stream gives interval bounds within about 0.0025 of the run's.",
    "label": "separately implemented local validation",
    "display_values": [
     "120",
@@ -2686,5 +2686,5 @@
    ]
   }
  ],
- "data_sha256": "99538859fc4159c8099ac1ea496c4944f1edb621741d919315d5d8b95f309b93"
+ "data_sha256": "de31ab3e74174328d76e4a827f2b5ee13f1b0e8688d86038232fccff3a4bfb66"
 }

@@ -6,7 +6,7 @@ Checks, per claim: CLAIMS.md has the same text and display list as claims.json; 
 the claim text; every evidence pointer resolves. Then each display value is traced:
 
 - exact mode, when the claim has "display_sources", a list parallel to "display_values" whose entries are
-  {"pointer": "<file>#/<json pointer>", "format": F} or {"pointers": [...], "op": "sum" | "diff" | "ratio" |
+  {"pointer": "<file>#/<json pointer>", "format": F} or {"pointers": [...], "op": "sum" | "diff" | "ratio" | "share" |
   "count", "format": F}, or {"structural": "<reason>"} for a value that is not data (an interval level, a null).
   F is "round:N" (fixed N decimals), "int", "int_comma", "pct:N" (100 times the value, N decimals, then %),
   or "abs_round:N". The formatted value must equal the display string exactly.
@@ -59,6 +59,8 @@ def derive(values, op):
         return values[0] - values[1]
     if op == "ratio":
         return values[0] / values[1]
+    if op == "share":
+        return values[0] / sum(values)
     if op == "count":
         return len(values[0])
     raise ValueError(f"unknown op {op}")

@@ -164,7 +164,7 @@ On Wiki2 the EM counts of 67, 77 and 61 of 1,258 match the stored per-record lab
 
 ## C19
 
-A separately written validator passed 120 of 120 checks and rejected 21 of 21 planted corruptions; its bootstrap on a second random stream gives interval bounds within 0.0025 of the run's.
+A separately written validator passed 120 of 120 checks and rejected 21 of 21 planted corruptions; its bootstrap on a second random stream gives interval bounds within about 0.0025 of the run's.
 
 - Label: `separately implemented local validation`
 - Evidence: `results/main-independent-validation.json#/n_checks`, `results/main-independent-validation.json#/corruption_tests`, `results/main-independent-validation.json#/recomputed/bootstrap_bound_gap`
