@@ -123,3 +123,6 @@ This repository contains publication copies of the code and saved aggregate evid
 ## Current display-value tracing
 
 The claim checker now maps all 490 data-derived display values to explicit JSON pointers or named arithmetic, with 66 separately identified structural values. No value relies on the numeric search fallback. These checks trace the saved evidence, not the truth of each scientific interpretation. The validator bootstrap-gap description says "within about 0.0025": the saved maximum is 0.0025417597732899193, which rounds to 0.0025. The original result files are unchanged.
+
+
+Deployment must include the generated source downloads after the Vite build. See `website/DEPLOYMENT.md` for the packaging command and verification scope.
