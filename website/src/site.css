@@ -64,7 +64,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.875e
 .icon { width: 1.125rem; height: 1.125rem; flex: none; }
 
 /* skip link: off-screen until focused, then above the header */
-.skip { position: absolute; left: 0; top: var(--sp-1); z-index: 20; background: var(--ink); color: var(--paper); padding: var(--sp-1) var(--sp-2); border-radius: var(--radius); white-space: nowrap; }
+.skip { position: absolute; left: 0; top: var(--sp-1); z-index: 20; background: var(--ink); color: var(--paper); padding: var(--sp-1) var(--sp-2); border-radius: var(--radius); max-width: calc(100vw - 2 * var(--gut)); white-space: normal; }
 
 /* header */
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: var(--paper); box-shadow: 0 1px 0 var(--hairline); }
@@ -434,3 +434,14 @@ main > section#method[data-moment]:not(.is-live) { min-height: 0; }
 @media (max-width: 39.99rem) { .kinds { display: none; } }
 .figure-key .key-item { white-space: normal; }
 .figure-key .key { flex: none; }
+
+/* Static method steps can shrink with enlarged text on narrow screens. */
+@media (max-width: 639px) {
+  #method .mo-pc__text,
+  #method .mo-pc__steps,
+  #method .mo-pc__step {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+}

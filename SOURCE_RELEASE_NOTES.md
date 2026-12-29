@@ -61,3 +61,7 @@ The public-copy helper now reproduces both existing redactions: raw-output lists
 ## Website privacy wording
 
 The evidence section now states that the download uses redacted publication copies. It previously said nothing needed redacting, which did not describe the documented publication changes. This wording correction changes no scientific values or validation records.
+
+## Enlarged-text layout
+
+The skip link now wraps within the viewport, and the static method grids shrink on narrow screens when text is enlarged. This repairs horizontal page overflow at 320px with 250% root text size. The change is limited to CSS and rebuilt asset references; scientific records, data and application JavaScript are unchanged.
