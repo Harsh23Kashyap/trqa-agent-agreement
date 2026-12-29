@@ -1,5 +1,9 @@
 # Agent agreement as a fallback signal on Total Recall QA
 
+[Open the website](https://harsh-retrieval-agent-agreement.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/trqa-agent-agreement)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 An independent study of the released agent runs of "Total Recall QA: A Verifiable Evaluation Suite for Deep Research Agents" (TRQA; Rafiee, Soudani, Abbasiantaeb, Aliannejadi, Hasibi, Zamani; SIGIR 2026; arXiv:2603.18516v2). The scoring idea comes from "Uncertainty Quantification for Retrieval-Augmented Reasoning" (R2C; Soudani, Zamani, Hasibi; SIGIR 2026; arXiv:2510.11483v3): count how many other runs reach the same final answer and treat that count as confidence. TRQA is a benchmark of numeric questions that need every relevant entity to be retrieved; it measures accuracy and retrieval recall and does not propose a confidence score.
 
 ## Question
