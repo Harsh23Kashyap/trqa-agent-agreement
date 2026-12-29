@@ -57,3 +57,7 @@ The public-source build now explicitly checks both redacted AMENDMENT-4 validati
 ## Public validation-copy regeneration
 
 The public-copy helper now reproduces both existing redactions: raw-output lists become counts and canonical hashes, and the opaque query identifier in one planted-corruption name is withheld. Regeneration from the supplied full records matches both released public files byte for byte. Their numerical results, Boolean outcomes and file bytes are unchanged.
+
+## Website privacy wording
+
+The evidence section now states that the download uses redacted publication copies. It previously said nothing needed redacting, which did not describe the documented publication changes. This wording correction changes no scientific values or validation records.
