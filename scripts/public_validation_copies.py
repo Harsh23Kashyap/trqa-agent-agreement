@@ -3,7 +3,7 @@
 The recorded validation files list the raw text of the agent outputs classed as numbers in words. The TRQA paper asks
 readers not to reveal benchmark examples, so the public release carries a copy in which each of those lists is replaced
 by its length, its number of distinct entries and the sha256 of its canonical JSON. Every other field is copied
-unchanged, so claim pointers into the copy resolve to the same values as in the full record. The full records stay in
+unchanged except for a query identifier in a planted-corruption name, so claim pointers into the copy resolve to the same values as in the full record. The full records stay in
 the package and are left out of PUBLIC_RELEASE by deployment/PUBLIC_ALLOWLIST.txt.
 
 Run from the package root:
@@ -14,6 +14,7 @@ import copy
 import hashlib
 import json
 import os
+import re
 import sys
 
 PAIRS = [("results/amendment-4-validation.json", "results/amendment-4-validation.public.json"),
@@ -41,10 +42,20 @@ def public_copy(src):
         for split, items in lists.items()}
     out["recomputed"][LIST_KEY]["note"] = NOTE
     out["public_copy_of"] = {"record": src, "sha256": hashlib.sha256(raw).hexdigest(), "replaced": f"/recomputed/{LIST_KEY}"}
-    # everything but the replaced list must be unchanged
+    renamed = []
+    for index, test in enumerate(out["corruption_tests"]):
+        name = test["name"]
+        public_name = re.sub(r"(?<=positive question )\S+(?= moved to category )",
+                             "[query identifier withheld]", name)
+        if public_name != name:
+            test["name"] = public_name
+            renamed.append(index)
+    # Compare the aggregate record after restoring only the documented redactions.
     a, b = copy.deepcopy(record), copy.deepcopy(out)
     del a["recomputed"][LIST_KEY], b["recomputed"][LIST_KEY], b["public_copy_of"]
-    assert a == b, "public copy differs from the record outside the replaced list"
+    for index in renamed:
+        b["corruption_tests"][index]["name"] = a["corruption_tests"][index]["name"]
+    assert a == b, "public copy differs outside the documented output-list and query-id redactions"
     return json.dumps(out, indent=1, ensure_ascii=False) + "\n"
 
 

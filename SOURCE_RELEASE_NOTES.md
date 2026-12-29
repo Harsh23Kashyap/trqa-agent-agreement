@@ -20,7 +20,7 @@ The public-source build now explicitly checks both redacted AMENDMENT-4 validati
 | AMENDMENT-2.md | `fdde686294f0a55e525edfa34b53851991c47356670415ca51abe9c33d2fb66d` | `81b5a10f4ba5ed7424b7dcd80b468bed29ba820ac85072a3086a8c845e8fe39b` |
 | AMENDMENT-3.md | `8831b1a2f0a536a82dace833d503d4e727fdbb1571dbe04a65166f9a09efd803` | `3cbf185d43ef19cb7b7a1fceeccd3ad78398b9b24feb51d4a513d748d80a09a5` |
 | AMENDMENT-4.md | `adab3e9039213438dd8b6b839309f878b185336e15a3aa598c6a75bb448e6217` | `824b9def4672e267956c48ca3bb3740855f1e802af5765c1806f832df1f6af87` |
-| DATA_AND_LICENSES.md | `e78d5f1f737da89feae8b8f261e0b9d7925292a9d06d2dd215b714fbfc782327` | `78619db968b2181122a2ec34e7142b7eb1b7c06aac2384e8780190d690970522` |
+| DATA_AND_LICENSES.md | `e78d5f1f737da89feae8b8f261e0b9d7925292a9d06d2dd215b714fbfc782327` | `b32201d07beb8a54d5f0d3d4ceab5fe547f4a9cdc47af5db77fc6263a4532b11` |
 | README.md | `9e64a0e305396adb36cb880ba60d68082946b6752a667c2125b16a67fecef985` | `ed61d6e863a9aadf1c2971c52187616cd9cc73cb3e3117f5bfe0f206a6e4cd74` |
 | qa/qa-report.json | `9243d2e96fa0e83be9b7f6b53e3fdd97e7f7c14265f69760a00d27e674f5cdaa` | `031598f6c468172ab2bc59db5fef9eee8685109bae05a0621f3554c6e86a5621` |
 | qa/screenshots/desktop-dark.png | `93203924428e9b94de5a05db53ae74b15b962af47a16622fe4e31b6bc7eef9dc` | `a82b59a55827736d31e180e46f3de4706b74f24aaf5fb4e89e7bd159f3827a3c` |
@@ -53,3 +53,7 @@ The public-source build now explicitly checks both redacted AMENDMENT-4 validati
 | results/rerun2-validation.json | `6c2ac241ecff8c48efe20a54711e273d204e32e797fb01c00eb864d0ef4c0a95` | `f106ed6094db11c32eff9183d261cd80d5439ce75ec35081085a43789d2d56e1` |
 | website/dist/data.json | `5519f64a4550a813131bdb10b940fa4640aff8f5a73d3b936c8419928f2b8dd6` | `88e5b3c518f39a77a21b45527e68d584b1d284d0a6defd14079d307a4e278f63` |
 | website/public/data.json | `5519f64a4550a813131bdb10b940fa4640aff8f5a73d3b936c8419928f2b8dd6` | `88e5b3c518f39a77a21b45527e68d584b1d284d0a6defd14079d307a4e278f63` |
+
+## Public validation-copy regeneration
+
+The public-copy helper now reproduces both existing redactions: raw-output lists become counts and canonical hashes, and the opaque query identifier in one planted-corruption name is withheld. Regeneration from the supplied full records matches both released public files byte for byte. Their numerical results, Boolean outcomes and file bytes are unchanged.
