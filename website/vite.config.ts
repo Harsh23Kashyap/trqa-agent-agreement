@@ -1,8 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 
-// SITE_BASE is the path the host serves the site under. SITE_URL is the public address used for og:image; the default
-// is the intended Cloudflare Pages project, not yet created, and the deploy step overrides it if the host gives another.
-const SITE_URL = (process.env.SITE_URL ?? "https://trqa-agent-agreement.pages.dev/").replace(/\/?$/, "/");
+// Keep canonical and sharing URLs on the published site; deployments can override SITE_URL.
+const SITE_URL = (process.env.SITE_URL ?? "https://harsh-retrieval-agent-agreement.dhruv249983.chatgpt.site/").replace(/\/?$/, "/");
 
 function siteUrl(): Plugin {
   return {
