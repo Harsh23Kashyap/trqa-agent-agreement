@@ -69,3 +69,7 @@ The skip link now wraps within the viewport, and the static method grids shrink 
 ## Playback and motion preferences
 
 Enabling reduced motion during threshold playback now pauses the timer at the current threshold. Previously the playback control became hidden while the timer continued advancing. Restoring the preference leaves playback paused until started again. Scientific data and recorded outcomes are unchanged.
+
+## Website wording
+
+Section headings and tool instructions now use shorter, more direct wording. The loading error explains which saved file the page needs. Study values, limitations, citations, controls and exported records are unchanged.

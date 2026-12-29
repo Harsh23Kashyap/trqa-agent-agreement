@@ -51,7 +51,7 @@
       <div class="boot__wrap">
       <p id="status" class="boot__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
       <div id="error" class="boot__error" role="alert" hidden>
-        <p><strong>The saved results could not be loaded.</strong> Check the connection and press Retry. Nothing on this page is computed in your browser from raw data, so the page needs that one file.</p>
+        <p><strong>The saved results could not be loaded.</strong> Check your connection and try again. The page needs its saved results file to load the charts and controls.</p>
         <button id="retry" class="btn btn--secondary" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
           Retry
@@ -78,10 +78,10 @@
             </button>
             <a class="btn btn--primary" href="#bench">Try the fallback bench</a>
           </div>
-          <p class="note" id="export-note">The record holds the Wiki2 rule chosen in the bench, its counts, its claim ids and a hash of the data file; <code>tools/check_export.py</code> checks it.</p>
+          <p class="note" id="export-note">The download includes your selected Wiki2 rule, its counts, claim IDs and the data-file hash; <code>tools/check_export.py</code> checks it.</p>
         </div>
         <div class="hero__figure" role="group" aria-labelledby="hero-tests-title">
-          <p id="hero-tests-title" class="figure-title">TRQA-Wiki2 exact match, three readings of the same released outputs</p>
+          <p id="hero-tests-title" class="figure-title">Three ways to read the same Wiki2 results</p>
           <div class="forest forest--readings" id="hero-readings" data-ui="readings"></div>
         </div>
        </div>
@@ -90,7 +90,7 @@
 
     <section class="section section--alt" id="paper" style="--h: 1; --hm: 2" aria-labelledby="paper-title">
       <div class="wrap">
-        <h2 id="paper-title">The TRQA paper and our re-score</h2>
+        <h2 id="paper-title">What was reproduced</h2>
         <div class="split">
           <div class="split__text">
             <p>TRQA (Rafiee, Soudani, Abbasiantaeb, Aliannejadi, Hasibi and Zamani, SIGIR 2026) asks numeric questions whose answer needs every relevant entity retrieved, so an agent that misses evidence gets the count or the total wrong. Its Table 5 scores three deep research agents, ReAct, Search-o1 and Search-R1, built on Qwen2.5-7B with the E5 retriever.</p>
@@ -112,7 +112,7 @@
 
     <section class="section" id="table5" style="--h: 1; --hm: 2" aria-labelledby="table5-title">
       <div class="wrap">
-        <h2 id="table5-title">TRQA Table 5 split into parse rate and accuracy</h2>
+        <h2 id="table5-title">How parsing affects Table 5</h2>
         <div class="split">
           <div class="split__text">
             <p>TRQA's exact match scores an output with no number as wrong, and the agents differ in how often they give one, so each printed score is the share of outputs holding a number times the accuracy among them. The split describes the printed table and leaves its ranking as printed (AMENDMENT-3, sealed after every split had been read).</p>
@@ -132,7 +132,7 @@
 
     <section class="section section--alt" id="unscored" style="--h: 1; --hm: 2" aria-labelledby="unscored-title">
       <div class="wrap">
-        <h2 id="unscored-title">TRQA outputs that hold no number, by kind</h2>
+        <h2 id="unscored-title">What the unparsed answers contain</h2>
         <div class="split">
           <div class="split__text">
             <p data-claim="C66">On Wiki2, most outputs that ReAct and Search-o1 leave without a number are refusals: 300 of ReAct's 518 (314 under a second keyword list) and 170 of Search-o1's 238 (175). Search-R1's 225 are mostly empty (115) or spell the number in words (76).</p>
@@ -162,7 +162,7 @@
 
     <section class="section" id="extractors" style="--h: 1; --hm: 2" aria-labelledby="extractors-title">
       <div class="wrap">
-        <h2 id="extractors-title">TRQA Table 5 under four answer extractors</h2>
+        <h2 id="extractors-title">How the extraction rule changes Table 5</h2>
         <div class="split">
           <div class="split__text">
             <p data-claim="C68">The first-number extractor, which TRQA's released field matches, reproduces 61 of the 75 printed cells under two-decimal rounding; the last number in the output reproduces 28, a scale-aware first number 52, and the scale-aware reading with spelled-out numbers 42. This supports first-number extraction as the authors' rule.</p>
@@ -246,7 +246,7 @@
 
     <section class="section section--alt" id="signal" style="--h: 1; --hm: 2" aria-labelledby="signal-title">
       <div class="wrap">
-        <h2 id="signal-title">Where the TRQA-Ecommerce agreement signal sits</h2>
+        <h2 id="signal-title">Which Ecommerce answers account for the signal</h2>
         <div class="split">
           <div class="split__text">
             <p data-claim="C60">Pooled over the three agents: with both other agents agreeing, 9 answers are right and 57 wrong; with one, 10 and 266; with neither, 26 and 2,332. Only 19 of the 45 right answers have a peer giving the same answer, and they come from 8 distinct questions in 8 categories.</p>
@@ -359,7 +359,7 @@
     <section class="section section--alt" id="bench" style="--h: 2; --hm: 2" aria-labelledby="bench-title">
       <div class="wrap">
         <h2 id="bench-title">Fallback bench on the Wiki2 counts</h2>
-        <p class="measure" data-claim="C39">Pick a score and a threshold; the bench shows which questions the rule answers and exports the choice. Under the rule fixed on Wiki1, accuracy among answered minus abstained is 0.110 (0.071 to 0.151). No fallback system was run.</p>
+        <p class="measure" data-claim="C39">Choose a score and threshold to see how many questions the rule answers. Download the record to check the counts. Under the rule fixed on Wiki1, accuracy among answered minus abstained is 0.110 (0.071 to 0.151). No fallback system was run.</p>
         <div class="bench" id="bench-panel" data-ui="bench">
           <div class="bench__controls">
             <fieldset class="choice" id="score-choice">
@@ -495,7 +495,7 @@
       <div class="split close-split">
         <div class="split__text close">
           <h2 id="close-title">Fallback record from the Wiki2 bench</h2>
-          <p>The record holds the chosen rule, its counts and the claim ids behind them, and the bundled checker recomputes every count.</p>
+          <p>Download the selected rule with its counts and supporting claim IDs. The included checker verifies every count.</p>
           <a class="btn btn--primary" href="#bench">Export a fallback record</a>
         </div>
         <div class="split__visual record-preview" data-ui="record" role="group" aria-labelledby="record-title">
