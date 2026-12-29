@@ -6,6 +6,7 @@ export class Playback {
   private step = 0;
   constructor(private steps: number, private intervalMs: number, private onStep: (i: number) => void, private onState: (s: "playing" | "paused" | "done") => void) {
     document.addEventListener("visibilitychange", () => { if (document.hidden) this.pause(); });
+    reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) this.pause(); });
   }
   play(): void {
     if (reducedMotion.matches) { this.jump(this.steps - 1); return; }

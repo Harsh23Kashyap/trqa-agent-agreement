@@ -65,3 +65,7 @@ The evidence section now states that the download uses redacted publication copi
 ## Enlarged-text layout
 
 The skip link now wraps within the viewport, and the static method grids shrink on narrow screens when text is enlarged. This repairs horizontal page overflow at 320px with 250% root text size. The change is limited to CSS and rebuilt asset references; scientific records, data and application JavaScript are unchanged.
+
+## Playback and motion preferences
+
+Enabling reduced motion during threshold playback now pauses the timer at the current threshold. Previously the playback control became hidden while the timer continued advancing. Restoring the preference leaves playback paused until started again. Scientific data and recorded outcomes are unchanged.
